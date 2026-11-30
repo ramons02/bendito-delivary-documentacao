@@ -109,7 +109,9 @@ Como responsável pelo caixa, quero que o dia encerrado fique disponível no his
 - **FR-010**: IF um lançamento for tentado em um dia encerrado por uma tela aberta antes do fechamento, THEN o sistema MUST recusar o lançamento e a tela MUST passar a mostrar o dia em andamento atual.
 - **FR-011**: O sistema MUST recusar qualquer escrita em um dia encerrado, inclusive estorno ou cancelamento de lançamento, para que os valores do fechamento não mudem.
 - **FR-012**: O sistema MUST recusar o fechamento de um dia em andamento sem nenhuma movimentação registrada, mantendo o dia em andamento. A movimentação estornada conta como registrada.
-- **FR-013**: O pedido de fechamento MUST identificar o dia que a tela exibe. IF esse dia não for o dia em andamento, THEN o sistema MUST recusar o fechamento como dia já encerrado, sem encerrar nenhum outro dia.
+- **FR-013**: O pedido de fechamento e o pedido de criação de lançamento MUST identificar o dia que a tela exibe. IF esse dia não for o dia em andamento, THEN o sistema MUST recusar o pedido como dia já encerrado, sem encerrar nenhum outro dia e sem gravar o lançamento no dia novo.
+- **FR-014**: As recusas desta funcionalidade MUST ter mensagem fixa e documentada no contrato, para que a tela reconheça a recusa por dia encerrado e recarregue o dia atual, sem depender de interpretar texto livre.
+- **FR-015**: A quantidade de lançamentos de um dia MUST contar todos os lançamentos registrados, inclusive os estornados.
 
 ### Entidades-Chave
 

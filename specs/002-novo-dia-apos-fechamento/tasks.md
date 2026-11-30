@@ -37,7 +37,7 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 - [ ] T006 [P] Implementar `DiaRepositoryImpl` com `JdbcTemplate` e SQL explícito, incluindo `SELECT ... FOR UPDATE` na leitura do dia em andamento e o cálculo de entradas, despesas, sangrias e resultado conforme o Artigo VIII, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaRepositoryImpl.java`, dependente de T005
 - [ ] T007 Estender `IDiaValidation` e `DiaValidation` com a regra que recusa o fechamento de um dia sem nenhuma movimentação registrada, contando a movimentação estornada como registrada, com a comparação do `diaId` recebido com o do dia em andamento e com a validação de dia em andamento para qualquer escrita, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/IDiaValidation.java` e `DiaValidation.java`, dependente de T006
 - [ ] T008 Implementar `DiaService.encerrarDia(diaId)` com transação única, marcando o dia como encerrado e criando o novo dia vazio com a data e a hora locais do restaurante, obtidas do fuso configurado no servidor, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaService.java`, dependente de T004, T006 e T007
-- [ ] T009 Criar a guarda compartilhada `DiaLancamentoGuard` que valida, na mesma transação da gravação, que o dia está em andamento para criação, estorno e cancelamento de lançamento, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaLancamentoGuard.java`, dependente de T006
+- [ ] T009 Criar a guarda compartilhada `DiaLancamentoGuard` que valida, na mesma transação da gravação, que o dia informado é o dia em andamento para criação, estorno e cancelamento de lançamento, e que concentra as mensagens fixas de recusa do contrato como constante única, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaLancamentoGuard.java`, dependente de T006
 - [ ] T010 Implementar `DiaController` com `POST /api/v1/dias/atual/encerrar`, que recebe o `diaId` exibido na tela, e `GET /api/v1/dias/encerrados`, sem expor os endpoints genéricos de escrita do `GenericController`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaController.java`, dependente de T008
 - [ ] T011 [P] Implementar `diaService.encerrarDia(diaId)` e `diaService.listarEncerrados()` no front-end, em `bendito-delivary-app/src/services/diaService.js`
 - [ ] T012 [P] Criar o esqueleto do front-end com Vite e React, caso a HU-001 ainda não tenha criado, em `bendito-delivary-app/`, com `package.json`, `vite.config.js` e `src/main.jsx`
@@ -71,7 +71,7 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 ### Implementação da História 1
 
 - [ ] T023 [US1] Adicionar a ação de encerrar o caixa na tela do dia, com confirmação, enviando o `diaId` exibido, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T008 e T011
-- [ ] T024 [US1] Depois do encerramento, substituir o estado da tela pelo `diaEmAndamento` devolvido ou recarregar o dia atual, sem montar o novo dia localmente, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T023
+- [ ] T024 [US1] Depois do encerramento, descartar o estado da tela e recarregar o dia atual com `GET /api/v1/dias/atual`, sem montar o novo dia localmente, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T023
 - [ ] T025 [US1] Garantir que a tela do dia carregue o dia em andamento atual ao abrir e depois de recarregar a página, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T024
 - [ ] T026 [US1] Exibir a mensagem de fechamento concluído e os totais zerados do novo dia, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T024
 
@@ -87,7 +87,7 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 
 ### Testes da História 2 (obrigatórios)
 
-- [ ] T027 [P] [US2] Teste unitário da guarda que recusa lançamento, estorno e cancelamento em dia encerrado, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaLancamentoGuardTest.java`
+- [ ] T027 [P] [US2] Teste unitário da guarda que recusa lançamento, estorno e cancelamento em dia encerrado ou que não é mais o dia em andamento, e que confere que as mensagens fixas coincidem com as do contrato, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaLancamentoGuardTest.java`
 - [ ] T028 [P] [US2] Teste de regressão de ponta a ponta de API que lança antes do fechamento, encerra, tenta lançar de novo e confere que nada é gravado, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaLancamentoGuardIT.java`
 - [ ] T029 [P] [US2] Teste de imutabilidade que confere que o recurso do dia não expõe rota de escrita além do encerramento e que os valores do dia encerrado não mudam depois das tentativas de escrita, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaImutabilidadeIT.java`
 - [ ] T030 [P] [US2] Teste Vitest do tratamento da mensagem de dia encerrado e da recarga do dia atual, em `bendito-delivary-app/tests/unit/diaEncerrado.test.jsx`
@@ -98,7 +98,7 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 
 - [ ] T033 [US2] Quando as rotas das HU-003 e HU-005 existirem, integrar `DiaLancamentoGuard` às rotas de criação de venda e de saída das HU-003 e HU-005, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/venda/` e `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/saida/`, dependente de T009
 - [ ] T034 [US2] Quando as rotas das HU-007 e HU-017 existirem, integrar `DiaLancamentoGuard` às rotas de estorno e de cancelamento das HU-007 e HU-017, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/movimentacao/` e `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/pedido/`, dependente de T009
-- [ ] T035 [US2] Tratar a resposta `422` de dia encerrado no front-end, mostrando a mensagem e recarregando o dia atual, em `bendito-delivary-app/src/services/diaService.js` e `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T011
+- [ ] T035 [US2] Reconhecer pela mensagem fixa do contrato a resposta `422` de dia encerrado no front-end, mostrando a mensagem e recarregando o dia atual, em `bendito-delivary-app/src/services/diaService.js` e `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T011
 - [ ] T036 [US2] Esconder ou desabilitar as ações de lançamento, estorno e cancelamento quando o dia exibido estiver encerrado, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T035
 
 **Checkpoint**: as Histórias 1 e 2 funcionam de forma independente. O dia encerrado é imutável e nenhuma tela antiga grava nele.

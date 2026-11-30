@@ -69,7 +69,17 @@ Código `200`.
 | `422` | `DIA_JA_ENCERRADO` | O `diaId` informado não é o do dia em andamento: outra aba ou outro acesso encerrou o mesmo dia antes |
 | `500` | `ERRO_INTERNO` | Falha inesperada, com a transação desfeita |
 
-O código de erro é o texto da mensagem. O corpo segue o formato de erro do `GlobalExceptionHandler`, com `ApiResponse.erro`:
+Os códigos da coluna `Código de erro` são os nomes usados nesta especificação e nos testes. O corpo não os leva, porque o `ApiResponse` atual não tem campo de código e o `core/` não muda por causa de um módulo. A tela reconhece cada situação pela mensagem fixa da tabela abaixo, mantida como constante única no back-end e conferida por teste. O corpo segue o formato de erro do `GlobalExceptionHandler`, com `ApiResponse.erro`:
+
+| Código de erro | Mensagem fixa |
+|---|---|
+| `SEM_DIA_EM_ANDAMENTO` | Não há dia em andamento para encerrar. |
+| `DIA_ID_OBRIGATORIO` | Informe o dia que está sendo encerrado. (devolvida como `[diaId] Informe o dia que está sendo encerrado.`) |
+| `DIA_SEM_MOVIMENTACOES` | Este dia não tem movimentações e não pode ser encerrado. |
+| `DIA_JA_ENCERRADO` | Este dia já foi encerrado. A tela foi atualizada para o dia em andamento. |
+| `DIA_ENCERRADO` | Este dia está encerrado e não aceita lançamentos. A tela foi atualizada para o dia em andamento. |
+
+Exemplo, para `DIA_JA_ENCERRADO`:
 
 ```json
 {
@@ -80,15 +90,15 @@ O código de erro é o texto da mensagem. O corpo segue o formato de erro do `Gl
 }
 ```
 
-`SEM_DIA_EM_ANDAMENTO` é lançado como `EntidadeNaoEncontradaException`, que já responde `404`. As regras `DIA_SEM_MOVIMENTACOES`, `DIA_JA_ENCERRADO` e `DIA_ENCERRADO` são lançadas como `BusinessException` ou `RuleValidationException`, que já respondem `422`. Nenhuma alteração no `core/` é necessária.
+`SEM_DIA_EM_ANDAMENTO` é lançado como `EntidadeNaoEncontradaException`, que já responde `404`. As regras `DIA_SEM_MOVIMENTACOES`, `DIA_JA_ENCERRADO` e `DIA_ENCERRADO` são lançadas como `BusinessException`, que responde `422` no formato `ApiResponse`. Não se usa `RuleValidationException` aqui, porque o `GlobalExceptionHandler` a devolve no formato `ErrorResponse`, com o texto em `message`, e a tela precisaria tratar dois formatos para a mesma recusa. `DIA_ID_OBRIGATORIO` é lançado como `FieldValidationException`, que responde `400` no formato `ErrorResponse`, com o texto `[diaId] Informe o dia que está sendo encerrado.` em `message`. A tela só interpreta o formato `ApiResponse` nas recusas de dia encerrado. Nenhuma alteração no `core/` é necessária.
 
 ## Recusar qualquer escrita em dia encerrado
 
-Qualquer rota que crie, altere, estorne ou cancele um lançamento de um dia encerrado, das histórias HU-003, HU-005, HU-007 e HU-017, por exemplo `POST /api/v1/dias/{diaId}/lancamentos` e `POST /api/v1/dias/{diaId}/lancamentos/{id}/estorno`, valida o estado do dia na mesma transação da gravação.
+Qualquer rota que crie, altere, estorne ou cancele um lançamento de um dia encerrado, das histórias HU-003, HU-005, HU-007 e HU-017, por exemplo `POST /api/v1/dias/{diaId}/lancamentos` e `POST /api/v1/dias/{diaId}/lancamentos/{id}/estorno`, valida o estado do dia na mesma transação da gravação. O pedido de criação identifica o dia pelo `diaId` do caminho, e é isso que permite recusar o lançamento de uma tela aberta antes do fechamento em vez de gravá-lo no dia novo.
 
 | Código | Código de erro | Situação |
 |---|---|---|
-| `422` | `DIA_ENCERRADO` | O dia informado está encerrado e não aceita escrita |
+| `422` | `DIA_ENCERRADO` | O dia informado está encerrado, ou não é mais o dia em andamento, e não aceita escrita |
 
 A escrita não é gravada. O front-end trata o `422` com a mensagem de dia encerrado, mostra o aviso e recarrega o dia atual.
 
@@ -134,7 +144,7 @@ Código `200`.
 | `itens[].dataInicio` | data no formato `AAAA-MM-DD` | Data de início do dia |
 | `itens[].horaInicio` | hora no formato `HH:MM:SS` | Horário de início do dia |
 | `itens[].encerradoEm` | data e hora com fuso | Momento do encerramento |
-| `itens[].totalLancamentos` | inteiro | Quantidade de lançamentos do dia encerrado |
+| `itens[].totalLancamentos` | inteiro | Quantidade de lançamentos registrados no dia encerrado, inclusive os estornados |
 | `itens[].totalEntradas` | decimal como texto | Soma de todas as vendas do dia encerrado |
 | `itens[].totalDespesas` | decimal como texto | Soma das saídas que não são sangria |
 | `itens[].totalSangrias` | decimal como texto | Soma das sangrias |
@@ -152,7 +162,7 @@ Os valores financeiros seguem as regras do Artigo VIII e são os mesmos calculad
 ## Contrato do front-end
 
 - `diaService.encerrarDia(diaId)` chama `POST /api/v1/dias/atual/encerrar` com o `diaId` exibido e devolve `diaEncerrado` e `diaEmAndamento`.
-- Depois do encerramento, a tela do dia usa o `diaEmAndamento` devolvido ou chama `GET /api/v1/dias/atual`, sem montar o novo dia por conta própria.
+- Depois do encerramento, a tela do dia descarta o estado local e chama `GET /api/v1/dias/atual`, sem montar o novo dia por conta própria. O `diaEmAndamento` da resposta serve de conferência e não é usado para montar a tela.
 - `diaService.listarEncerrados()` chama `GET /api/v1/dias/encerrados` para a listagem mínima do histórico.
-- Ao receber `422` com a mensagem de dia encerrado em uma escrita, a tela mostra a mensagem e chama `GET /api/v1/dias/atual` para exibir o dia em andamento atual.
+- Ao receber `422` com a mensagem fixa de `DIA_ENCERRADO` ou de `DIA_JA_ENCERRADO` em uma escrita, a tela mostra a mensagem e chama `GET /api/v1/dias/atual` para exibir o dia em andamento atual.
 - O dia encerrado é sempre somente leitura na interface, sem ação de lançar, alterar, estornar, cancelar ou reabrir.

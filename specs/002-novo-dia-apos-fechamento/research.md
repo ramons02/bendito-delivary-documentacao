@@ -10,7 +10,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Um único dia em andamento
 
-- **Decisão**: manter a restrição de unicidade parcial sobre o estado em andamento, já prevista na HU-001, e tratar o conflito de inserção devolvendo o dia já aberto. A transição usa o bloqueio da linha para que duas tentativas simultâneas não criem dois dias.
+- **Decisão**: manter a restrição de unicidade parcial sobre o estado em andamento, já prevista na HU-001, e tratar o conflito de inserção devolvendo o dia já aberto, só na criação preguiçosa da HU-001. Dentro do encerramento, um conflito na inserção do novo dia é falha: a transação é desfeita, o dia continua em andamento e a resposta é `500`. A transição usa o bloqueio da linha para que duas tentativas simultâneas não criem dois dias.
 - **Justificativa**: o sistema tem um único caixa. A garantia no banco protege contra abas simultâneas e contra falhas do front-end.
 - **Alternativas consideradas**: confiar apenas na checagem da aplicação, que é frágil em concorrência. Usar um identificador fixo para o dia aberto, que simplifica a unicidade mas engessa o histórico.
 
@@ -40,7 +40,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Comportamento do front-end depois do fechamento
 
-- **Decisão**: ao concluir o fechamento, a tela do dia descarta o estado local e chama a leitura do dia atual, que devolve o novo dia. Se um lançamento for recusado com `DIA_ENCERRADO`, a tela mostra a mensagem de dia encerrado e recarrega o dia atual, exibindo o novo dia em andamento.
+- **Decisão**: ao concluir o fechamento, a tela do dia descarta o estado local e chama a leitura do dia atual, que devolve o novo dia. O `diaEmAndamento` da resposta do fechamento não monta a tela. Se uma escrita for recusada com a mensagem fixa de dia encerrado, a tela mostra essa mensagem e recarrega o dia atual, exibindo o novo dia em andamento.
 - **Justificativa**: a tela nunca inventa o novo dia nem mantém dados velhos. A mesma leitura da HU-001 resolve os dois casos.
 - **Alternativas consideradas**: manter o novo dia na resposta do fechamento e montar a tela a partir dela, o que duplicaria a lógica de leitura. Recarregar a página inteira, que perde o contexto e é mais lento.
 
@@ -61,6 +61,12 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 - **Decisão**: conta como dia com movimentação. Só o dia sem nenhuma movimentação registrada é recusado.
 - **Justificativa**: a movimentação estornada permanece visível e auditável, conforme o Artigo VIII, então o fechamento tem o que conferir.
 - **Alternativas consideradas**: contar só movimentações ativas, o que impediria fechar um dia em que houve erro e estorno de tudo e obrigaria a deixá-lo aberto.
+
+## Reconhecimento das recusas pela tela
+
+- **Decisão**: cada recusa tem mensagem fixa, documentada no contrato e mantida como constante única no back-end. A tela reconhece a recusa por dia encerrado comparando a mensagem. Um teste confere que a constante e o contrato coincidem.
+- **Justificativa**: o `ApiResponse` atual não tem campo de código e o `core/` não muda por causa de um módulo (Artigo XII). Texto livre sem contrato quebraria a tela a cada ajuste de redação.
+- **Alternativas consideradas**: acrescentar o campo `codigo` ao `ApiResponse`, o que muda todas as respostas. Recarregar o dia atual depois de qualquer `422`, o que esconderia erros de preenchimento do operador.
 
 ## Formato de resposta e código de status
 
