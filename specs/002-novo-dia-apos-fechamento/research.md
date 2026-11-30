@@ -56,11 +56,18 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 - **Justificativa**: sem o `diaId`, uma aba desatualizada encerraria o dia novo já com lançamentos, e na corrida entre duas abas a segunda falharia pelo motivo errado, `DIA_SEM_MOVIMENTACOES`.
 - **Alternativas consideradas**: corpo vazio, que deixa a aba antiga fechar o dia errado. Versão otimista com contador de revisão, que pede um campo a mais sem ganho para um único caixa.
 
+## Dia inexistente ou id inválido
+
+- **Decisão**: o id do dia chega do cliente como texto decimal e o serviço o interpreta. Dia inexistente ou valor que não é número válido responde `404` com `DIA_NAO_ENCONTRADO` e a mensagem fixa `Dia não encontrado.`, constante única no back-end, em qualquer rota que receba o id do dia. No fechamento, a ordem é: campo, existência do dia, se é o dia em andamento, dia sem movimentações.
+- **Justificativa**: sem a interpretação no serviço, um id malformado cairia no erro genérico `500`.
+- **Alternativas consideradas**: validar o formato só no front-end, que não protege a API. Responder `400` para formato inválido, que daria dois códigos para a mesma situação percebida pelo operador.
+
 ## Dia só com movimentações estornadas
 
 - **Decisão**: conta como dia com movimentação. Só o dia sem nenhuma movimentação registrada é recusado.
 - **Justificativa**: a movimentação estornada permanece visível e auditável, conforme o Artigo VIII, então o fechamento tem o que conferir.
 - **Alternativas consideradas**: contar só movimentações ativas, o que impediria fechar um dia em que houve erro e estorno de tudo e obrigaria a deixá-lo aberto.
+- **Dependência**: a coluna `estornado_em` do lançamento é entregue pela HU-007, que ainda não tem spec. Os totais do histórico excluem estornados quando a coluna existir; antes disso nenhum lançamento está estornado.
 
 ## Reconhecimento das recusas pela tela
 

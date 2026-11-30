@@ -4,12 +4,12 @@ Fase 1 do plano. Descreve as entidades necessárias para registrar uma venda, se
 
 ## Lançamento do tipo venda
 
-A venda é um lançamento. A tabela de lançamentos nasce na HU-001, com `id`, `diaId`, `tipo`, `valor` e `registradoEm`. Esta história acrescenta os campos específicos da venda.
+A venda é um lançamento. A tabela de lançamentos nasce na HU-001, com `id`, `diaId`, `tipo`, `valor` e `registradoEm`. Esta história acrescenta os campos específicos da venda. `LancamentoModel`, em `business/lancamento`, estende `BaseModel` do `core/`, que traz `id` (Long) e `dataHoraCriacao`.
 
 | Campo | Descrição | Regra |
 |---|---|---|
-| `id` | Identificador do lançamento | Único, gerado na gravação |
-| `diaId` | Dia ao qual a venda pertence | Obrigatório, aponta para um dia existente e em andamento no momento da gravação |
+| `id` | Identificador do lançamento | `Long`, `BIGSERIAL`, único, gerado na gravação. Vem do `BaseModel` |
+| `diaId` | Dia ao qual a venda pertence | `Long`, obrigatório, aponta para um dia existente e em andamento no momento da gravação |
 | `tipo` | Natureza do lançamento | `VENDA` nesta história. `SAIDA` entra pela HU-005 |
 | `valor` | Valor da venda | Obrigatório, decimal com duas casas, maior que zero e no máximo 99999.99 |
 | `canal` | Canal de venda | Obrigatório quando o tipo é `VENDA`. Um dos cinco códigos fixos |
@@ -17,6 +17,8 @@ A venda é um lançamento. A tabela de lançamentos nasce na HU-001, com `id`, `
 | `descricao` | Descrição ou identificação do pedido | Opcional, no máximo 80 caracteres, sem espaços nas pontas. Vazia vale como ausente |
 | `origem` | De onde veio o lançamento | `MANUAL` nesta história. A HU-015 acrescenta `PEDIDO`. Padrão `MANUAL` |
 | `registradoEm` | Data e hora do registro | Obrigatório, gravado pelo servidor no fuso do restaurante, nunca recebido da tela |
+| `criadoEm` | Data e hora de criação da linha | É o `data_hora_criacao` do `BaseModel`, gravado pelo servidor |
+| `ativo` | Indicador de linha ativa | Sempre verdadeiro. Não há exclusão lógica, e nenhum lançamento é removido |
 
 Códigos de canal:
 
@@ -61,7 +63,7 @@ Esta história garante que cada venda guarda a forma de pagamento sem ambiguidad
 
 ## Campos derivados expostos pelo contrato
 
-- `estornado`: indicador de que a venda foi estornada. É da HU-007 e não aparece na resposta desta história.
+- `estornado`: indicador de que a venda foi estornada, derivado da coluna `estornado_em` (nula quando não estornado). A coluna e o estorno são entregues pela HU-007, que ainda não tem spec, e esta história depende dela para esse campo. Não aparece na resposta desta história, e antes da HU-007 nenhuma venda está estornada.
 - `valor`: devolvido como texto decimal com duas casas, como `"32.50"`, igual ao tratamento dos valores financeiros do contrato da HU-002.
 
 ## Relação entre as entidades
@@ -74,4 +76,4 @@ Uma venda pertence a um único dia. Um dia tem zero ou muitas vendas.
 
 ## Estados
 
-A venda não tem estados nesta história. Ela é gravada de uma vez, completa e sem alteração. O estado de estornada chega com a HU-007.
+A venda não tem estados nesta história. Ela é gravada de uma vez, completa e sem alteração. O estado de estornada chega com a HU-007, que entrega a coluna `estornado_em`.

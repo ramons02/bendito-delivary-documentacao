@@ -7,14 +7,14 @@ Guia para provar, de ponta a ponta, que a venda é registrada, validada e proteg
 - Back-end do repositório `bendito-delivary-api` compilado e com PostgreSQL disponível, com as migrations até a V4 aplicadas.
 - Front-end do repositório `bendito-delivary-app` instalado.
 - Sessão de administrador válida para as chamadas de API. A proteção das rotas depende da HU-013 (login do administrador).
-- Um dia em andamento, criado pela HU-001, e o `diaId` dele.
+- Um dia em andamento, criado pela HU-001, e o `diaId` dele, um número como `17`.
 - A data e a hora usam o fuso do restaurante configurado no servidor, e não o relógio do dispositivo do operador.
 - Para o ponta a ponta de API, PostgreSQL real via Testcontainers ou uma instância local.
 
 ## Cenário 1: registrar uma venda completa
 
 1. Chame `POST /api/v1/dias/{diaId}/lancamentos` com `tipo` `VENDA`, `valor` `32.50`, `canal` `WHATSAPP_BALCAO`, `formaPagamento` `DINHEIRO` e `descricao` `Marmita grande`.
-2. Confira que a resposta é `201` e traz `id`, `diaId`, `valor` igual a `32.50`, `origem` igual a `MANUAL` e `registradoEm` com o horário do servidor.
+2. Confira que a resposta é `201` e traz `id` e `diaId` como números, `valor` igual a `32.50`, `origem` igual a `MANUAL` e `registradoEm` com o horário do servidor.
 3. Confira que a venda está gravada no dia e que o horário não veio da requisição.
 4. Abra a tela do dia e confirme que a venda aparece no topo da listagem e que os totais mudaram.
 
@@ -89,7 +89,7 @@ Resultado esperado: a venda nunca cai no dia errado sem o operador confirmar de 
 
 ## Cenário 10: dia que não existe
 
-1. Chame a rota com um `diaId` inexistente e com um `diaId` em formato inválido.
+1. Chame a rota com um `diaId` numérico inexistente, como `999999`, e com um `diaId` em formato inválido, como `abc`.
 2. Confira `404` com a mensagem `Dia não encontrado.` nos dois casos.
 
 Resultado esperado: nenhum erro interno para um dia inexistente.

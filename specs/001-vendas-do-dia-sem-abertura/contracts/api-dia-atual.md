@@ -16,7 +16,7 @@ Código `200`.
 
 ```json
 {
-  "id": "550e8400-e29b-41d4-a716-446655440000",
+  "id": 17,
   "dataInicio": "2026-11-30",
   "horaInicio": "08:15:00",
   "estado": "EM_ANDAMENTO",
@@ -27,7 +27,7 @@ Código `200`.
 
 | Campo | Tipo | Descrição |
 |---|---|---|
-| `id` | texto | Identificador do dia |
+| `id` | número inteiro | Identificador do dia (`Long`, gerado pelo banco), enviado como número no JSON |
 | `dataInicio` | data no formato `AAAA-MM-DD` | Data em que o dia foi criado |
 | `horaInicio` | hora no formato `HH:MM:SS` | Horário em que o dia foi criado |
 | `estado` | texto | `EM_ANDAMENTO` nesta história |
@@ -40,6 +40,8 @@ Código `200`.
 |---|---|
 | `401` | Sem sessão de administrador válida |
 | `500` | Falha inesperada ao ler ou criar o dia |
+
+Esta rota não recebe o id do dia, por isso não tem `404`. Nas rotas das outras histórias que recebem o id do dia (caminho de rota ou corpo), o id viaja como texto decimal e é interpretado pelo serviço. Dia inexistente ou id de formato inválido responde `404` com o código `DIA_NAO_ENCONTRADO` e a mensagem fixa "Dia não encontrado.", lançada como `EntidadeNaoEncontradaException` a partir de uma constante única no back-end, para um valor inválido não cair no erro genérico `500`.
 
 ## Contrato do front-end
 

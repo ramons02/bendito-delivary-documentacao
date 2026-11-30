@@ -5,14 +5,14 @@
 
 ## Resumo
 
-Esta funcionalidade garante um dia de caixa sempre em andamento, criado automaticamente no primeiro acesso, sem etapa de abertura. A tela identifica o dia com a data e o horário reais de início, e exibe um aviso quando o dia começou em data anterior, sem bloquear lançamentos. No protótipo atual a regra já existe em React com dados no navegador. A implementação de produção terá um módulo de domínio do dia no back-end Java com PostgreSQL e uma tela no front-end React, seguindo a arquitetura da constituição.
+Esta funcionalidade garante um dia de caixa sempre em andamento, criado automaticamente no primeiro acesso, sem etapa de abertura. A tela identifica o dia com a data e o horário reais de início, e exibe um aviso quando o dia começou em data anterior, sem bloquear lançamentos. No protótipo atual a regra já existe em React com dados no navegador. A implementação de produção terá módulos de domínio do dia e do lançamento no back-end Java com PostgreSQL e uma tela no front-end React, seguindo a arquitetura da constituição.
 
 ## Contexto Técnico
 
 - **Linguagem e versão**: Java 25 no back-end, JavaScript com React 19 no front-end.
 - **Dependências principais**: Spring Boot 4.1 com `JdbcTemplate` e SQL explícito no back-end, sem Spring Data JPA. React com Vite no front-end.
 - **Armazenamento**: PostgreSQL na aplicação final. O `localStorage` fica restrito ao protótipo.
-- **Testes**: JUnit 5 com Mockito para serviços e validações, Testcontainers com PostgreSQL real para ponta a ponta de API, Vitest para funções e componentes do front-end, Playwright para tela em computador e em largura de celular.
+- **Testes**: JUnit 5 com Mockito, sem Spring, para serviços e validações (classes `Test`), Testcontainers com PostgreSQL real para ponta a ponta de API e regressão (classes `IT`), Vitest para funções e componentes do front-end, Playwright para tela em computador e em largura de celular.
 - **Plataforma alvo**: aplicação web responsiva, usada no balcão em computador, tablet e celular.
 - **Tipo de projeto**: aplicação web com back-end e front-end separados, nos repositórios `bendito-delivary-api` e `bendito-delivary-app`.
 - **Metas de desempenho**: o dia em andamento deve estar disponível assim que a tela carrega, sem etapa perceptível de abertura. Não há meta numérica específica nesta história.
@@ -68,17 +68,25 @@ bendito-delivary-api/
 │   │   ├── service/
 │   │   ├── repository/
 │   │   ├── validation/
-│   │   └── exception/
+│   │   └── exceptions/
 │   └── business/
-│       └── dia/
-│           ├── DiaController.java
-│           ├── DiaDTO.java
-│           ├── Dia.java
-│           ├── DiaMapper.java
-│           ├── DiaRepository.java
-│           ├── DiaService.java
-│           └── DiaValidation.java
-└── src/test/java/br/com/benditofogao/business/dia/
+│       ├── dia/
+│       │   ├── DiaModel.java
+│       │   ├── DiaDTO.java
+│       │   ├── DiaMapper.java
+│       │   ├── IDiaRepository.java
+│       │   ├── DiaRepositoryImpl.java
+│       │   ├── IDiaService.java
+│       │   ├── DiaService.java
+│       │   ├── IDiaValidation.java
+│       │   ├── DiaValidation.java
+│       │   ├── DiaController.java
+│       │   └── DiaLancamentoGuard.java   (entregue pela HU-002 e usada pela HU-003)
+│       └── lancamento/
+│           ├── LancamentoModel.java      (criado nesta HU, com a tabela lancamento)
+│           └── (interfaces I e Impl de repositório e serviço, no padrão do módulo cardapio)
+├── src/main/resources/db/migration/      (V2 cria dia e lancamento)
+└── src/test/java/br/com/benditofogao/business/dia/   (sufixo Test para unitário, IT para ponta a ponta e regressão)
 
 bendito-delivary-app/
 ├── src/
@@ -89,7 +97,7 @@ bendito-delivary-app/
     └── e2e/
 ```
 
-**Decisão de estrutura**: criar um módulo `dia` no `business/` da API, com as classes no padrão da skill `java-arquitetura`, e reaproveitar o `core/` sem reescrevê-lo. No front-end, a tela do dia consome um serviço de API para obter o dia em andamento e não calcula a criação do dia por conta própria.
+**Decisão de estrutura**: criar os módulos `dia` e `lancamento` no `business/` da API, com as classes no padrão da skill `java-arquitetura` (interfaces com prefixo `I` e implementações `Impl`). O `Lancamento` fica em `business/lancamento`, e não em `business/dia`: a HU-001 cria o `LancamentoModel` e a tabela `lancamento`, e o módulo `dia` só lê a contagem de lançamentos por SQL. Os identificadores do dia e do lançamento são `Long` (`BIGSERIAL`). A migration desta história é a `V2` (a `V3` e a `V4` pertencem às HU-002 e HU-003). O `core/` é reaproveitado sem ser reescrito. No front-end, a tela do dia consome um serviço de API para obter o dia em andamento e não calcula a criação do dia por conta própria.
 
 ## Rastreamento de Complexidade
 

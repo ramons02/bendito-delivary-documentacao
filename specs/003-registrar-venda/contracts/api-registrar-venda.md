@@ -43,7 +43,7 @@ Código `201`. O corpo é a venda gravada, direto, como o `ItemCardapioControlle
 ```json
 {
   "id": 4821,
-  "diaId": "550e8400-e29b-41d4-a716-446655440000",
+  "diaId": 17,
   "tipo": "VENDA",
   "valor": "32.50",
   "canal": "WHATSAPP_BALCAO",
@@ -56,8 +56,8 @@ Código `201`. O corpo é a venda gravada, direto, como o `ItemCardapioControlle
 
 | Campo | Tipo | Descrição |
 |---|---|---|
-| `id` | número | Identificador da venda, gerado na gravação |
-| `diaId` | texto | Dia ao qual a venda pertence, no mesmo formato do dia na HU-002 |
+| `id` | número (Long) | Identificador da venda, gerado na gravação por `BIGSERIAL` |
+| `diaId` | número (Long) | Dia ao qual a venda pertence, no mesmo formato do dia na HU-002 |
 | `tipo` | texto | `VENDA` |
 | `valor` | texto decimal | Valor com duas casas |
 | `canal` | texto | Código do canal |
@@ -84,7 +84,7 @@ O servidor confere nesta ordem: os campos do corpo, depois a existência do dia,
 
 ### Formato do erro de campo
 
-Os erros de campo são lançados como `FieldValidationException`, que o `GlobalExceptionHandler` devolve com status `400` no formato `ErrorResponse`, com o texto `[campo] mensagem` em `message`:
+Os erros de campo são lançados como `FieldValidationException`, de `core/exceptions`, que o `GlobalExceptionHandler` devolve com status `400` no formato `ErrorResponse`, com o texto `[campo] mensagem` em `message`:
 
 ```json
 {
@@ -121,16 +121,20 @@ As recusas de dia usam o formato `ApiResponse`, como definido na HU-002.
 
 `DIA_NAO_ENCONTRADO` é lançado como `EntidadeNaoEncontradaException`. `DIA_ENCERRADO` é lançado como `BusinessException`, o mesmo erro e a mesma mensagem da HU-002, definidos uma vez na constante única da guarda. Não se usa `RuleValidationException`, porque o handler a devolve no formato `ErrorResponse`.
 
-O `diaId` do caminho é lido como texto e interpretado pelo serviço. Um `diaId` em formato inválido responde `404 DIA_NAO_ENCONTRADO`. Se o caminho fosse tipado, o erro de conversão cairia na resposta genérica de erro interno.
+O `diaId` do caminho viaja como texto decimal, como `17`, e é interpretado pelo serviço, mesmo sendo `Long`. Um `diaId` em formato inválido responde `404 DIA_NAO_ENCONTRADO`, com a mesma mensagem fixa e a mesma constante única da HU-002. Se o caminho fosse tipado, o erro de conversão cairia na resposta genérica de erro interno.
 
-Nenhuma alteração no `core/` é necessária.
+Nenhuma alteração no `core/` é necessária. As exceções vêm de `core/exceptions`.
 
 ## Garantias
 
 - A venda é gravada por inteiro ou não é gravada. Não existe venda pela metade.
 - Nenhuma venda é gravada em dia encerrado, nem em dia que deixou de ser o dia em andamento.
 - A rota não aceita alteração nem exclusão de venda: os métodos `PUT`, `PATCH` e `DELETE` sobre o recurso de lançamentos não existem nesta história. Corrigir é estornar, pela HU-007.
-- A resposta nunca traz informação de outro lançamento nem do dia além do `diaId`.
+- A resposta traz `id` e `diaId` como números `Long`, e nunca traz informação de outro lançamento nem do dia além do `diaId`.
+
+## Dependências
+
+- HU-007: entrega a coluna `estornado_em` do lançamento (nula quando não estornado) e o estorno. Esta história não lê nem grava essa coluna, e a resposta não traz `estornado`.
 
 ## Extensões previstas, sem mudar este contrato
 
