@@ -1,0 +1,68 @@
+Nota: este é o documento original do escopo. Parte das regras foi substituída pela CONSTITUICAO.md e pelas histórias em docs/HUs. Mudanças principais: não há abertura de caixa com fundo de troco nem bloqueio de lançamentos, pois o dia está sempre em andamento e só o fechamento no fim do dia permanece; a aplicação passou a ter página de apresentação e login com perfil único de administrador; o back-end será Java 25 com PostgreSQL; cardápio de itens, emissão de pedidos com impressão, telefone do cliente e mensagens prontas de WhatsApp por link sem custo (sem API) entraram no escopo, apesar de a lista de fora do escopo abaixo citar frente de caixa e comandas. Onde houver divergência, vale a constituição.
+
+Escopo do Projeto: Sistema de Controle de Caixa Delivery
+1. Objetivo do Projeto
+Desenvolver uma aplicação web leve e direta para o controle financeiro operacional diário de um restaurante delivery, permitindo o acompanhamento de entradas, saídas, troco e o fechamento diário de turnos sem a complexidade de um ERP completo.
+
+2. Escopo Funcional (O que o sistema faz)
+Gestão de Turnos (Abertura e Fechamento Diário):
+
+Abertura de caixa diário com registro do fundo de troco (saldo inicial em dinheiro na gaveta).
+
+Bloqueio de lançamentos financeiros enquanto não houver um turno aberto.
+
+Fechamento diário com conferência cega/manual do valor físico contado na gaveta.
+
+Cálculo automático de quebra de caixa (identificando se houve sobra, falta ou batimento exato).
+
+Controle de Entradas (Receitas e Vendas):
+
+Registro rápido de vendas vinculadas ao turno ativo.
+
+Classificação por Canal de Venda (WhatsApp/Balcão, iFood, App Próprio, Rappi/Outros).
+
+Classificação por Forma de Pagamento (Dinheiro, PIX, Cartão de Crédito, Cartão de Débito, Voucher/VR, Pago Online no App).
+
+Calculadora de Troco: Cálculo instantâneo do valor a devolver ao cliente para pedidos pagos em dinheiro.
+
+Controle de Saídas (Despesas e Sangrias):
+
+Registro de retiradas do caixa durante o expediente.
+
+Categorização específica para a rotina de delivery: Pagamento de Motoboys (diárias ou taxas de entrega), Compras Emergenciais (insumos, gás, embalagens) e Sangrias (retirada de excesso de dinheiro da gaveta).
+
+Identificação da origem do recurso utilizado na saída (Dinheiro da gaveta ou Conta/PIX).
+
+Painel de Resumo em Tempo Real (Dashboard do Dia):
+
+Exibição consolidada do Saldo Atual em Gaveta (Fundo de troco + Vendas em dinheiro − Saídas em dinheiro).
+
+Totalização separada de Recebimentos Digitais (PIX, cartões e repasses online).
+
+Total de entradas, total de saídas e saldo líquido do dia.
+
+Listagem cronológica das movimentações do turno com opção de estorno/exclusão em caso de erro de digitação.
+
+Histórico e Auditoria:
+
+Armazenamento de todos os caixas encerrados anteriormente.
+
+Consulta detalhada de fechamentos passados (data, horário de abertura/fechamento, valores apurados e eventuais diferenças).
+
+Exportação de relatórios (CSV/Impressão) para conferência contábil ou gerencial.
+
+3. Fora do Escopo (O que NÃO faz parte desta versão)
+Gestão de estoque, fichas técnicas ou baixa automática de ingredientes.
+
+Frente de caixa (PDV) para montagem de cardápio, controle de mesas ou impressão de comandas na cozinha.
+
+Emissão de documentos fiscais (NFC-e, SAT, NF-e).
+
+Integração automática via API com plataformas externas (como importação automática de pedidos do iFood).
+
+Controle de contas a pagar de longo prazo ou folha de pagamento mensal completa.
+
+4. Entregáveis Técnicos
+Interface Web Responsiva: Tela única otimizada para uso rápido tanto em computador quanto em celular/tablet no balcão.
+
+Persistência de Dados: Armazenamento estruturado (local ou em banco de dados em nuvem como Supabase) garantindo que os registros não se percam ao fechar o navegador.
