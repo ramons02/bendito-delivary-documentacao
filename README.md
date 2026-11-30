@@ -84,5 +84,5 @@ O acesso ao sistema pede login. O usuário é `admin`, e a senha de demonstraç�
 
 * Histórias de usuário: 23, todas em validação.
 * Protótipo: navegável e responsivo para computador, tablet e celular.
-* Testes automáticos: testes de tela com Playwright em `prototipo/tests/e2e/`, em computador e em largura de celular, cobrindo os fluxos das histórias. A disposição transitória do Artigo XI está cumprida. A esteira que roda a suíte a cada pedido de merge ainda não foi configurada.
+* Testes automáticos: testes de tela com Playwright em `prototipo/tests/e2e/`, em computador e em largura de celular, cobrindo os fluxos das histórias. A disposição transitória do Artigo XI está cumprida. A esteira do GitHub Actions roda a suíte a cada pedido de merge, e o segredo `PROTOTIPO_SENHA` precisa estar cadastrado no repositório para os testes de login correto rodarem.
 * Back-end, autenticação real e hospedagem: ainda não definidos.
