@@ -20,7 +20,7 @@ O Playwright sobe sozinho o servidor do protótipo (`npm run dev`) na porta 5199
 
 ## Esteira
 
-O fluxo `.github/workflows/testes-prototipo.yml` roda a suíte a cada pedido de merge e a cada envio para `main` ou `dev` que altere o protótipo. Ele instala as dependências, gera a versão de produção e roda os testes nas duas larguras. Para os testes de login com a credencial correta rodarem na esteira, o responsável cadastra o segredo `PROTOTIPO_SENHA` em Configurações, Segredos e variáveis, Actions, do repositório. Sem o segredo, esses 2 testes ficam ignorados e o restante roda.
+O fluxo `.github/workflows/testes-prototipo.yml` roda a suíte a cada pedido de merge e a cada envio para `main` que altere o protótipo. Ele instala as dependências, gera a versão de produção e roda os testes nas duas larguras. Para os testes de login com a credencial correta rodarem na esteira, o responsável cadastra o segredo `PROTOTIPO_SENHA` em Configurações, Segredos e variáveis, Actions, do repositório. Sem o segredo, esses 2 testes ficam ignorados e o restante roda.
 
 ## Como os testes funcionam
 
