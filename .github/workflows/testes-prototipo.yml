@@ -7,7 +7,7 @@ on:
       - 'prototipo/**'
       - '.github/workflows/testes-prototipo.yml'
   push:
-    branches: [main, dev]
+    branches: [main]
     paths:
       - 'prototipo/**'
 
