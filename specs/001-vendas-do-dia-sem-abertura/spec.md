@@ -20,7 +20,7 @@ O sistema de caixa da marmitaria não tem etapa de abertura. O dia está sempre 
 
 ## Cenários de Uso e Testes (obrigatório)
 
-### História 1 - Lançar vendas já na abertura do sistema (Prioridade: P1)
+### História 1: Lançar vendas já na abertura do sistema (Prioridade: P1)
 
 Como responsável pelo caixa, quero abrir o sistema e já poder lançar as vendas do dia, para registrar sem etapas extras durante o movimento.
 
@@ -36,7 +36,7 @@ Como responsável pelo caixa, quero abrir o sistema e já poder lançar as venda
 
 ---
 
-### História 2 - Reconhecer o dia em andamento no topo da tela (Prioridade: P2)
+### História 2: Reconhecer o dia em andamento no topo da tela (Prioridade: P2)
 
 Como responsável pelo caixa, quero ver no topo da tela a data e o horário de início do dia em andamento, para ter certeza de que estou lançando no dia certo.
 
@@ -52,7 +52,7 @@ Como responsável pelo caixa, quero ver no topo da tela a data e o horário de i
 
 ---
 
-### História 3 - Aviso de dia iniciado em data anterior (Prioridade: P3)
+### História 3: Aviso de dia iniciado em data anterior (Prioridade: P3)
 
 Como responsável pelo caixa, quero ser avisado quando o dia em andamento começou em uma data anterior, para lembrar de fechar o caixa do dia, sem que o aviso atrapalhe os lançamentos.
 
@@ -92,8 +92,8 @@ Como responsável pelo caixa, quero ser avisado quando o dia em andamento começ
 
 ### Entidades-Chave
 
-- **Dia em andamento**: representa o período operacional aberto do caixa. Tem data de início, horário de início, a coleção de lançamentos do dia e o estado em andamento. Existe no máximo um dia em andamento por vez. O encerramento não faz parte desta história.
-- **Lançamento**: representa uma venda ou uma saída pertencente ao dia em andamento. Tem tipo, valor e momento do registro. O detalhamento de como uma venda ou saída é criada pertence a histórias próprias; aqui interessa que o dia receba esses lançamentos e os preserve.
+- **Dia em andamento**: representa o período operacional aberto do caixa. Tem identificador numérico, data de início, horário de início, a coleção de lançamentos do dia e o estado em andamento. Existe no máximo um dia em andamento por vez. O encerramento não faz parte desta história.
+- **Lançamento**: representa uma venda ou uma saída pertencente ao dia em andamento. Tem identificador numérico, tipo, valor e momento do registro. O detalhamento de como uma venda ou saída é criada pertence a histórias próprias; aqui interessa que o dia receba esses lançamentos e os preserve.
 
 ## Critérios de Sucesso (obrigatório)
 

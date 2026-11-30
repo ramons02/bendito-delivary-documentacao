@@ -39,7 +39,9 @@ Observação sobre o ramo: `docs/hu-003-registrar-venda` foi criado a partir da 
 
 Observação sobre a HU-015: `LancamentoService.registrarVenda` é reaproveitado pela venda automática do pedido, e o limite de 80 caracteres da descrição vale também por dentro do back-end. A descrição montada pelo pedido, com o número e o nome do cliente, precisa caber nesse limite. Se não couber, a HU-015 propõe a mudança do limite em vez de contorná-lo.
 
-Observação sobre o identificador do dia: o exemplo da HU-002 mostra o `diaId` como UUID, e o `core/` atual usa `Long` gerado por `BIGSERIAL`, como no módulo `cardapio`. Esta história trata o `diaId` como texto opaco, igual ao do contrato da HU-002, e o serviço o interpreta. O tipo definitivo é decidido na implementação da HU-001, sem mudar este contrato. O identificador da venda segue o padrão do `core/`, número gerado.
+Observação sobre os identificadores: o `diaId` e o `id` da venda são `Long`, gerados por `BIGSERIAL`, e viajam como número na resposta, como `17`. `LancamentoModel` estende `BaseModel` do `core/` (`id` Long e `dataHoraCriacao`). O `criadoEm` do modelo de dados é o `data_hora_criacao`, e `ativo` fica sempre verdadeiro, sem exclusão lógica. O `diaId` do caminho continua sendo lido como texto decimal e interpretado pelo serviço, para um valor inválido responder `404 DIA_NAO_ENCONTRADO` e não cair no erro genérico `500`.
+
+Observação sobre o estorno: a coluna `estornado_em` do lançamento é entregue pela HU-007, que ainda não tem spec. Esta história depende dela só para o indicador `estornado`, que não aparece na resposta daqui.
 
 Observação sobre o Artigo XI: a disposição transitória, que traz as verificações do protótipo para o repositório como testes Playwright antes de funcionalidades novas, é tarefa da HU-001 e precede esta implementação.
 
@@ -89,7 +91,7 @@ bendito-delivary-api/
 │           ├── LancamentoValidation.java
 │           └── LancamentoController.java
 ├── src/main/resources/db/migration/
-│   ├── V2__cria_dia.sql (da HU-001, com a tabela lancamento)
+│   ├── V2__cria_dia_e_lancamento.sql (da HU-001, com a tabela lancamento)
 │   ├── V3__adiciona_encerrado_em_dia.sql (da HU-002)
 │   └── V4__adiciona_campos_de_venda_em_lancamento.sql (desta história)
 └── src/test/java/br/com/beneditofogao/business/lancamento/
@@ -121,11 +123,11 @@ bendito-delivary-app/
 
 **Decisão de estrutura**: criar o módulo `lancamento` no `business/`, ao lado do módulo `dia`, seguindo o padrão real do módulo `cardapio`: `LancamentoModel`, `LancamentoDTO`, `LancamentoMapper`, `ILancamentoRepository`, `LancamentoRepositoryImpl`, `ILancamentoService`, `LancamentoService`, `ILancamentoValidation`, `LancamentoValidation` e `LancamentoController`. O módulo reaproveita a guarda `DiaLancamentoGuard` do módulo `dia` e não reescreve o `core/`.
 
-**Alinhamento com as histórias anteriores**: a HU-001 prevê a classe `Lancamento` dentro do módulo `dia`, e a HU-002 cita as pastas `venda` e `saida` para integrar a guarda. Como a rota de lançamentos é única e serve venda e saída, esta história concentra o controlador, o serviço e a validação de lançamentos no módulo `lancamento`. A classe de modelo prevista na HU-001 passa a se chamar `LancamentoModel` e vive aqui, e a guarda da HU-002 é chamada pelo serviço deste módulo. Os caminhos citados na tarefa de integração da HU-002 são ajustados na implementação, sem mudar o comportamento.
+**Alinhamento com as histórias anteriores**: a rota de lançamentos é única e serve venda e saída, então esta história concentra o controlador, o serviço e a validação de lançamentos em `business/lancamento`, com `LancamentoModel` estendendo `BaseModel`. A guarda `DiaLancamentoGuard` fica em `business/dia` e é chamada pelo serviço deste módulo. A criação de venda e de saída (HU-003 e HU-005) e o estorno (HU-007) vivem em `business/lancamento`, e o cancelamento de pedido (HU-017) em `business/pedido`. Não existem pastas `venda`, `saida` nem `movimentacao`. As migrations são V2 (HU-001), V3 (HU-002) e V4 (esta).
 
 **Controlador sem endpoints genéricos**: o `LancamentoController` não herda do `GenericController`, para não expor leitura, alteração nem exclusão de lançamentos. O único caminho de escrita desta história é o registro da venda. Listagem e estorno entram na HU-007.
 
-**Validação e erros**: a validação lança `FieldValidationException` para erro de campo, que o handler devolve em `400` com `[campo] mensagem`. As recusas de dia usam `EntidadeNaoEncontradaException` para `404` e `BusinessException` para `422`, no formato `ApiResponse`. O módulo `cardapio` usa `NegocioException` para campos, que não identifica o campo; esta história diverge de propósito, porque precisa dizer qual campo corrigir. As mensagens ficam em uma constante única, `MensagensLancamento`, e a de dia encerrado é a mesma da HU-002.
+**Validação e erros**: a validação lança `FieldValidationException` (de `core/exceptions`) para erro de campo, que o handler devolve em `400` com `[campo] mensagem`. As recusas de dia usam `EntidadeNaoEncontradaException` para `404` e `BusinessException` para `422`, no formato `ApiResponse`. O módulo `cardapio` usa `NegocioException` para campos, que não identifica o campo; esta história diverge de propósito, porque precisa dizer qual campo corrigir. As mensagens ficam em uma constante única, `MensagensLancamento`, e a de dia encerrado é a mesma da HU-002.
 
 **Ordem das verificações no serviço**: primeiro os campos, que não exigem acesso ao banco, depois o dia com a linha travada, depois a gravação. Se os campos estiverem inválidos, a resposta é `400` mesmo que o dia tenha encerrado.
 

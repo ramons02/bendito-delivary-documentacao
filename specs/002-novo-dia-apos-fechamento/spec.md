@@ -27,7 +27,7 @@ O cálculo e a conferência do fechamento, com a contagem cega e a quebra de cai
 
 ## Cenários de Uso e Testes (obrigatório)
 
-### História 1 - Continuar lançando em um dia novo logo após o fechamento (Prioridade: P1)
+### História 1: Continuar lançando em um dia novo logo após o fechamento (Prioridade: P1)
 
 Como responsável pelo caixa, quero que, ao encerrar o caixa, um novo dia já esteja pronto e vazio, para continuar lançando sem nenhuma etapa extra.
 
@@ -44,7 +44,7 @@ Como responsável pelo caixa, quero que, ao encerrar o caixa, um novo dia já es
 
 ---
 
-### História 2 - Proteger o dia encerrado contra qualquer escrita (Prioridade: P2)
+### História 2: Proteger o dia encerrado contra qualquer escrita (Prioridade: P2)
 
 Como responsável pelo caixa, quero que o dia encerrado não aceite mais escrita, para que os valores do fechamento não mudem depois de conferidos.
 
@@ -61,7 +61,7 @@ Como responsável pelo caixa, quero que o dia encerrado não aceite mais escrita
 
 ---
 
-### História 3 - Consultar o dia encerrado no histórico (Prioridade: P3)
+### História 3: Consultar o dia encerrado no histórico (Prioridade: P3)
 
 Como responsável pelo caixa, quero que o dia encerrado fique disponível no histórico logo após o fechamento, com seus valores, para consultar a qualquer momento. As movimentações do dia encerrado são consultadas no detalhe da HU-010.
 
@@ -87,6 +87,7 @@ Como responsável pelo caixa, quero que o dia encerrado fique disponível no his
 - Dia cujas movimentações foram todas estornadas: pode ser fechado, porque as movimentações continuam registradas.
 - Aba aberta antes do fechamento tentando lançar depois dele: o lançamento é recusado e a tela passa a mostrar o dia em andamento atual.
 - Tentativa de estornar ou cancelar um lançamento de dia encerrado: a operação é recusada e os valores do fechamento continuam iguais.
+- Pedido de fechamento ou de lançamento com um dia que não existe ou com um identificador que não é um número válido: o sistema responde que o dia não foi encontrado, com mensagem fixa, e nada muda.
 - Fechar e reabrir o sistema logo após o fechamento: o dia encerrado continua no histórico e o novo dia continua em andamento, vazio.
 - Vários fechamentos em sequência: cada um encerra o dia em andamento e cria outro, mantendo sempre um único dia em andamento.
 - Histórico sem nenhum dia encerrado: a tela do histórico informa que ainda não há dias encerrados, sem erro.
@@ -112,6 +113,9 @@ Como responsável pelo caixa, quero que o dia encerrado fique disponível no his
 - **FR-013**: O pedido de fechamento e o pedido de criação de lançamento MUST identificar o dia que a tela exibe. IF esse dia não for o dia em andamento, THEN o sistema MUST recusar o pedido como dia já encerrado, sem encerrar nenhum outro dia e sem gravar o lançamento no dia novo.
 - **FR-014**: As recusas desta funcionalidade MUST ter mensagem fixa e documentada no contrato, para que a tela reconheça a recusa por dia encerrado e recarregue o dia atual, sem depender de interpretar texto livre.
 - **FR-015**: A quantidade de lançamentos de um dia MUST contar todos os lançamentos registrados, inclusive os estornados.
+- **FR-016**: IF o dia informado em qualquer pedido que receba o identificador do dia não existir ou o identificador não for um número válido, THEN o sistema MUST responder `404` com o código de erro `DIA_NAO_ENCONTRADO` e a mensagem fixa `Dia não encontrado.`, em vez do erro genérico `500`. O identificador do dia chega como texto decimal e é interpretado pelo serviço.
+- **FR-017**: As verificações do fechamento MUST seguir a ordem: campo `diaId` informado (`DIA_ID_OBRIGATORIO`), existência do dia (`DIA_NAO_ENCONTRADO`), se é o dia em andamento (`DIA_JA_ENCERRADO`) e dia sem movimentações (`DIA_SEM_MOVIMENTACOES`).
+- **FR-018**: Os totais de entradas, despesas, sangrias e resultado do histórico MUST excluir os lançamentos estornados quando a coluna de estorno do lançamento existir. Essa coluna (`estornado_em`) é entregue pela HU-007, que ainda não tem spec; antes dela nenhum lançamento está estornado.
 
 ### Entidades-Chave
 
@@ -142,3 +146,5 @@ Como responsável pelo caixa, quero que o dia encerrado fique disponível no his
 - O histórico lê os dias encerrados existentes e não mantém uma cópia separada dos dados.
 - A autenticação e a sessão do administrador são entregues pela HU-013. Esta história registra a dependência da proteção das rotas, sem deixar de executar a transição do dia. A resposta `401` do contrato é coberta por teste na HU-013 e fica fora desta entrega.
 - A recusa de escrita em dia encerrado (História 2) vale para as rotas de lançamento, estorno e cancelamento à medida que as HU-003, HU-005, HU-007 e HU-017 forem entregues. Até lá, a guarda e os testes dela são validados com lançamentos de teste do próprio módulo.
+- Dependência da HU-007: a coluna de estorno do lançamento (`estornado_em`, nula quando não estornado) é entregue pela HU-007, que ainda não tem spec. Esta história registra isso como dependência explícita. O cálculo dos totais do histórico exclui os lançamentos estornados quando a coluna existir, e a regra de que a movimentação estornada conta como registrada continua valendo. Os testes que dependem do estorno ficam condicionados à HU-007 nas tarefas.
+- Os identificadores do dia e do lançamento são números inteiros (`Long`, `BIGSERIAL`). O `DiaModel` e o `LancamentoModel` estendem o `BaseModel` do `core/`; nenhum dia nem lançamento é removido, então o campo `ativo` fica sempre verdadeiro.

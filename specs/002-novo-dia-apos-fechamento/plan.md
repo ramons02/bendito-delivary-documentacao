@@ -73,6 +73,8 @@ bendito-delivary-api/
 │   │   ├── helpers/
 │   │   └── exceptions/
 │   └── business/
+│       ├── lancamento/   (LancamentoModel e as I/Impl, padrão do cardapio, HU-001 e HU-003)
+│       ├── pedido/       (cancelamento, HU-017)
 │       └── dia/
 │           ├── DiaModel.java
 │           ├── DiaDTO.java
@@ -86,12 +88,14 @@ bendito-delivary-api/
 │           ├── DiaLancamentoGuard.java
 │           └── DiaController.java
 ├── src/main/resources/db/migration/
-│   ├── V2__cria_dia.sql (da HU-001)
-│   └── V3__adiciona_encerrado_em_dia.sql (desta história)
+│   ├── V2__cria_dia_e_lancamento.sql (da HU-001)
+│   ├── V3__adiciona_encerrado_em_dia.sql (desta história)
+│   └── V4 (campos de venda, da HU-003)
 └── src/test/java/br/com/beneditofogao/business/dia/
     ├── DiaServiceTest.java
     ├── DiaValidationTest.java
     ├── DiaControllerIT.java
+    ├── DiaNaoEncontradoIT.java
     ├── DiaTransicaoRegressaoIT.java
     ├── DiaEncerramentoConcorrenteIT.java
     ├── DiaFusoTest.java
@@ -115,9 +119,15 @@ bendito-delivary-app/
 
 **Decisão de estrutura**: manter a transição no módulo `dia` do `business/`, ao lado da criação idempotente do dia em andamento da HU-001. O fechamento chama um método do `DiaService` que executa a transição em uma transação só. No front-end, a tela do dia recarrega o dia atual depois do fechamento e a aba de histórico lê os dias encerrados. A implementação da HU-008 estende a mesma operação com os campos financeiros, sem duplicar a transição.
 
+**Identificadores e modelo base**: o id do dia e do lançamento é `Long` (`BIGSERIAL`), número no JSON (por exemplo `17`). Quando o id do dia chega do cliente, no corpo do fechamento ou no caminho de rota, viaja como texto decimal e é interpretado pelo serviço, para um valor inválido não cair no erro genérico `500`. `DiaModel` e `LancamentoModel` estendem o `BaseModel` do `core/` (`id` `Long` e `dataHoraCriacao`). O campo `criadoEm` dos dados é o `data_hora_criacao` do `BaseModel`, e o campo `ativo` fica sempre verdadeiro, sem exclusão lógica usada, porque nenhum dia nem lançamento é removido.
+
+**Dia inexistente**: em qualquer rota que receba o id do dia, dia inexistente ou id inválido responde `404` com `DIA_NAO_ENCONTRADO`, lançado como `EntidadeNaoEncontradaException` com a mensagem fixa `Dia não encontrado.`, mantida como constante única no back-end. No fechamento, a ordem das verificações é: campo, existência do dia, se é o dia em andamento e dia sem movimentações.
+
+**Dependência da HU-007 (estorno)**: a coluna `estornado_em` do lançamento (nula quando não estornado) é entregue pela HU-007, que ainda não tem spec. Os totais do histórico excluem os lançamentos estornados quando a coluna existir; antes disso nenhum está estornado. Os testes que dependem do estorno ficam condicionados à HU-007 nas tarefas.
+
 **Alinhamento com o código existente**: o módulo `cardapio` do repositório `bendito-delivary-api` fixa o pacote `br.com.beneditofogao`, o sufixo `Model` para a entidade, as interfaces `I{Modulo}` e as classes `{Modulo}RepositoryImpl`, `{Modulo}Service` e `{Modulo}Validation`. O plano e as tarefas desta história seguem esse padrão. O módulo `cardapio` também mostra que as rotas existentes usam o prefixo `/api` sem versão, enquanto a HU-001 fixou `/api/v1/dias`. Esta história mantém `/api/v1/dias` para não fragmentar o mesmo recurso e registra o prefixo como ponto único a decidir na primeira implementação de API do dia.
 
-**Imutabilidade do dia encerrado**: o `DiaController` não expõe os endpoints genéricos de escrita herdados do `GenericController`. O único caminho de escrita do dia é `POST /api/v1/dias/atual/encerrar`, que recebe o `diaId` exibido na tela. A guarda `DiaLancamentoGuard` cobre criação, estorno e cancelamento de lançamento, para que nenhuma escrita altere os valores do fechamento. A listagem do histórico é somente leitura e não recalcula os valores do dia encerrado a partir de uma cópia: lê os lançamentos do próprio dia, que não mudam depois do encerramento.
+**Imutabilidade do dia encerrado**: o `DiaController` não expõe os endpoints genéricos de escrita herdados do `GenericController`. O único caminho de escrita do dia é `POST /api/v1/dias/atual/encerrar`, que recebe o `diaId` exibido na tela. A guarda `DiaLancamentoGuard` cobre criação, estorno e cancelamento de lançamento, para que nenhuma escrita altere os valores do fechamento. Ela é integrada à criação de venda e de saída em `business/lancamento` (rota `POST /api/v1/dias/{diaId}/lancamentos`, HU-003 e HU-005), ao estorno em `business/lancamento` (HU-007) e ao cancelamento de pedido em `business/pedido` (HU-017). A listagem do histórico é somente leitura e não recalcula os valores do dia encerrado a partir de uma cópia: lê os lançamentos do próprio dia, que não mudam depois do encerramento.
 
 **Valores do histórico mínimo**: a listagem de dias encerrados devolve `totalEntradas`, `totalDespesas`, `totalSangrias` e `resultado`, conforme as regras do Artigo VIII e as mesmas fórmulas da HU-006 e da HU-019. O cálculo detalhado de resumo e de período continua nessas histórias; aqui só se expõe o suficiente para conferir o fechamento.
 
@@ -130,6 +140,7 @@ bendito-delivary-app/
 | HU-009 | Listagem completa do histórico, filtros de período e navegação | A garantia de que o dia encerrado existe e está imutável |
 | HU-010 | Consulta detalhada de um fechamento | A transição e a imutabilidade do dia |
 | HU-003 e HU-005 | Criação de venda e de saída | A recusa de escrita em dia encerrado, que é uma guarda compartilhada desta história |
+| HU-007 | Estorno de lançamento e a coluna `estornado_em` | A guarda de dia encerrado, que já cobre o estorno aqui. Dependência explícita: os testes que precisam do estorno ficam condicionados à HU-007 |
 | HU-013 | Login e sessão do administrador | A proteção das rotas, registrada aqui como dependência externa |
 
 ## Rastreamento de Complexidade
