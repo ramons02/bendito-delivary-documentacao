@@ -1,0 +1,124 @@
+# Rastreabilidade das histórias de usuário
+
+Liga cada história ao que a implementa no protótipo e registra o estado de validação pelo responsável do projeto. A interface do protótipo não cita histórias de usuário, então esta ligação fica só aqui.
+
+Estados de validação: Em validação, Validada, Ajustes pedidos.
+
+HU-001 Vendas do dia sem abertura de caixa
+* Tela: Vendas do dia
+* Componentes: `App.jsx`, `CaixaDoDia.jsx`, `Painel.jsx`
+* Validação: Em validação
+
+HU-002 Novo dia começa limpo após o fechamento
+* Tela: Vendas do dia
+* Componentes: `App.jsx` (função de encerrar), `Fechamento.jsx`
+* Validação: Em validação
+
+HU-003 Registrar venda
+* Tela: Vendas do dia, aba Nova venda
+* Componentes: `Lancar.jsx`, `FormVenda.jsx`, `CampoValor.jsx`, `Opcoes.jsx`
+* Validação: Em validação
+
+HU-004 Calculadora de troco
+* Tela: Vendas do dia, aba Nova venda, pagamento em dinheiro
+* Componentes: `FormVenda.jsx`
+* Validação: Em validação
+
+HU-005 Registrar saída
+* Tela: Vendas do dia, aba Nova saída
+* Componentes: `FormSaida.jsx`
+* Validação: Em validação
+
+HU-006 Painel de resumo do dia
+* Tela: Vendas do dia
+* Componentes: `Painel.jsx`, `utils.js` (função de cálculo)
+* Validação: Em validação
+
+HU-007 Listar e estornar movimentações
+* Tela: Vendas do dia
+* Componentes: `ListaMovimentos.jsx`
+* Validação: Em validação
+
+HU-008 Fechar o caixa do dia com conferência cega
+* Tela: Vendas do dia, janela de fechamento
+* Componentes: `Fechamento.jsx`
+* Validação: Em validação
+
+HU-009 Histórico de dias encerrados
+* Tela: Histórico
+* Componentes: `Historico.jsx`
+* Validação: Em validação
+
+HU-010 Consulta detalhada de fechamento
+* Tela: Histórico, janela de detalhe
+* Componentes: `Detalhe.jsx`, `ListaMovimentos.jsx`
+* Validação: Em validação
+
+HU-011 Exportar relatórios
+* Tela: Histórico e janela de detalhe
+* Componentes: `Historico.jsx`, `Detalhe.jsx`, `utils.js` (CSV e impressão), regras de impressão em `estilos.css`
+* Validação: Em validação
+
+HU-012 Página inicial
+* Tela: Apresentação
+* Componentes: `Inicio.jsx`
+* Validação: Em validação
+
+HU-013 Login do administrador
+* Tela: Login
+* Componentes: `Login.jsx`, `App.jsx` (sessão), `Cabecalho.jsx` (botão Sair)
+* Validação: Em validação
+
+HU-014 Cardápio de itens
+* Tela: Cardápio
+* Componentes: `Cardapio.jsx`
+* Validação: Em validação
+
+HU-015 Montar e registrar pedido
+* Tela: Pedidos
+* Componentes: `Pedidos.jsx` (inclui o telefone opcional), `BlocoTroco.jsx`, `App.jsx` (registro do pedido e da venda)
+* Validação: Em validação
+
+HU-016 Imprimir e reimprimir pedido
+* Tela: Pedidos, janela do pedido
+* Componentes: `CupomPedido.jsx`, regras de impressão em `estilos.css`
+* Validação: Em validação
+
+HU-017 Consultar e cancelar pedidos do dia
+* Tela: Pedidos
+* Componentes: `Pedidos.jsx`, `ListaMovimentos.jsx`, `App.jsx` (cancelamento)
+* Validação: Em validação
+
+HU-018 Itens vendidos
+* Tela: Pedidos, janela de detalhe do dia no Histórico
+* Componentes: `Pedidos.jsx`, `Detalhe.jsx`, `utils.js` (relação de itens e CSV)
+* Validação: Em validação
+
+HU-019 Resultado do dia e totais por período
+* Tela: Vendas do dia e Histórico
+* Componentes: `Painel.jsx`, `Historico.jsx`, `utils.js` (função de cálculo)
+* Validação: Em validação
+
+HU-020 Comanda da cozinha
+* Tela: Pedidos, janela do pedido
+* Componentes: `CupomPedido.jsx`, regras de impressão em `estilos.css`
+* Validação: Em validação
+
+HU-021 Avisar o cliente pelo WhatsApp
+* Tela: Pedidos, janela do pedido
+* Componentes: `AvisoWhatsApp.jsx`, `BotaoCopiar.jsx`, `Pedidos.jsx` (campo de telefone), `utils.js` (mensagens e link)
+* Validação: Em validação
+
+HU-022 Copiar a comanda em texto
+* Tela: Pedidos, janela do pedido
+* Componentes: `AvisoWhatsApp.jsx`, `BotaoCopiar.jsx`, `utils.js` (texto da comanda)
+* Validação: Em validação
+
+HU-023 Cardápio para enviar ao cliente
+* Tela: Cardápio
+* Componentes: `Cardapio.jsx`, `BotaoCopiar.jsx`, `utils.js` (texto do cardápio)
+* Validação: Em validação
+
+## Documentos de origem
+
+O arquivo `escopo do projeto` é o documento original do cliente. Onde ele diverge da `CONSTITUICAO.md`, vale a constituição.
