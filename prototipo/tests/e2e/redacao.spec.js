@@ -20,7 +20,7 @@ async function textosVisiveis(page) {
 function conferirRedacao(texto, tela) {
   const emoji = texto.match(/\p{Extended_Pictographic}/gu)
   expect(emoji, `emoji em ${tela}`).toBeNull()
-  const travessao = texto.match(/[‒–—―−]/g)
+  const travessao = texto.match(new RegExp("[\\u2012-\\u2015\\u2212]", "g"))
   expect(travessao, `travessão em ${tela}`).toBeNull()
   const hifenSolto = texto.match(/\s-\s/g)
   expect(hifenSolto, `hífen solto como separador em ${tela}`).toBeNull()
