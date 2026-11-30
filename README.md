@@ -70,7 +70,7 @@ O endereço aparece no terminal. Para gerar a versão de produção, use `npm ru
 
 Para rodar os testes de tela, instale o navegador uma vez com `npx playwright install chromium`, defina `PROTOTIPO_SENHA` com a senha do administrador e use `npm run test:e2e`. Os detalhes estão em `prototipo/tests/e2e/README.md`.
 
-O acesso ao sistema pede login. O usuário é `admin`, e a senha de demonstração fica com o responsável do projeto.
+O acesso ao sistema pede login. O usuário é `admin`. A credencial é de demonstração: no protótipo ela é validada no navegador e não protege dados reais. A autenticação de verdade é feita no back-end, como prevê o Artigo VII. Use no protótipo uma senha que não seja a de nenhum outro sistema.
 
 ## Fluxo de trabalho
 

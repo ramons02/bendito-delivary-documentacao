@@ -16,7 +16,7 @@ O Playwright sobe sozinho o servidor do protótipo (`npm run dev`) na porta 5199
 
 ## Variável de ambiente
 
-* `PROTOTIPO_SENHA`: senha do administrador do protótipo. Só os testes que fazem o login com a credencial correta usam essa variável, e ficam ignorados quando ela não existe. O valor nunca é escrito nos arquivos do repositório. A senha de demonstração fica com o responsável do projeto.
+* `PROTOTIPO_SENHA`: senha do administrador do protótipo. Só os testes que fazem o login com a credencial correta usam essa variável, e ficam ignorados quando ela não existe. O valor nunca é escrito nos arquivos do repositório. A senha é de demonstração e vale só para o protótipo, que a valida no navegador. Na esteira, ela vem do segredo `PROTOTIPO_SENHA` do repositório.
 
 ## Esteira
 
