@@ -2,7 +2,11 @@
 
 <!--
 Relatório de impacto da sincronização
-Mudança de versão: sem versão anterior (CONSTITUICAO.md sem numeração) para 1.0.0
+Mudança de versão: 1.0.0 para 1.1.0 (MINOR)
+Emenda 1.1.0: adiciona o Artigo XIII Repositórios, com o papel de cada um dos quatro repositórios.
+  Nenhum artigo existente foi alterado. Modelos do SpecKit sem mudança necessária.
+
+Histórico da versão 1.0.0 (sem versão anterior, vinda do CONSTITUICAO.md sem numeração)
 Princípios modificados:
   Artigo VI Tecnologia: passa a fixar Java 25 e Spring Boot 4.1 e a citar a skill java-arquitetura
   Artigo X Versionamento: reescrito como Versionamento e entrega (ramos dev e main, merge só pelo
@@ -194,12 +198,29 @@ Disposição transitória: as verificações automáticas do protótipo atual fo
 * Migrations do banco versionadas e revisadas no pedido de merge, e nenhuma alteração manual de esquema em homologação ou produção.
 * No front-end, as regras de interface do protótipo continuam valendo: tema do Artigo III, redação do Artigo IV e a responsividade do Artigo VII.
 
+### Artigo XIII. Repositórios
+
+O projeto é dividido em quatro repositórios, todos na conta `ramons02` do GitHub.
+
+| Repositório | Papel |
+|---|---|
+| `bendito-delivary-documentacao` | Documentação: constituição, histórias de usuário, rastreabilidade, escopo e, por enquanto, o protótipo navegável. |
+| `bendito-delivary-api` | Back-end em Java 25 com Spring Boot 4.1, na arquitetura do Artigo XII. |
+| `bendito-delivary-app` | Front-end em React. |
+| `bendito-delivary-infra` | Variáveis de ambiente e configuração de cada ambiente. |
+
+* A constituição vive só no repositório de documentação. Os outros três a citam e não mantêm cópia, para não existirem duas versões da mesma regra.
+* Todos os repositórios seguem o Artigo X: ramos `main` e `dev`, trabalho em ramo próprio e pull request mesclado só pelo responsável. Um repositório recém-criado e vazio recebe seu primeiro envio direto na `main`, apenas para existir um ramo base, e a partir daí tudo segue por pull request.
+* O protótipo permanece no repositório de documentação até o front-end de produção existir no repositório do app.
+* O repositório de infra guarda os nomes das variáveis de ambiente e um modelo de cada ambiente, `dev` para a homologação e `main` para a produção. Valores secretos, como senhas e chaves, não são gravados em texto aberto em nenhum repositório.
+* As histórias de usuário e a rastreabilidade ficam no repositório de documentação e valem para os demais.
+
 ## Governança
 
 * Esta constituição prevalece sobre qualquer outro documento do projeto. O arquivo `escopo do projeto` é a origem do cliente e cede onde divergir daqui.
 * Emendas entram por pedido de merge em ramo próprio, com o motivo da mudança e a atualização dos artefatos dependentes, como manda o Artigo IX. Só o responsável do projeto aprova e mescla.
 * A constituição tem versão própria, no padrão semântico. MAJOR para remoção ou redefinição incompatível de um artigo, MINOR para artigo novo ou orientação materialmente ampliada, PATCH para esclarecimento e correção de texto. Essa versão é independente das tags do software, descritas no Artigo X.
-* Todo pedido de merge confere a conformidade com os Artigos IV, X, XI e XII. Complexidade fora do padrão precisa de justificativa escrita no próprio pedido.
+* Todo pedido de merge confere a conformidade com os Artigos IV, X, XI, XII e XIII. Complexidade fora do padrão precisa de justificativa escrita no próprio pedido.
 * Orientação para o dia a dia: `docs/RASTREABILIDADE.md` liga cada história ao protótipo, e a skill `java-arquitetura` guia o back-end.
 
-**Versão**: 1.0.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-11-30
+**Versão**: 1.1.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-11-30
