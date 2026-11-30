@@ -1,119 +1,119 @@
 ---
-description: Execute the implementation plan by processing and executing all tasks defined in tasks.md
+description: Executa o plano de implementação processando e executando todas as tarefas definidas em tasks.md
 ---
 
-## User Input
+## Entrada do usuário
 
 ```text
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+Você **DEVE** considerar a entrada do usuário antes de prosseguir (se ela não estiver vazia).
 
-## Pre-Execution Checks
+## Verificações antes da execução
 
-**Check for extension hooks (before implementation)**:
-- Check if `.specify/extensions.yml` exists in the project root.
-- If it exists, read it and look for entries under the `hooks.before_implement` key
-- If the YAML cannot be parsed or is invalid, skip hook checking silently and continue normally
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- For each executable hook, output the following based on its `optional` flag:
-  - **Optional hook** (`optional: true`):
+**Verificação de ganchos de extensão (antes da implementação)**:
+- Verifique se `.specify/extensions.yml` existe na raiz do projeto.
+- Se existir, leia o arquivo e procure entradas sob a chave `ganchos.before_implement`
+- Se o YAML não puder ser interpretado ou estiver inválido, ignore a verificação de ganchos em silêncio e continue normalmente
+- Descarte ganchos cujo campo `enabled` seja explicitamente `false`. Trate ganchos sem o campo `enabled` como habilitados por padrão.
+- Para cada gancho restante, **não** tente interpretar nem avaliar as expressões de `condition`:
+  - Se o gancho não tiver o campo `condition`, ou se ele for nulo ou vazio, trate o gancho como executável
+  - Se o gancho definir um `condition` não vazio, ignore o gancho e deixe a avaliação da condição para a implementação do HookExecutor
+- Para cada gancho executável, emita a saída abaixo conforme o sinalizador `optional`:
+  - **Gancho opcional** (`optional: true`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Optional Pre-Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
+    **Gancho opcional prévio**: {extension}
+    Comando: `/{command}`
+    Descrição: {description}
 
     Prompt: {prompt}
-    To execute: `/{command}`
+    Para executar: `/{command}`
     ```
-  - **Mandatory hook** (`optional: false`):
+  - **Gancho obrigatório** (`optional: false`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Automatic Pre-Hook**: {extension}
-    Executing: `/{command}`
+    **Gancho automático prévio**: {extension}
+    Executando: `/{command}`
     EXECUTE_COMMAND: {command}
 
-    Wait for the result of the hook command before proceeding to the Outline.
+    Aguarde o resultado do comando do gancho antes de prosseguir para o roteiro.
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
-- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently
+    Depois de emitir o bloco acima, você DEVE realmente invocar o gancho e aguardar a sua conclusão antes de continuar. Execute-o do mesmo modo que você executaria o comando nesta sessão de agente (a invocação pode ser diferente do identificador literal `{command}` mostrado acima, por exemplo, um agente em modo skills o executa como `/skill:speckit-...` ou `$speckit-...`). Emitir o bloco sozinho não executa o gancho.
+- Se nenhum gancho estiver registrado ou se `.specify/extensions.yml` não existir, ignore a etapa em silêncio
 
-## Outline
+## Roteiro
 
-1. Run `.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks` from repo root and parse FEATURE_DIR and AVAILABLE_DOCS list. All paths must be absolute. For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
+1. Execute `.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks` a partir da raiz do repositório e leia a lista FEATURE_DIR e AVAILABLE_DOCS. Todos os caminhos devem ser absolutos. Para aspas simples em argumentos como "I'm Groot", use a sintaxe de escape, por exemplo 'I'\''m Groot' (ou use aspas duplas, se possível: "I'm Groot").
 
-2. **Check checklists status** (if FEATURE_DIR/checklists/ exists):
-   - Treat checklist markers as a read-only gate: scan checkbox state, report status, and ask before proceeding when needed; do NOT modify checklist files or markers
-   - `checklists/requirements.md` is the built-in spec-quality checklist maintained by `/speckit.specify` and `/speckit.clarify`; custom checklists generated by `/speckit.checklist` are reviewer-owned requirements-quality review artifacts
-   - For custom checklists, `[x]` means the reviewer determined the requirements-quality criterion is satisfied; it does NOT mean implementation work is complete
-   - Scan all checklist files in the checklists/ directory
-   - For each checklist, count:
-     - Total items: All lines matching `- [ ]` or `- [X]` or `- [x]`
-     - Checked items: Lines matching `- [X]` or `- [x]`
-     - Unchecked items: Lines matching `- [ ]`
-   - Create a status table:
+2. **Verificar o status dos checklists** (se FEATURE_DIR/checklists/ existir):
+   - Trate os marcadores dos checklists como um portão somente leitura: leia o estado das caixas de seleção, informe o status e pergunte antes de prosseguir quando necessário; **não** modifique os arquivos nem os marcadores dos checklists
+   - `checklists/requirements.md` é o checklist de qualidade da especificação mantido por `/speckit.specify` e `/speckit.clarify`; os checklists personalizados gerados por `/speckit.checklist` são artefatos de revisão da qualidade dos requisitos, de responsabilidade do revisor
+   - Para checklists personalizados, `[x]` significa que o revisor concluiu que o critério de qualidade dos requisitos foi atendido; isso **não** significa que o trabalho de implementação está concluído
+   - Leia todos os arquivos de checklist no diretório checklists/
+   - Para cada checklist, conte:
+     - Total de itens: todas as linhas que correspondem a `- [ ]` ou `- [X]` ou `- [x]`
+     - Itens marcados: linhas que correspondem a `- [X]` ou `- [x]`
+     - Itens não marcados: linhas que correspondem a `- [ ]`
+   - Crie uma tabela de status:
 
      ```text
-     | Checklist | Total | Checked | Unchecked | Status |
+     | Checklist | Total | Marcados | Não marcados | Status |
      |-----------|-------|---------|-----------|--------|
-     | ux.md     | 12    | 12      | 0         | ✓ PASS |
-     | test.md   | 8     | 5       | 3         | ✗ FAIL |
-     | security.md | 6   | 6       | 0         | ✓ PASS |
+     | ux.md     | 12    | 12      | 0         | OK      |
+     | test.md   | 8     | 5       | 3         | FALHA   |
+     | security.md | 6   | 6       | 0         | OK      |
      ```
 
-   - Calculate overall status:
-     - **PASS**: All checklists have 0 unchecked items
-     - **FAIL**: One or more checklists have unchecked items
+   - Calcule o status geral:
+     - **OK**: todos os checklists têm 0 itens não marcados
+     - **FALHA**: um ou mais checklists têm itens não marcados
 
-   - **If any checklist has unchecked items**:
-     - Display the table with unchecked item counts
-     - **STOP** and ask: "Some checklists have unchecked items. Do you want to proceed with implementation anyway? (yes/no)"
-     - Wait for user response before continuing
-     - If user says "no" or "wait" or "stop", halt execution
-     - If user says "yes" or "proceed" or "continue", proceed to step 3
+   - **Se algum checklist tiver itens não marcados**:
+     - Exiba a tabela com as contagens de itens não marcados
+     - **PARE** e pergunte: "Alguns checklists têm itens não marcados. Você quer prosseguir com a implementação mesmo assim? (sim/não)"
+     - Aguarde a resposta do usuário antes de continuar
+     - Se o usuário disser "no", "wait" ou "stop" (respostas literais em inglês), interrompa a execução
+     - Se o usuário disser "yes", "proceed" ou "continue" (ou "sim", "prossiga", "continue"), vá para a etapa 3
 
-   - **If all checklists are checked**:
-     - Display the table showing all checklists passed
-     - Automatically proceed to step 3
+   - **Se todos os checklists estiverem marcados**:
+     - Exiba a tabela mostrando que todos os checklists passaram
+     - Prossiga automaticamente para a etapa 3
 
-3. Load and analyze the implementation context:
-   - **REQUIRED**: Read tasks.md for the complete task list and execution plan
-   - **REQUIRED**: Read plan.md for tech stack, architecture, and file structure
-   - **IF EXISTS**: Read data-model.md for entities and relationships
-   - **IF EXISTS**: Read contracts/ for API specifications and test requirements
-   - **IF EXISTS**: Read research.md for technical decisions and constraints
-   - **IF EXISTS**: Read .specify/memory/constitution.md for governance constraints
-   - **IF EXISTS**: Read quickstart.md for integration scenarios
+3. Carregue e analise o contexto de implementação:
+   - **OBRIGATÓRIO**: leia tasks.md para obter a lista completa de tarefas e o plano de execução
+   - **OBRIGATÓRIO**: leia plan.md para obter a stack de tecnologia, a arquitetura e a estrutura de arquivos
+   - **SE EXISTIR**: leia data-model.md para obter entidades e relacionamentos
+   - **SE EXISTIR**: leia contracts/ para obter as especificações de API e os requisitos de teste
+   - **SE EXISTIR**: leia research.md para obter as decisões e restrições técnicas
+   - **SE EXISTIR**: leia .specify/memory/constitution.md para obter as restrições de governança
+   - **SE EXISTIR**: leia quickstart.md para obter os cenários de integração
 
-4. **Project Setup Verification**:
-   - **REQUIRED**: Create/verify ignore files based on actual project setup:
+4. **Verificação da configuração do projeto**:
+   - **OBRIGATÓRIO**: criar e verificar os arquivos de ignore com base na configuração real do projeto:
 
-   **Detection & Creation Logic**:
-   - Check if the following command succeeds to determine if the repository is a git repo (create/verify .gitignore if so):
+   **Lógica de detecção e criação**:
+   - Verifique se o comando abaixo tem sucesso para determinar se o repositório é um repositório git (se for, crie e verifique o .gitignore):
 
      ```sh
      git rev-parse --git-dir 2>/dev/null
      ```
 
-   - Check if Dockerfile* exists or Docker in plan.md → create/verify .dockerignore
-   - Check if .eslintrc* exists → create/verify .eslintignore
-   - Check if eslint.config.* exists → ensure the config's `ignores` entries cover required patterns
-   - Check if .prettierrc* exists → create/verify .prettierignore
-   - Check if .npmrc or package.json exists → create/verify .npmignore (if publishing)
-   - Check if terraform files (*.tf) exist → create/verify .terraformignore
-   - Check if .helmignore needed (helm charts present) → create/verify .helmignore
+   - Verifique se existe Dockerfile* ou se há Docker no plan.md, então crie e verifique o .dockerignore
+   - Verifique se existe .eslintrc*, então crie e verifique o .eslintignore
+   - Verifique se existe eslint.config.*, então garanta que as entradas `ignores` da configuração cubram os padrões necessários
+   - Verifique se existe .prettierrc*, então crie e verifique o .prettierignore
+   - Verifique se existe .npmrc ou package.json, então crie e verifique o .npmignore (se houver publicação)
+   - Verifique se existem arquivos terraform (*.tf), então crie e verifique o .terraformignore
+   - Verifique se o .helmignore é necessário (charts helm presentes), então crie e verifique o .helmignore
 
-   **If ignore file already exists**: Verify it contains essential patterns, append missing critical patterns only
-   **If ignore file missing**: Create with full pattern set for detected technology
+   **Se o arquivo de ignore já existir**: verifique se ele contém os padrões essenciais e acrescente apenas os padrões críticos que faltarem
+   **Se o arquivo de ignore não existir**: crie com o conjunto completo de padrões para a tecnologia detectada
 
-   **Common Patterns by Technology** (from plan.md tech stack):
+   **Padrões comuns por tecnologia** (a partir da stack definida no plan.md):
    - **Node.js/JavaScript/TypeScript**: `node_modules/`, `dist/`, `build/`, `*.log`, `.env*`
    - **Python**: `__pycache__/`, `*.pyc`, `.venv/`, `venv/`, `dist/`, `*.egg-info/`
    - **Java**: `target/`, `*.class`, `*.jar`, `.gradle/`, `build/`
@@ -129,90 +129,90 @@ You **MUST** consider the user input before proceeding (if not empty).
    - **R**: `.Rproj.user/`, `.Rhistory`, `.RData`, `.Ruserdata`, `*.Rproj`, `packrat/`, `renv/`
    - **Universal**: `.DS_Store`, `Thumbs.db`, `*.tmp`, `*.swp`, `.vscode/`, `.idea/`
 
-   **Tool-Specific Patterns**:
+   **Padrões específicos por ferramenta**:
    - **Docker**: `node_modules/`, `.git/`, `Dockerfile*`, `.dockerignore`, `*.log*`, `.env*`, `coverage/`
    - **ESLint**: `node_modules/`, `dist/`, `build/`, `coverage/`, `*.min.js`
    - **Prettier**: `node_modules/`, `dist/`, `build/`, `coverage/`, `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`
    - **Terraform**: `.terraform/`, `*.tfstate*`, `*.tfvars`, `.terraform.lock.hcl`
    - **Kubernetes/k8s**: `*.secret.yaml`, `secrets/`, `.kube/`, `kubeconfig*`, `*.key`, `*.crt`
 
-5. Parse tasks.md structure and extract:
-   - **Task phases**: Setup, Tests, Core, Integration, Polish
-   - **Task dependencies**: Sequential vs parallel execution rules
-   - **Task details**: ID, description, file paths, parallel markers [P]
-   - **Execution flow**: Order and dependency requirements
+5. Leia a estrutura de tasks.md e extraia:
+   - **Fases das tarefas**: configuração inicial, testes, núcleo, integração, acabamento
+   - **Dependências das tarefas**: regras de execução sequencial e paralela
+   - **Detalhes das tarefas**: ID, descrição, caminhos de arquivo, marcadores de paralelismo [P]
+   - **Fluxo de execução**: ordem e requisitos de dependência
 
-6. Execute implementation following the task plan:
-   - **Phase-by-phase execution**: Complete each phase before moving to the next
-   - **Respect dependencies**: Run sequential tasks in order, parallel tasks [P] can run together
-   - **Follow TDD approach**: Execute test tasks before their corresponding implementation tasks
-   - **File-based coordination**: Tasks affecting the same files must run sequentially
-   - **Validation checkpoints**: Verify each phase completion before proceeding
+6. Execute a implementação seguindo o plano de tarefas:
+   - **Execução fase por fase**: conclua cada fase antes de passar para a seguinte
+   - **Respeite as dependências**: execute as tarefas sequenciais em ordem; tarefas paralelas [P] podem ser executadas em conjunto
+   - **Siga a abordagem TDD**: execute as tarefas de teste antes das tarefas de implementação correspondentes
+   - **Coordenação por arquivo**: tarefas que afetam os mesmos arquivos devem ser executadas em sequência
+   - **Pontos de verificação**: valide a conclusão de cada fase antes de prosseguir
 
-7. Implementation execution rules:
-   - **Setup first**: Initialize project structure, dependencies, configuration
-   - **Tests before code**: If you need to write tests for contracts, entities, and integration scenarios
-   - **Core development**: Implement models, services, CLI commands, endpoints
-   - **Integration work**: Database connections, middleware, logging, external services
-   - **Polish and validation**: Unit tests, performance optimization, documentation
+7. Regras de execução da implementação:
+   - **Configuração primeiro**: inicialize a estrutura do projeto, as dependências e a configuração
+   - **Testes antes do código**: quando for necessário escrever testes para contratos, entidades e cenários de integração
+   - **Desenvolvimento do núcleo**: implemente modelos, serviços, comandos de CLI e endpoints
+   - **Trabalho de integração**: conexões com banco de dados, middleware, logging, serviços externos
+   - **Acabamento e validação**: testes de unidade, otimização de desempenho, documentação
 
-8. Progress tracking and error handling:
-   - Report progress after each completed task
-   - Halt execution if any non-parallel task fails
-   - For parallel tasks [P], continue with successful tasks, report failed ones
-   - Provide clear error messages with context for debugging
-   - Suggest next steps if implementation cannot proceed
-   - **IMPORTANT** For completed tasks, make sure to mark the task off as [X] in the tasks file.
+8. Acompanhamento de progresso e tratamento de erros:
+   - Informe o progresso após cada tarefa concluída
+   - Interrompa a execução se alguma tarefa não paralela falhar
+   - Para tarefas paralelas [P], continue com as tarefas que deram certo e informe as que falharam
+   - Forneça mensagens de erro claras, com contexto para depuração
+   - Sugira próximos passos caso a implementação não possa prosseguir
+   - **IMPORTANTE**: para tarefas concluídas, marque a tarefa como [X] no arquivo de tarefas.
 
-9. Completion validation:
-   - Verify all required tasks are completed
-   - Check that implemented features match the original specification
-   - Validate that tests pass and coverage meets requirements
-   - Confirm the implementation follows the technical plan
+9. Validação da conclusão:
+   - Verifique se todas as tarefas obrigatórias foram concluídas
+   - Verifique se as funcionalidades implementadas correspondem à especificação original
+   - Valide se os testes passam e se a cobertura atende aos requisitos
+   - Confirme se a implementação segue o plano técnico
 
-Note: This command assumes a complete task breakdown exists in tasks.md. If tasks are incomplete or missing, suggest running `/speckit.tasks` first to regenerate the task list.
+Observação: este comando pressupõe que exista um detalhamento completo de tarefas em tasks.md. Se as tarefas estiverem incompletas ou ausentes, sugira executar `/speckit.tasks` primeiro para regenerar a lista de tarefas.
 
-## Mandatory Post-Execution Hooks
+## Ganchos obrigatórios após a execução
 
-**You MUST complete this section before reporting completion to the user.**
+**Você DEVE concluir esta seção antes de relatar a conclusão ao usuário.**
 
-Check if `.specify/extensions.yml` exists in the project root.
-- If it does not exist, or no hooks are registered under `hooks.after_implement`, skip to the Completion Report.
-- If it exists, read it and look for entries under the `hooks.after_implement` key.
-- If the YAML cannot be parsed or is invalid, skip hook checking silently and continue to the Completion Report.
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- For each executable hook, output the following based on its `optional` flag:
-  - **Mandatory hook** (`optional: false`) — **You MUST emit `EXECUTE_COMMAND:` for each mandatory hook**:
+Verifique se `.specify/extensions.yml` existe na raiz do projeto.
+- Se não existir, ou se nenhum gancho estiver registrado sob `ganchos.after_implement`, vá para o Relatório de conclusão.
+- Se existir, leia o arquivo e procure entradas sob a chave `ganchos.after_implement`.
+- Se o YAML não puder ser interpretado ou estiver inválido, ignore a verificação de ganchos em silêncio e continue para o Relatório de conclusão.
+- Descarte ganchos cujo campo `enabled` seja explicitamente `false`. Trate ganchos sem o campo `enabled` como habilitados por padrão.
+- Para cada gancho restante, **não** tente interpretar nem avaliar as expressões de `condition`:
+  - Se o gancho não tiver o campo `condition`, ou se ele for nulo ou vazio, trate o gancho como executável
+  - Se o gancho definir um `condition` não vazio, ignore o gancho e deixe a avaliação da condição para a implementação do HookExecutor
+- Para cada gancho executável, emita a saída abaixo conforme o sinalizador `optional`:
+  - **Gancho obrigatório** (`optional: false`), **você DEVE emitir `EXECUTE_COMMAND:` para cada gancho obrigatório**:
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Automatic Hook**: {extension}
-    Executing: `/{command}`
+    **Gancho automático**: {extension}
+    Executando: `/{command}`
     EXECUTE_COMMAND: {command}
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
-  - **Optional hook** (`optional: true`):
+    Depois de emitir o bloco acima, você DEVE realmente invocar o gancho e aguardar a sua conclusão antes de continuar. Execute-o do mesmo modo que você executaria o comando nesta sessão de agente (a invocação pode ser diferente do identificador literal `{command}` mostrado acima, por exemplo, um agente em modo skills o executa como `/skill:speckit-...` ou `$speckit-...`). Emitir o bloco sozinho não executa o gancho.
+  - **Gancho opcional** (`optional: true`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Optional Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
+    **Gancho opcional**: {extension}
+    Comando: `/{command}`
+    Descrição: {description}
 
     Prompt: {prompt}
-    To execute: `/{command}`
+    Para executar: `/{command}`
     ```
 
-## Completion Report
+## Relatório de conclusão
 
-Report final status with summary of completed work.
+Relate o status final com um resumo do trabalho concluído.
 
-## Done When
+## Concluído quando
 
-- [ ] All tasks in tasks.md completed and marked `[X]`
-- [ ] Implementation validated against specification, plan, and test coverage
-- [ ] Extension hooks dispatched or skipped according to the rules in Mandatory Post-Execution Hooks above
-- [ ] Completion reported to user with summary of completed work
+- [ ] Todas as tarefas de tasks.md estiverem concluídas e marcadas com `[X]`
+- [ ] A implementação estiver validada em relação à especificação, ao plano e à cobertura de testes
+- [ ] Os ganchos de extensão tiverem sido despachados ou ignorados conforme as regras da seção "Ganchos obrigatórios após a execução" acima
+- [ ] A conclusão tiver sido relatada ao usuário com um resumo do trabalho concluído

@@ -1,173 +1,173 @@
 ---
-description: Create or update the project constitution from interactive or provided principle inputs.
+description: Cria ou atualiza a constituição do projeto a partir de princípios fornecidos de forma interativa ou direta.
 handoffs:
-  - label: Build Specification
+  - label: Construir especificação
     agent: speckit.specify
-    prompt: Implement the feature specification based on the updated constitution. I want to build...
+    prompt: Implemente a especificação da funcionalidade com base na constituição atualizada. Quero construir...
 ---
 
-## User Input
+## Entrada do usuário
 
 ```text
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+Você **DEVE** considerar a entrada do usuário antes de prosseguir (se ela não estiver vazia).
 
-## Scope Guard
+## Proteção de escopo
 
-This command's own work is limited to updating the project constitution itself. Dependent templates
-and commands read the constitution at runtime and are not modified here.
+O trabalho deste comando se limita a atualizar a própria constituição do projeto. Templates e
+comandos dependentes leem a constituição em tempo de execução e não são modificados aqui.
 
-- Classify every part of the user input as either constitution content or a separate,
-  non-governance intent.
-- If the input includes feature implementation, code generation, refactoring, building, or
-  deployment requests, you **MUST NOT** execute them. Extract them as deferred intents instead.
-- You **MUST NOT** create, modify, or delete application source files, feature routes,
-  components, tests, deployment files, or other artifacts unrelated to the constitution
-  workflow.
-- If it is unclear whether an instruction is constitution content, ask for clarification before
-  making changes.
-- After completing the constitution update, include a `Next Actions` section for each deferred
-  intent. List the original intent and suggest the appropriate follow-up Spec Kit command, such
-  as `/speckit.specify`, without invoking it.
-- If there are no non-governance intents, omit the `Next Actions` section.
+- Classifique cada parte da entrada do usuário como conteúdo da constituição ou como uma intenção
+  separada, que não é de governança.
+- Se a entrada incluir pedidos de implementação de funcionalidade, geração de código, refatoração,
+  build ou implantação, você **NÃO DEVE** executá-los. Extraia-os como intenções adiadas.
+- Você **NÃO DEVE** criar, modificar ou excluir arquivos de código da aplicação, rotas de
+  funcionalidade, componentes, testes, arquivos de implantação ou outros artefatos sem relação com
+  o fluxo de trabalho da constituição.
+- Se não estiver claro se uma instrução é conteúdo da constituição, peça esclarecimento antes de
+  fazer mudanças.
+- Depois de concluir a atualização da constituição, inclua uma seção `Próximas ações` para cada
+  intenção adiada. Liste a intenção original e sugira o comando de acompanhamento adequado do Spec
+  Kit, como `/speckit.specify`, sem invocá-lo.
+- Se não houver intenções fora da governança, omita a seção `Próximas ações`.
 
-## Pre-Execution Checks
+## Verificações antes da execução
 
-**Check for extension hooks (before constitution update)**:
-- Check if `.specify/extensions.yml` exists in the project root.
-- If it exists, read it and look for entries under the `hooks.before_constitution` key
-- If the YAML cannot be parsed or is invalid, skip hook checking silently and continue normally
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- For each executable hook, output the following based on its `optional` flag:
-  - **Optional hook** (`optional: true`):
+**Verificar ganchos de extensão (antes da atualização da constituição)**:
+- Verifique se `.specify/extensions.yml` existe na raiz do projeto.
+- Se existir, leia o arquivo e procure entradas sob a chave `ganchos.before_constitution`
+- Se o YAML não puder ser analisado ou for inválido, ignore a verificação de ganchos em silêncio e continue normalmente
+- Descarte os ganchos em que `enabled` estiver explicitamente como `false`. Ganchos sem o campo `enabled` são tratados como habilitados por padrão.
+- Para cada gancho restante, **não** tente interpretar nem avaliar as expressões de `condition` do gancho:
+  - Se o gancho não tiver o campo `condition`, ou se ele estiver nulo ou vazio, trate o gancho como executável
+  - Se o gancho definir um `condition` não vazio, ignore o gancho e deixe a avaliação da condição para a implementação do HookExecutor
+- Para cada gancho executável, produza a saída a seguir de acordo com a marcação `optional`:
+  - **Gancho opcional** (`optional: true`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Optional Pre-Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
+    **Gancho opcional prévio**: {extension}
+    Comando: `/{command}`
+    Descrição: {description}
 
     Prompt: {prompt}
-    To execute: `/{command}`
+    Para executar: `/{command}`
     ```
-  - **Mandatory hook** (`optional: false`):
+  - **Gancho obrigatório** (`optional: false`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Automatic Pre-Hook**: {extension}
-    Executing: `/{command}`
+    **Gancho automático prévio**: {extension}
+    Executando: `/{command}`
     EXECUTE_COMMAND: {command}
 
-    Wait for the result of the hook command before proceeding to the Outline.
+    Aguarde o resultado do comando do gancho antes de prosseguir para o Roteiro.
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
-- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently
+    Depois de emitir o bloco acima, você DEVE de fato invocar o gancho e aguardar a conclusão dele antes de continuar. Execute-o da mesma forma que você executaria o comando nesta sessão de agente (a invocação pode ser diferente do id literal `{command}` mostrado acima, por exemplo, um agente em modo skills o executa como `/skill:speckit-...` ou `$speckit-...`). Emitir o bloco sozinho não executa o gancho.
+- Se nenhum gancho estiver registrado ou se `.specify/extensions.yml` não existir, ignore em silêncio
 
-## Outline
+## Roteiro
 
-You are updating the project constitution at `.specify/memory/constitution.md`. The active
-constitution scaffold is resolved at command time from `constitution-template` through the Spec Kit
-preset/template resolution stack.
+Você está atualizando a constituição do projeto em `.specify/memory/constitution.md`. O esqueleto
+ativo da constituição é resolvido no momento do comando a partir de `constitution-template`, pela
+pilha de resolução de presets e templates do Spec Kit.
 
-Follow this execution flow:
+Siga este fluxo de execução:
 
-1. Run `.specify/scripts/bash/resolve-template.sh constitution-template --json` from the repository root and parse `TEMPLATE_CONTENT` as the active template.
-   - The shared resolver applies project overrides, composing preset layers, and extension layers
-     before the core template fallback. It MUST succeed before continuing.
-   - If it fails, stop and report the resolution error; do not continue with only one contributing
-     template layer.
-   - If `.specify/memory/constitution.md` exists, load it as the source of current project-specific
-     values and amendments. Preserve information that is still applicable when applying the newly
-     resolved scaffold.
-   - If it does not exist, use the resolved template as the initial document.
-   - Do not write back to any versioned template layer.
-   - Identify every placeholder token of the form `[ALL_CAPS_IDENTIFIER]`.
-   **IMPORTANT**: The user might require less or more principles than the ones used in the template. If a number is specified, respect that - follow the general template. You will update the doc accordingly.
+1. Execute `.specify/scripts/bash/resolve-template.sh constitution-template --json` a partir da raiz do repositório e analise `TEMPLATE_CONTENT` como o template ativo.
+   - O resolvedor compartilhado aplica as sobreposições do projeto, compondo as camadas de preset e as
+     camadas de extensão antes do fallback para o template principal. Ele DEVE ter sucesso antes de continuar.
+   - Se falhar, pare e informe o erro de resolução; não continue usando só uma camada de template
+     contribuinte.
+   - Se `.specify/memory/constitution.md` existir, carregue-o como fonte dos valores e emendas atuais
+     específicos do projeto. Preserve as informações que continuam aplicáveis ao aplicar o esqueleto
+     recém-resolvido.
+   - Se não existir, use o template resolvido como documento inicial.
+   - Não grave de volta em nenhuma camada de template versionada.
+   - Identifique todos os tokens de placeholder no formato `[ALL_CAPS_IDENTIFIER]`.
+   **IMPORTANTE**: o usuário pode exigir menos ou mais princípios do que os usados no template. Se um número for especificado, respeite-o, seguindo o template geral. Você atualizará o documento de acordo.
 
-2. Collect/derive values for placeholders:
-   - If user input (conversation) supplies a value, use it.
-   - Otherwise infer from existing repo context (README, docs, prior constitution versions if embedded).
-   - For governance dates: `RATIFICATION_DATE` is the original adoption date (if unknown ask or mark TODO), `LAST_AMENDED_DATE` is today if changes are made, otherwise keep previous.
-   - `CONSTITUTION_VERSION` must increment according to semantic versioning rules:
-     - MAJOR: Backward incompatible governance/principle removals or redefinitions.
-     - MINOR: New principle/section added or materially expanded guidance.
-     - PATCH: Clarifications, wording, typo fixes, non-semantic refinements.
-   - If version bump type ambiguous, propose reasoning before finalizing.
+2. Colete ou derive os valores para os placeholders:
+   - Se a entrada do usuário (a conversa) fornecer um valor, use-o.
+   - Caso contrário, infira a partir do contexto existente do repositório (README, docs, versões anteriores da constituição, se estiverem incorporadas).
+   - Para as datas de governança: `RATIFICATION_DATE` é a data original de adoção (se desconhecida, pergunte ou marque TODO), `LAST_AMENDED_DATE` é a data de hoje se houver mudanças; caso contrário, mantenha a anterior.
+   - `CONSTITUTION_VERSION` deve ser incrementada segundo as regras de versionamento semântico:
+     - MAJOR: remoções ou redefinições de governança ou de princípios incompatíveis com versões anteriores.
+     - MINOR: novo princípio ou nova seção adicionada, ou orientação materialmente ampliada.
+     - PATCH: esclarecimentos, ajustes de redação, correções de digitação, refinamentos não semânticos.
+   - Se o tipo de incremento de versão for ambíguo, proponha o raciocínio antes de finalizar.
 
-3. Draft the updated constitution content using the resolved template as the required structure:
-   - Replace every placeholder with concrete text (no bracketed tokens left except intentionally retained template slots that the project has chosen not to define yet—explicitly justify any left).
-   - Preserve heading hierarchy and comments can be removed once replaced unless they still add clarifying guidance.
-   - Ensure each Principle section: succinct name line, paragraph (or bullet list) capturing non‑negotiable rules, explicit rationale if not obvious.
-   - Ensure Governance section lists amendment procedure, versioning policy, and compliance review expectations.
+3. Redija o conteúdo atualizado da constituição usando o template resolvido como estrutura obrigatória:
+   - Substitua cada placeholder por texto concreto (nenhum token entre colchetes deve sobrar, exceto slots do template que o projeto tenha decidido não definir ainda; justifique explicitamente qualquer um que ficar).
+   - Preserve a hierarquia de títulos. Os comentários podem ser removidos depois de substituídos, a menos que ainda acrescentem orientação esclarecedora.
+   - Garanta que cada seção de Princípio tenha: uma linha de nome sucinta, um parágrafo (ou lista de itens) que capture as regras não negociáveis, e a justificativa explícita quando ela não for óbvia.
+   - Garanta que a seção de Governança liste o procedimento de emenda, a política de versionamento e as expectativas de revisão de conformidade.
 
-4. Produce a Sync Impact Report (prepend as an HTML comment at top of the constitution file after update):
-   - Version change: old → new
-   - List of modified principles (old title → new title if renamed)
-   - Added sections
-   - Removed sections
-   - Follow-up TODOs if any placeholders intentionally deferred.
+4. Produza um Relatório de impacto de sincronização (prependa como comentário HTML no topo do arquivo da constituição depois da atualização):
+   - Mudança de versão: antiga para nova
+   - Lista dos princípios modificados (título antigo para o novo título, se renomeado)
+   - Seções adicionadas
+   - Seções removidas
+   - TODOs de acompanhamento, se algum placeholder foi adiado de propósito.
 
-5. Validation before final output:
-   - No remaining unexplained bracket tokens.
-   - Version line matches report.
-   - Dates ISO format YYYY-MM-DD.
-   - Principles are declarative, testable, and free of vague language ("should" → replace with MUST/SHOULD rationale where appropriate).
+5. Validação antes da saída final:
+   - Nenhum token entre colchetes sem explicação remanescente.
+   - A linha de versão corresponde ao relatório.
+   - Datas no formato ISO AAAA-MM-DD.
+   - Os princípios são declarativos, testáveis e livres de linguagem vaga ("deveria" deve ser substituído por DEVE ou DEVERIA com justificativa, quando apropriado).
 
-6. Write the completed constitution back to `.specify/memory/constitution.md` (overwrite).
+6. Grave a constituição concluída de volta em `.specify/memory/constitution.md` (sobrescrevendo).
 
-7. Output a final summary to the user with:
-   - New version and bump rationale.
-   - Any TODO placeholders or deferred items requiring manual follow-up.
-   - Suggested commit message (e.g., `docs: amend constitution to vX.Y.Z (principle additions + governance update)`).
-   - A `Next Actions` section for any deferred non-governance intents.
+7. Produza um resumo final para o usuário com:
+   - A nova versão e a justificativa do incremento.
+   - Quaisquer placeholders TODO ou itens adiados que exijam acompanhamento manual.
+   - Sugestão de mensagem de commit (por exemplo, `docs: amend constitution to vX.Y.Z (principle additions + governance update)`).
+   - Uma seção `Próximas ações` para quaisquer intenções adiadas que não sejam de governança.
 
-Formatting & Style Requirements:
+Requisitos de formatação e estilo:
 
-- Use Markdown headings exactly as in the template (do not demote/promote levels).
-- Wrap long rationale lines to keep readability (<100 chars ideally) but do not hard enforce with awkward breaks.
-- Keep a single blank line between sections.
-- Avoid trailing whitespace.
+- Use títulos Markdown exatamente como no template (não rebaixe nem eleve os níveis).
+- Quebre as linhas longas de justificativa para manter a legibilidade (idealmente menos de 100 caracteres), mas não force quebras artificiais.
+- Mantenha uma única linha em branco entre as seções.
+- Evite espaços em branco no fim das linhas.
 
-If the user supplies partial updates (e.g., only one principle revision), still perform validation and version decision steps.
+Se o usuário fornecer atualizações parciais (por exemplo, a revisão de apenas um princípio), ainda assim execute as etapas de validação e de decisão de versão.
 
-If critical info missing (e.g., ratification date truly unknown), insert `TODO(<FIELD_NAME>): explanation` and include in the Sync Impact Report under deferred items.
+Se faltar alguma informação crítica (por exemplo, a data de ratificação realmente desconhecida), insira `TODO(<FIELD_NAME>): explicação` e inclua no Relatório de impacto de sincronização, em itens adiados.
 
-Write only `.specify/memory/constitution.md`; do not create or modify template source files.
+Grave somente `.specify/memory/constitution.md`; não crie nem modifique arquivos de origem dos templates.
 
-## Post-Execution Checks
+## Verificações após a execução
 
-**Check for extension hooks (after constitution update)**:
-Check if `.specify/extensions.yml` exists in the project root.
-- If it exists, read it and look for entries under the `hooks.after_constitution` key
-- If the YAML cannot be parsed or is invalid, skip hook checking silently and continue normally
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- For each executable hook, output the following based on its `optional` flag:
-  - **Optional hook** (`optional: true`):
+**Verificar ganchos de extensão (depois da atualização da constituição)**:
+Verifique se `.specify/extensions.yml` existe na raiz do projeto.
+- Se existir, leia o arquivo e procure entradas sob a chave `ganchos.after_constitution`
+- Se o YAML não puder ser analisado ou for inválido, ignore a verificação de ganchos em silêncio e continue normalmente
+- Descarte os ganchos em que `enabled` estiver explicitamente como `false`. Ganchos sem o campo `enabled` são tratados como habilitados por padrão.
+- Para cada gancho restante, **não** tente interpretar nem avaliar as expressões de `condition` do gancho:
+  - Se o gancho não tiver o campo `condition`, ou se ele estiver nulo ou vazio, trate o gancho como executável
+  - Se o gancho definir um `condition` não vazio, ignore o gancho e deixe a avaliação da condição para a implementação do HookExecutor
+- Para cada gancho executável, produza a saída a seguir de acordo com a marcação `optional`:
+  - **Gancho opcional** (`optional: true`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Optional Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
+    **Gancho opcional**: {extension}
+    Comando: `/{command}`
+    Descrição: {description}
 
     Prompt: {prompt}
-    To execute: `/{command}`
+    Para executar: `/{command}`
     ```
-  - **Mandatory hook** (`optional: false`):
+  - **Gancho obrigatório** (`optional: false`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Automatic Hook**: {extension}
-    Executing: `/{command}`
+    **Gancho automático**: {extension}
+    Executando: `/{command}`
     EXECUTE_COMMAND: {command}
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
-- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently
+    Depois de emitir o bloco acima, você DEVE de fato invocar o gancho e aguardar a conclusão dele antes de continuar. Execute-o da mesma forma que você executaria o comando nesta sessão de agente (a invocação pode ser diferente do id literal `{command}` mostrado acima, por exemplo, um agente em modo skills o executa como `/skill:speckit-...` ou `$speckit-...`). Emitir o bloco sozinho não executa o gancho.
+- Se nenhum gancho estiver registrado ou se `.specify/extensions.yml` não existir, ignore em silêncio

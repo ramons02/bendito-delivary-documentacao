@@ -1,345 +1,345 @@
 ---
-description: Create or update the feature specification from a natural language feature description.
+description: Cria ou atualiza a especificação da funcionalidade a partir de uma descrição em linguagem natural.
 handoffs:
-  - label: Build Technical Plan
+  - label: Construir plano técnico
     agent: speckit.plan
-    prompt: Create a plan for the spec. I am building with...
-  - label: Clarify Spec Requirements
+    prompt: Crie um plano para a especificação. Estou construindo com...
+  - label: Esclarecer requisitos da especificação
     agent: speckit.clarify
-    prompt: Clarify specification requirements
+    prompt: Esclareça os requisitos da especificação
     send: true
 ---
 
-## User Input
+## Entrada do usuário
 
 ```text
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+Você **DEVE** considerar a entrada do usuário antes de prosseguir (se ela não estiver vazia).
 
-## Pre-Execution Checks
+## Verificações antes da execução
 
-**Check for extension hooks (before specification)**:
-- Check if `.specify/extensions.yml` exists in the project root.
-- If it exists, read it and look for entries under the `hooks.before_specify` key
-- If the YAML cannot be parsed or is invalid, skip hook checking silently and continue normally
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- For each executable hook, output the following based on its `optional` flag:
-  - **Optional hook** (`optional: true`):
+**Verificar ganchos de extensão (antes da especificação)**:
+- Verifique se `.specify/extensions.yml` existe na raiz do projeto.
+- Se existir, leia o arquivo e procure entradas sob a chave `ganchos.before_specify`
+- Se o YAML não puder ser analisado ou for inválido, ignore a verificação de ganchos em silêncio e continue normalmente
+- Descarte os ganchos em que `enabled` estiver explicitamente como `false`. Ganchos sem o campo `enabled` são tratados como habilitados por padrão.
+- Para cada gancho restante, **não** tente interpretar nem avaliar as expressões de `condition` do gancho:
+  - Se o gancho não tiver o campo `condition`, ou se ele estiver nulo ou vazio, trate o gancho como executável
+  - Se o gancho definir um `condition` não vazio, ignore o gancho e deixe a avaliação da condição para a implementação do HookExecutor
+- Para cada gancho executável, produza a saída a seguir de acordo com a marcação `optional`:
+  - **Gancho opcional** (`optional: true`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Optional Pre-Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
+    **Gancho opcional prévio**: {extension}
+    Comando: `/{command}`
+    Descrição: {description}
 
     Prompt: {prompt}
-    To execute: `/{command}`
+    Para executar: `/{command}`
     ```
-  - **Mandatory hook** (`optional: false`):
+  - **Gancho obrigatório** (`optional: false`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Automatic Pre-Hook**: {extension}
-    Executing: `/{command}`
+    **Gancho automático prévio**: {extension}
+    Executando: `/{command}`
     EXECUTE_COMMAND: {command}
 
-    Wait for the result of the hook command before proceeding to the Outline.
+    Aguarde o resultado do comando do gancho antes de prosseguir para o Roteiro.
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
-- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently
+    Depois de emitir o bloco acima, você DEVE de fato invocar o gancho e aguardar a conclusão dele antes de continuar. Execute-o da mesma forma que você executaria o comando nesta sessão de agente (a invocação pode ser diferente do id literal `{command}` mostrado acima, por exemplo, um agente em modo skills o executa como `/skill:speckit-...` ou `$speckit-...`). Emitir o bloco sozinho não executa o gancho.
+- Se nenhum gancho estiver registrado ou se `.specify/extensions.yml` não existir, ignore em silêncio
 
-## Outline
+## Roteiro
 
-The text the user typed after `/speckit.specify` in the triggering message **is** the feature description. Assume you always have it available in this conversation even if `$ARGUMENTS` appears literally below. Do not ask the user to repeat it unless they provided an empty command.
+O texto que o usuário digitou depois de `/speckit.specify` na mensagem que disparou o comando **é** a descrição da funcionalidade. Considere que você sempre o tem disponível nesta conversa, mesmo que `$ARGUMENTS` apareça literalmente abaixo. Não peça ao usuário para repeti-lo, a menos que o comando tenha sido enviado vazio.
 
-Given that feature description, do this:
+Dada essa descrição da funcionalidade, faça o seguinte:
 
-1. **Generate a concise short name** (2-4 words) for the feature:
-   - Analyze the feature description and extract the most meaningful keywords
-   - Create a 2-4 word short name that captures the essence of the feature
-   - Use action-noun format when possible (e.g., "add-user-auth", "fix-payment-bug")
-   - Preserve technical terms and acronyms (OAuth2, API, JWT, etc.)
-   - Keep it concise but descriptive enough to understand the feature at a glance
-   - Examples:
-     - "I want to add user authentication" → "user-auth"
-     - "Implement OAuth2 integration for the API" → "oauth2-api-integration"
-     - "Create a dashboard for analytics" → "analytics-dashboard"
-     - "Fix payment processing timeout bug" → "fix-payment-timeout"
+1. **Gere um nome curto e conciso** (de 2 a 4 palavras) para a funcionalidade:
+   - Analise a descrição da funcionalidade e extraia as palavras-chave mais significativas
+   - Crie um nome curto de 2 a 4 palavras que capture a essência da funcionalidade
+   - Use o formato ação mais substantivo quando possível (por exemplo, "adicionar-autenticacao", "corrigir-defeito")
+   - Preserve termos técnicos e siglas (OAuth2, API, JWT etc.)
+   - Mantenha o nome conciso, mas descritivo o suficiente para entender a funcionalidade rapidamente
+   - Exemplos:
+     - "Quero adicionar autenticação de usuário" vira "autenticacao-de-usuario"
+     - "Implementar a integração OAuth2 na API" vira "integracao-oauth2-na-api"
+     - "Criar um painel de análise" vira "painel-de-analise"
+     - "Corrigir o defeito de tempo limite no processamento de pagamentos" vira "corrigir-tempo-limite-pagamento"
 
-2. **Branch creation** (optional, via hook):
+2. **Criação de branch** (opcional, via gancho):
 
-   If a `before_specify` hook ran successfully in the Pre-Execution Checks above, it will have created/switched to a git branch and output JSON containing `BRANCH_NAME` and `FEATURE_NUM`. Note these values for reference, but the branch name does **not** dictate the spec directory name.
+   Se um gancho `before_specify` tiver sido executado com sucesso nas Verificações antes da execução acima, ele terá criado ou trocado para uma branch git e produzido um JSON contendo `BRANCH_NAME` e `FEATURE_NUM`. Anote esses valores como referência, mas o nome da branch **não** determina o nome do diretório da especificação.
 
-   If the user explicitly provided `GIT_BRANCH_NAME`, pass it through to the hook so the branch script uses the exact value as the branch name (bypassing all prefix/suffix generation).
+   Se o usuário forneceu explicitamente `GIT_BRANCH_NAME`, repasse esse valor ao gancho, para que o script da branch use o valor exato como nome da branch (ignorando toda a geração de prefixo e sufixo).
 
-3. **Create the spec feature directory**:
+3. **Crie o diretório da funcionalidade da especificação**:
 
-   Specs live under the default `specs/` directory unless the user explicitly provides `SPECIFY_FEATURE_DIRECTORY`.
+   As especificações ficam no diretório padrão `specs/`, a menos que o usuário forneça explicitamente `SPECIFY_FEATURE_DIRECTORY`.
 
-   **Resolution order for `SPECIFY_FEATURE_DIRECTORY`**:
-   1. If the user explicitly provided `SPECIFY_FEATURE_DIRECTORY` (e.g., via environment variable, argument, or configuration), use it as-is
-   2. Otherwise, auto-generate it under `specs/`:
-      - Check `.specify/init-options.json` for `feature_numbering` (preferred) or `branch_numbering` (deprecated, migration only — will be removed in a future release)
-      - If `"timestamp"`: prefix is `YYYYMMDD-HHMMSS` (current timestamp)
-      - If `"sequential"` or absent: prefix is `NNN` (next available 3-digit number after scanning existing directories in `specs/`)
-      - Construct the directory name: `<prefix>-<short-name>` (e.g., `003-user-auth` or `20260319-143022-user-auth`)
-      - Set `SPECIFY_FEATURE_DIRECTORY` to `specs/<directory-name>`
-      - If `branch_numbering` was used (and `feature_numbering` was absent), emit a one-line warning: "⚠️ `branch_numbering` in init-options.json is deprecated. Rename to `feature_numbering`."
+   **Ordem de resolução de `SPECIFY_FEATURE_DIRECTORY`**:
+   1. Se o usuário forneceu explicitamente `SPECIFY_FEATURE_DIRECTORY` (por exemplo, via variável de ambiente, argumento ou configuração), use-o como está
+   2. Caso contrário, gere-o automaticamente dentro de `specs/`:
+      - Verifique em `.specify/init-options.json` o campo `feature_numbering` (preferencial) ou `branch_numbering` (obsoleto, apenas para migração; será removido em uma versão futura)
+      - Se for `"timestamp"`: o prefixo é `YYYYMMDD-HHMMSS` (carimbo de data e hora atual)
+      - Se for `"sequential"` ou estiver ausente: o prefixo é `NNN` (o próximo número de 3 dígitos disponível após varredura dos diretórios existentes em `specs/`)
+      - Monte o nome do diretório: `<prefix>-<short-name>` (por exemplo, `003-user-auth` ou `20260319-143022-user-auth`)
+      - Defina `SPECIFY_FEATURE_DIRECTORY` como `specs/<directory-name>`
+      - Se `branch_numbering` tiver sido usado (e `feature_numbering` estiver ausente), emita um aviso de uma linha: "`branch_numbering` em init-options.json está obsoleto. Renomeie para `feature_numbering`."
 
-   **Create the directory and spec file**:
+   **Crie o diretório e o arquivo da especificação**:
    - `mkdir -p SPECIFY_FEATURE_DIRECTORY`
-   - Resolve the active `spec-template` through the Spec Kit preset/template resolution stack (equivalent to `specify preset resolve spec-template`)
-   - Copy the resolved `spec-template` file to `SPECIFY_FEATURE_DIRECTORY/spec.md` as the starting point
-   - Set `SPEC_FILE` to `SPECIFY_FEATURE_DIRECTORY/spec.md`
-   - Persist the resolved path to `.specify/feature.json`:
+   - Resolva o `spec-template` ativo pela pilha de resolução de presets e templates do Spec Kit (equivalente a `specify preset resolve spec-template`)
+   - Copie o arquivo `spec-template` resolvido para `SPECIFY_FEATURE_DIRECTORY/spec.md` como ponto de partida
+   - Defina `SPEC_FILE` como `SPECIFY_FEATURE_DIRECTORY/spec.md`
+   - Grave o caminho resolvido em `.specify/feature.json`:
      ```json
      {
        "feature_directory": "<resolved feature dir>"
      }
      ```
-     Write the actual resolved directory path value (for example, `specs/003-user-auth`), not the literal string `SPECIFY_FEATURE_DIRECTORY`.
-     This allows downstream commands (`/speckit.plan`, `/speckit.tasks`, etc.) to locate the feature directory without relying on git branch name conventions.
+     Escreva o valor real do caminho resolvido (por exemplo, `specs/003-user-auth`), e não a string literal `SPECIFY_FEATURE_DIRECTORY`.
+     Isso permite que os comandos seguintes (`/speckit.plan`, `/speckit.tasks` etc.) localizem o diretório da funcionalidade sem depender das convenções de nome de branch git.
 
-   **IMPORTANT**:
-   - You must only create one feature per `/speckit.specify` invocation
-   - The spec directory name and the git branch name are independent — they may be the same but that is the user's choice
-   - The spec directory and file are always created by this command, never by the hook
+   **IMPORTANTE**:
+   - Você deve criar apenas uma funcionalidade por invocação de `/speckit.specify`
+   - O nome do diretório da especificação e o nome da branch git são independentes: podem ser iguais, mas essa é uma escolha do usuário
+   - O diretório e o arquivo da especificação são sempre criados por este comando, nunca pelo gancho
 
-4. Load the resolved active `spec-template` file to understand required sections.
+4. Carregue o arquivo `spec-template` ativo resolvido para entender as seções obrigatórias.
 
-5. **IF EXISTS**: Load `.specify/memory/constitution.md` for project principles and governance constraints.
+5. **SE EXISTIR**: carregue `.specify/memory/constitution.md` para conhecer os princípios do projeto e as restrições de governança.
 
-6. Follow this execution flow:
-    1. Parse user description from arguments
-       If empty: ERROR "No feature description provided"
-    2. Extract key concepts from description
-       Identify: actors, actions, data, constraints
-    3. For unclear aspects:
-       - Make informed guesses based on context and industry standards
-       - Only mark with [NEEDS CLARIFICATION: specific question] if:
-         - The choice significantly impacts feature scope or user experience
-         - Multiple reasonable interpretations exist with different implications
-         - No reasonable default exists
-       - **LIMIT: Maximum 3 [NEEDS CLARIFICATION] markers total**
-       - Prioritize clarifications by impact: scope > security/privacy > user experience > technical details
-    4. Fill User Scenarios & Testing section
-       If no clear user flow: ERROR "Cannot determine user scenarios"
-    5. Generate Functional Requirements
-       Each requirement must be testable
-       Use reasonable defaults for unspecified details (document assumptions in Assumptions section)
-    6. Define Success Criteria
-       Create measurable, technology-agnostic outcomes
-       Include both quantitative metrics (time, performance, volume) and qualitative measures (user satisfaction, task completion)
-       Each criterion must be verifiable without implementation details
-    7. Identify Key Entities (if data involved)
-    8. Return: SUCCESS (spec ready for planning)
+6. Siga este fluxo de execução:
+    1. Analise a descrição do usuário a partir dos argumentos
+       Se estiver vazia: ERRO "Nenhuma descrição de funcionalidade fornecida"
+    2. Extraia os conceitos-chave da descrição
+       Identifique: atores, ações, dados, restrições
+    3. Para os pontos não claros:
+       - Faça suposições fundamentadas com base no contexto e nos padrões do setor
+       - Marque com [NEEDS CLARIFICATION: pergunta específica] apenas se:
+         - A escolha impactar significativamente o escopo da funcionalidade ou a experiência do usuário
+         - Existirem várias interpretações razoáveis com implicações diferentes
+         - Não existir nenhum padrão razoável
+       - **LIMITE: no máximo 3 marcadores [NEEDS CLARIFICATION] no total**
+       - Priorize os esclarecimentos por impacto: escopo > segurança e privacidade > experiência do usuário > detalhes técnicos
+    4. Preencha a seção de Cenários de Uso e Testes
+       Se não houver um fluxo de usuário claro: ERRO "Não é possível determinar os cenários de uso"
+    5. Gere os Requisitos Funcionais
+       Cada requisito deve ser testável
+       Use padrões razoáveis para os detalhes não especificados (documente as suposições na seção de Suposições)
+    6. Defina os Critérios de Sucesso
+       Crie resultados mensuráveis e independentes de tecnologia
+       Inclua tanto métricas quantitativas (tempo, desempenho, volume) quanto medidas qualitativas (satisfação do usuário, conclusão da tarefa)
+       Cada critério deve ser verificável sem detalhes de implementação
+    7. Identifique as Entidades-Chave (se houver dados envolvidos)
+    8. Retorne: SUCESSO (especificação pronta para o planejamento)
 
-7. Write the specification to SPEC_FILE using the template structure, replacing placeholders with concrete details derived from the feature description (arguments) while preserving section order and headings.
+7. Escreva a especificação em SPEC_FILE usando a estrutura do template, substituindo os placeholders por detalhes concretos derivados da descrição da funcionalidade (argumentos), preservando a ordem das seções e os títulos.
 
-8. **Specification Quality Validation**: After writing the initial spec, validate it against quality criteria:
+8. **Validação da qualidade da especificação**: depois de escrever a especificação inicial, valide-a conforme os critérios de qualidade:
 
-   a. **Create Spec Quality Checklist**: Generate a checklist file at `SPECIFY_FEATURE_DIRECTORY/checklists/requirements.md` using the checklist template structure with these validation items:
+   a. **Crie o checklist de qualidade da especificação**: gere um arquivo de checklist em `SPECIFY_FEATURE_DIRECTORY/checklists/requirements.md` usando a estrutura do template de checklist com estes itens de validação:
 
       ```markdown
-      # Specification Quality Checklist: [FEATURE NAME]
+      # Checklist de qualidade da especificação: [FEATURE NAME]
 
-      **Purpose**: Validate specification completeness and quality before proceeding to planning
-      **Created**: [DATE]
-      **Feature**: [Link to spec.md]
+      **Propósito**: validar a completude e a qualidade da especificação antes de seguir para o planejamento
+      **Criado em**: [DATE]
+      **Funcionalidade**: [Link para spec.md]
 
-      ## Content Quality
+      ## Qualidade do conteúdo
 
-      - [ ] No implementation details (languages, frameworks, APIs)
-      - [ ] Focused on user value and business needs
-      - [ ] Written for non-technical stakeholders
-      - [ ] All mandatory sections completed
+      - [ ] Nenhum detalhe de implementação (linguagens, frameworks, APIs)
+      - [ ] Foco no valor para o usuário e nas necessidades do negócio
+      - [ ] Escrito para as partes interessadas não técnicas
+      - [ ] Todas as seções obrigatórias preenchidas
 
-      ## Requirement Completeness
+      ## Completude dos requisitos
 
-      - [ ] No [NEEDS CLARIFICATION] markers remain
-      - [ ] Requirements are testable and unambiguous
-      - [ ] Success criteria are measurable
-      - [ ] Success criteria are technology-agnostic (no implementation details)
-      - [ ] All acceptance scenarios are defined
-      - [ ] Edge cases are identified
-      - [ ] Scope is clearly bounded
-      - [ ] Dependencies and assumptions identified
+      - [ ] Nenhum marcador [NEEDS CLARIFICATION] remanescente
+      - [ ] Requisitos testáveis e sem ambiguidade
+      - [ ] Critérios de sucesso mensuráveis
+      - [ ] Critérios de sucesso independentes de tecnologia (sem detalhes de implementação)
+      - [ ] Todos os cenários de aceite definidos
+      - [ ] Casos de borda identificados
+      - [ ] Escopo claramente delimitado
+      - [ ] Dependências e suposições identificadas
 
-      ## Feature Readiness
+      ## Prontidão da funcionalidade
 
-      - [ ] All functional requirements have clear acceptance criteria
-      - [ ] User scenarios cover primary flows
-      - [ ] Feature meets measurable outcomes defined in Success Criteria
-      - [ ] No implementation details leak into specification
+      - [ ] Todos os requisitos funcionais têm critérios de aceite claros
+      - [ ] Os cenários de uso cobrem os fluxos principais
+      - [ ] A funcionalidade atende aos resultados mensuráveis definidos nos Critérios de Sucesso
+      - [ ] Nenhum detalhe de implementação vaza para a especificação
 
-      ## Notes
+      ## Observações
 
-      - Items marked incomplete require spec updates before `/speckit.clarify` or `/speckit.plan`
+      - Itens marcados como incompletos exigem atualizações na especificação antes de `/speckit.clarify` ou `/speckit.plan`
       ```
 
-   b. **Run Validation Check**: Review the spec against each checklist item:
-      - For each item, determine if it passes or fails
-      - Document specific issues found (quote relevant spec sections)
+   b. **Execute a verificação de validação**: revise a especificação em relação a cada item do checklist:
+      - Para cada item, determine se ele atende ou falha
+      - Documente os problemas específicos encontrados (cite as seções relevantes da especificação)
 
-   c. **Handle Validation Results**:
+   c. **Trate os resultados da validação**:
 
-      - **If all items pass**: Mark checklist complete and proceed to the Mandatory Post-Execution Hooks section
+      - **Se todos os itens atenderem**: marque o checklist como concluído e siga para a seção de Ganchos obrigatórios após a execução
 
-      - **If items fail (excluding [NEEDS CLARIFICATION])**:
-        1. List the failing items and specific issues
-        2. Update the spec to address each issue
-        3. Re-run validation until all items pass (max 3 iterations)
-        4. If still failing after 3 iterations, document remaining issues in checklist notes and warn user
+      - **Se houver itens que falham (exceto [NEEDS CLARIFICATION])**:
+        1. Liste os itens que falham e os problemas específicos
+        2. Atualize a especificação para tratar cada problema
+        3. Execute a validação de novo até que todos os itens atendam (no máximo 3 iterações)
+        4. Se ainda houver falhas depois de 3 iterações, documente os problemas remanescentes nas observações do checklist e avise o usuário
 
-      - **If [NEEDS CLARIFICATION] markers remain**:
-        1. Extract all [NEEDS CLARIFICATION: ...] markers from the spec
-        2. **LIMIT CHECK**: If more than 3 markers exist, keep only the 3 most critical (by scope/security/UX impact) and make informed guesses for the rest
-        3. For each clarification needed (max 3), present options to user in this format:
+      - **Se ainda restarem marcadores [NEEDS CLARIFICATION]**:
+        1. Extraia todos os marcadores [NEEDS CLARIFICATION: ...] da especificação
+        2. **VERIFICAÇÃO DE LIMITE**: se houver mais de 3 marcadores, mantenha apenas os 3 mais críticos (por impacto de escopo, segurança e UX) e faça suposições fundamentadas para os demais
+        3. Para cada esclarecimento necessário (no máximo 3), apresente as opções ao usuário neste formato:
 
            ```markdown
-           ## Question [N]: [Topic]
+           ## Pergunta [N]: [Topic]
 
-           **Context**: [Quote relevant spec section]
+           **Contexto**: [Cite a seção relevante da especificação]
 
-           **What we need to know**: [Specific question from NEEDS CLARIFICATION marker]
+           **O que precisamos saber**: [Pergunta específica do marcador NEEDS CLARIFICATION]
 
-           **Suggested Answers**:
+           **Respostas sugeridas**:
 
-           | Option | Answer | Implications |
+           | Opção | Resposta | Implicações |
            |--------|--------|--------------|
-           | A      | [First suggested answer] | [What this means for the feature] |
-           | B      | [Second suggested answer] | [What this means for the feature] |
-           | C      | [Third suggested answer] | [What this means for the feature] |
-           | Custom | Provide your own answer | [Explain how to provide custom input] |
+           | A      | [Primeira resposta sugerida] | [O que isso significa para a funcionalidade] |
+           | B      | [Segunda resposta sugerida] | [O que isso significa para a funcionalidade] |
+           | C      | [Terceira resposta sugerida] | [O que isso significa para a funcionalidade] |
+           | Personalizada | Forneça sua própria resposta | [Explique como fornecer a entrada personalizada] |
 
-           **Your choice**: _[Wait for user response]_
+           **Sua escolha**: _[Aguarde a resposta do usuário]_
            ```
 
-        4. **CRITICAL - Table Formatting**: Ensure markdown tables are properly formatted:
-           - Use consistent spacing with pipes aligned
-           - Each cell should have spaces around content: `| Content |` not `|Content|`
-           - Header separator must have at least 3 dashes: `|--------|`
-           - Test that the table renders correctly in markdown preview
-        5. Number questions sequentially (Q1, Q2, Q3 - max 3 total)
-        6. Present all questions together before waiting for responses
-        7. Wait for user to respond with their choices for all questions (e.g., "Q1: A, Q2: Custom - [details], Q3: B")
-        8. Update the spec by replacing each [NEEDS CLARIFICATION] marker with the user's selected or provided answer
-        9. Re-run validation after all clarifications are resolved
+        4. **CRÍTICO - Formatação de tabelas**: garanta que as tabelas markdown estejam formatadas corretamente:
+           - Use espaçamento consistente com os pipes alinhados
+           - Cada célula deve ter espaços em volta do conteúdo: `| Conteúdo |`, e não `|Conteúdo|`
+           - O separador do cabeçalho deve ter pelo menos 3 hífens: `|--------|`
+           - Teste se a tabela é renderizada corretamente na pré-visualização markdown
+        5. Numere as perguntas em sequência (P1, P2, P3, no máximo 3 no total)
+        6. Apresente todas as perguntas juntas antes de aguardar as respostas
+        7. Aguarde o usuário responder com as escolhas dele para todas as perguntas (por exemplo, "P1: A, P2: Personalizada - [detalhes], P3: B")
+        8. Atualize a especificação substituindo cada marcador [NEEDS CLARIFICATION] pela resposta escolhida ou fornecida pelo usuário
+        9. Execute a validação de novo depois de todos os esclarecimentos resolvidos
 
-   d. **Update Checklist**: After each validation iteration, update the checklist file with current pass/fail status
+   d. **Atualize o checklist**: depois de cada iteração de validação, atualize o arquivo de checklist com o status atual de atende ou falha
 
-## Mandatory Post-Execution Hooks
+## Ganchos obrigatórios após a execução
 
-**You MUST complete this section before reporting completion to the user.**
+**Você DEVE concluir esta seção antes de relatar a conclusão ao usuário.**
 
-Check if `.specify/extensions.yml` exists in the project root.
-- If it does not exist, or no hooks are registered under `hooks.after_specify`, skip to the Completion Report.
-- If it exists, read it and look for entries under the `hooks.after_specify` key.
-- If the YAML cannot be parsed or is invalid, skip hook checking silently and continue to the Completion Report.
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- For each executable hook, output the following based on its `optional` flag:
-  - **Mandatory hook** (`optional: false`) — **You MUST emit `EXECUTE_COMMAND:` for each mandatory hook**:
+Verifique se `.specify/extensions.yml` existe na raiz do projeto.
+- Se não existir, ou se nenhum gancho estiver registrado sob `ganchos.after_specify`, siga para o Relatório de conclusão.
+- Se existir, leia o arquivo e procure entradas sob a chave `ganchos.after_specify`.
+- Se o YAML não puder ser analisado ou for inválido, ignore a verificação de ganchos em silêncio e siga para o Relatório de conclusão.
+- Descarte os ganchos em que `enabled` estiver explicitamente como `false`. Ganchos sem o campo `enabled` são tratados como habilitados por padrão.
+- Para cada gancho restante, **não** tente interpretar nem avaliar as expressões de `condition` do gancho:
+  - Se o gancho não tiver o campo `condition`, ou se ele estiver nulo ou vazio, trate o gancho como executável
+  - Se o gancho definir um `condition` não vazio, ignore o gancho e deixe a avaliação da condição para a implementação do HookExecutor
+- Para cada gancho executável, produza a saída a seguir de acordo com a marcação `optional`:
+  - **Gancho obrigatório** (`optional: false`): **você DEVE emitir `EXECUTE_COMMAND:` para cada gancho obrigatório**:
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Automatic Hook**: {extension}
-    Executing: `/{command}`
+    **Gancho automático**: {extension}
+    Executando: `/{command}`
     EXECUTE_COMMAND: {command}
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
-  - **Optional hook** (`optional: true`):
+    Depois de emitir o bloco acima, você DEVE de fato invocar o gancho e aguardar a conclusão dele antes de continuar. Execute-o da mesma forma que você executaria o comando nesta sessão de agente (a invocação pode ser diferente do id literal `{command}` mostrado acima, por exemplo, um agente em modo skills o executa como `/skill:speckit-...` ou `$speckit-...`). Emitir o bloco sozinho não executa o gancho.
+  - **Gancho opcional** (`optional: true`):
     ```
-    ## Extension Hooks
+    ## Ganchos de extensão
 
-    **Optional Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
+    **Gancho opcional**: {extension}
+    Comando: `/{command}`
+    Descrição: {description}
 
     Prompt: {prompt}
-    To execute: `/{command}`
+    Para executar: `/{command}`
     ```
 
-## Completion Report
+## Relatório de conclusão
 
-Report completion to the user with:
-- `SPECIFY_FEATURE_DIRECTORY` — the feature directory path
-- `SPEC_FILE` — the spec file path
-- Checklist results summary
-- Readiness for the next phase (`/speckit.clarify` or `/speckit.plan`)
+Relate a conclusão ao usuário com:
+- `SPECIFY_FEATURE_DIRECTORY`: o caminho do diretório da funcionalidade
+- `SPEC_FILE`: o caminho do arquivo da especificação
+- Resumo dos resultados do checklist
+- Prontidão para a próxima fase (`/speckit.clarify` ou `/speckit.plan`)
 
-**NOTE:** Branch creation is handled by the `before_specify` hook (git extension). Spec directory and file creation are always handled by this core command.
+**NOTA:** a criação de branch é tratada pelo gancho `before_specify` (extensão git). A criação do diretório e do arquivo da especificação é sempre tratada por este comando principal.
 
-## Quick Guidelines
+## Diretrizes rápidas
 
-- Focus on **WHAT** users need and **WHY**.
-- Avoid HOW to implement (no tech stack, APIs, code structure).
-- Written for business stakeholders, not developers.
-- DO NOT create any checklists that are embedded in the spec. That will be a separate command.
+- Foque no **QUÊ** os usuários precisam e no **PORQUÊ**.
+- Evite o **COMO** implementar (sem stack tecnológica, APIs, estrutura de código).
+- Escrito para as partes interessadas do negócio, não para desenvolvedores.
+- NÃO crie nenhum checklist embutido na especificação. Isso será um comando separado.
 
-### Section Requirements
+### Requisitos de seções
 
-- **Mandatory sections**: Must be completed for every feature
-- **Optional sections**: Include only when relevant to the feature
-- When a section doesn't apply, remove it entirely (don't leave as "N/A")
+- **Seções obrigatórias**: devem ser preenchidas para toda funcionalidade
+- **Seções opcionais**: inclua apenas quando forem relevantes para a funcionalidade
+- Quando uma seção não se aplicar, remova-a por completo (não a deixe como "N/A")
 
-### For AI Generation
+### Diretrizes de geração
 
-When creating this spec from a user prompt:
+Ao criar esta especificação a partir de um pedido do usuário:
 
-1. **Make informed guesses**: Use context, industry standards, and common patterns to fill gaps
-2. **Document assumptions**: Record reasonable defaults in the Assumptions section
-3. **Limit clarifications**: Maximum 3 [NEEDS CLARIFICATION] markers - use only for critical decisions that:
-   - Significantly impact feature scope or user experience
-   - Have multiple reasonable interpretations with different implications
-   - Lack any reasonable default
-4. **Prioritize clarifications**: scope > security/privacy > user experience > technical details
-5. **Think like a tester**: Every vague requirement should fail the "testable and unambiguous" checklist item
-6. **Common areas needing clarification** (only if no reasonable default exists):
-   - Feature scope and boundaries (include/exclude specific use cases)
-   - User types and permissions (if multiple conflicting interpretations possible)
-   - Security/compliance requirements (when legally/financially significant)
+1. **Faça suposições fundamentadas**: use o contexto, os padrões do setor e os padrões comuns para preencher as lacunas
+2. **Documente as suposições**: registre os padrões razoáveis na seção de Suposições
+3. **Limite os esclarecimentos**: no máximo 3 marcadores [NEEDS CLARIFICATION], use-os apenas para decisões críticas que:
+   - Impactem significativamente o escopo da funcionalidade ou a experiência do usuário
+   - Tenham várias interpretações razoáveis com implicações diferentes
+   - Não tenham nenhum padrão razoável
+4. **Priorize os esclarecimentos**: escopo > segurança e privacidade > experiência do usuário > detalhes técnicos
+5. **Pense como um testador**: todo requisito vago deve falhar no item de checklist "testável e sem ambiguidade"
+6. **Áreas comuns que precisam de esclarecimento** (apenas se não existir um padrão razoável):
+   - Escopo e limites da funcionalidade (incluir ou excluir casos de uso específicos)
+   - Tipos de usuário e permissões (se houver várias interpretações conflitantes possíveis)
+   - Requisitos de segurança e conformidade (quando forem significativos do ponto de vista legal ou financeiro)
 
-**Examples of reasonable defaults** (don't ask about these):
+**Exemplos de padrões razoáveis** (não pergunte sobre estes):
 
-- Data retention: Industry-standard practices for the domain
-- Performance targets: Standard web/mobile app expectations unless specified
-- Error handling: User-friendly messages with appropriate fallbacks
-- Authentication method: Standard session-based or OAuth2 for web apps
-- Integration patterns: Use project-appropriate patterns (REST/GraphQL for web services, function calls for libraries, CLI args for tools, etc.)
+- Retenção de dados: práticas padrão do setor para o domínio
+- Metas de desempenho: expectativas padrão de aplicativos web e móveis, a menos que especificado
+- Tratamento de erros: mensagens amigáveis para o usuário com fallbacks adequados
+- Método de autenticação: sessão padrão ou OAuth2 para aplicativos web
+- Padrões de integração: use padrões adequados ao projeto (REST e GraphQL para serviços web, chamadas de função para bibliotecas, argumentos de linha de comando para ferramentas etc.)
 
-### Success Criteria Guidelines
+### Diretrizes de critérios de sucesso
 
-Success criteria must be:
+Os critérios de sucesso devem ser:
 
-1. **Measurable**: Include specific metrics (time, percentage, count, rate)
-2. **Technology-agnostic**: No mention of frameworks, languages, databases, or tools
-3. **User-focused**: Describe outcomes from user/business perspective, not system internals
-4. **Verifiable**: Can be tested/validated without knowing implementation details
+1. **Mensuráveis**: inclua métricas específicas (tempo, porcentagem, contagem, taxa)
+2. **Independentes de tecnologia**: sem menção a frameworks, linguagens, bancos de dados ou ferramentas
+3. **Focados no usuário**: descreva os resultados na perspectiva do usuário e do negócio, não nas entranhas do sistema
+4. **Verificáveis**: podem ser testados e validados sem conhecer os detalhes de implementação
 
-**Good examples**:
+**Bons exemplos**:
 
-- "Users can complete checkout in under 3 minutes"
-- "System supports 10,000 concurrent users"
-- "95% of searches return results in under 1 second"
-- "Task completion rate improves by 40%"
+- "Os usuários conseguem concluir o checkout em menos de 3 minutos"
+- "O sistema suporta 10.000 usuários simultâneos"
+- "95% das buscas retornam resultados em menos de 1 segundo"
+- "A taxa de conclusão de tarefas melhora em 40%"
 
-**Bad examples** (implementation-focused):
+**Exemplos incorretos** (focados na implementação):
 
-- "API response time is under 200ms" (too technical, use "Users see results instantly")
-- "Database can handle 1000 TPS" (implementation detail, use user-facing metric)
-- "React components render efficiently" (framework-specific)
-- "Redis cache hit rate above 80%" (technology-specific)
+- "O tempo de resposta da API é inferior a 200 ms" (técnico demais, use "Os usuários veem os resultados na hora")
+- "O banco de dados suporta 1000 TPS" (detalhe de implementação, use uma métrica voltada ao usuário)
+- "Os componentes React renderizam com eficiência" (específico de framework)
+- "A taxa de acerto do cache Redis fica acima de 80%" (específico de tecnologia)
 
-## Done When
+## Concluído quando
 
-- [ ] Specification written to `SPEC_FILE` and validated against quality checklist
-- [ ] Extension hooks dispatched or skipped according to the rules in Mandatory Post-Execution Hooks above
-- [ ] Completion reported to user with feature directory, spec file path, and checklist results
+- [ ] Especificação escrita em `SPEC_FILE` e validada conforme o checklist de qualidade
+- [ ] Ganchos de extensão despachados ou ignorados segundo as regras da seção de Ganchos obrigatórios após a execução acima
+- [ ] Conclusão relatada ao usuário com o diretório da funcionalidade, o caminho do arquivo da especificação e os resultados do checklist

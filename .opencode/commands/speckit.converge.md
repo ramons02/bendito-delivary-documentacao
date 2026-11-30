@@ -1,269 +1,269 @@
 ---
-description: Assess the current codebase against the feature's spec, plan, and tasks, then append any remaining unbuilt work as new tasks to tasks.md so implement can complete it.
+description: Avalie o código atual em relação à especificação, ao plano e às tarefas da funcionalidade, e então acrescente ao tasks.md, como novas tarefas, todo trabalho ainda não construído, para que o implement possa concluí-lo.
 ---
 
-## User Input
+## Entrada do usuário
 
 ```text
 $ARGUMENTS
 ```
 
-You **MUST** consider the user input before proceeding (if not empty).
+Você **DEVE** considerar a entrada do usuário antes de prosseguir (se não estiver vazia).
 
-## Pre-Execution Checks
+## Verificações antes da execução
 
-**Check for extension hooks (before convergence)**:
+**Verifique ganchos de extensão (antes da convergência)**:
 
-- Check if `.specify/extensions.yml` exists in the project root.
-- If it exists, read it and look for entries under the `hooks.before_converge` key
-- If the YAML cannot be parsed or is invalid, skip hook checking silently and continue normally
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- For each executable hook, output the following based on its `optional` flag:
-  - **Optional hook** (`optional: true`):
+- Verifique se `.specify/extensions.yml` existe na raiz do projeto.
+- Se existir, leia o arquivo e procure entradas sob a chave `ganchos.before_converge`
+- Se o YAML não puder ser analisado ou for inválido, ignore a verificação de ganchos em silêncio e continue normalmente
+- Descarte ganchos em que `enabled` seja explicitamente `false`. Trate ganchos sem o campo `enabled` como habilitados por padrão.
+- Para cada gancho restante, **não** tente interpretar nem avaliar expressões de `condition` do gancho:
+  - Se o gancho não tiver o campo `condition`, ou ele estiver nulo/vazio, trate o gancho como executável
+  - Se o gancho definir um `condition` não vazio, ignore o gancho e deixe a avaliação da condição para a implementação do HookExecutor
+- Para cada gancho executável, emita a saída a seguir conforme o sinalizador `optional`:
+  - **Gancho opcional** (`optional: true`):
 
     ```text
-    ## Extension Hooks
+    ## Extension Ganchos
 
-    **Optional Pre-Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
+    **Gancho opcional prévio**: {extension}
+    Comando: `/{command}`
+    Descrição: {description}
 
     Prompt: {prompt}
-    To execute: `/{command}`
+    Para executar: `/{command}`
     ```
 
-  - **Mandatory hook** (`optional: false`):
+  - **Gancho obrigatório** (`optional: false`):
 
     ```text
-    ## Extension Hooks
+    ## Extension Ganchos
 
-    **Automatic Pre-Hook**: {extension}
-    Executing: `/{command}`
+    **Gancho automático prévio**: {extension}
+    Executando: `/{command}`
     EXECUTE_COMMAND: {command}
 
-    Wait for the result of the hook command before proceeding to the Goal.
+    Aguarde o resultado do comando do gancho antes de prosseguir para o objetivo.
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
+    Depois de emitir o bloco acima, você DEVE de fato invocar o gancho e aguardar que ele termine antes de continuar. Execute-o do mesmo modo que você executaria o comando por conta própria neste agente/sessão (a invocação pode diferir do id literal `{command}` mostrado acima, por exemplo, um agente em modo skills o executa como `/skill:speckit-...` ou `$speckit-...`). Emitir o bloco sozinho não executa o gancho.
 
-- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently
+- Se nenhum gancho estiver registrado ou `.specify/extensions.yml` não existir, ignore em silêncio
 
-## Goal
+## Objetivo
 
-Close the gap between what a feature's specification, plan, and tasks call for and what the
-codebase currently implements. Read `spec.md`, `plan.md`, and `tasks.md` as the **sole
-source of intent** (with the constitution as governing constraints), assess the current
-state of the code, determine which requirements, acceptance criteria, plan decisions, and
-existing tasks are unmet, incomplete, or only partially satisfied, and **append each piece
-of remaining work as a new, traceable task** at the bottom of `tasks.md` so that
-`/speckit.implement` can complete it. This command MUST run only after
-`/speckit.implement` has run on the current `tasks.md`, and after `/speckit.tasks` has produced a complete `tasks.md`.
+Fechar a lacuna entre o que a especificação, o plano e as tarefas de uma funcionalidade exigem e o que o
+código atual implementa. Leia `spec.md`, `plan.md` e `tasks.md` como a **única
+fonte de intenção** (com a constituição como restrição soberana), avalie o estado
+atual do código, determine quais requisitos, critérios de aceite, decisões do plano e
+tarefas existentes estão não atendidos, incompletos ou apenas parcialmente satisfeitos, e **acrescente cada peça
+de trabalho restante como uma nova tarefa rastreável** ao final de `tasks.md`, para que
+`/speckit.implement` possa concluí-la. Este comando DEVE ser executado apenas depois de
+`/speckit.implement` ter rodado sobre o `tasks.md` atual, e depois de `/speckit.tasks` ter produzido um `tasks.md` completo.
 
-This is **not** a diff tool and does **not** track changes. It assesses the present state
-of the code relative to the feature's artifacts — no git, no branch comparison, no history.
+Isto **não** é uma ferramenta de diff e **não** acompanha mudanças. Ele avalia o estado presente
+do código em relação aos artefatos da funcionalidade: sem git, sem comparação de branch, sem histórico.
 
-## Operating Constraints
+## Restrições de operação
 
-**APPEND-ONLY, NEVER REWRITE**: The command's **only** write is appending a new
-`## Phase N: Convergence` section to `tasks.md`. It MUST NOT:
+**SOMENTE ACRESCENTAR, NUNCA REESCREVER**: a **única** escrita do comando é acrescentar uma nova
+seção `## Phase N: Convergence` ao `tasks.md`. Ele NÃO DEVE:
 
-- modify `spec.md` or `plan.md` in any way;
-- rewrite, renumber, reorder, or delete any existing task (including tasks from a prior
-  Convergence phase);
-- modify, create, or delete any application code — completing the appended tasks is the
-  job of `/speckit.implement`.
+- modificar `spec.md` ou `plan.md` de nenhuma forma;
+- reescrever, renumerar, reordenar ou excluir qualquer tarefa existente (incluindo tarefas de uma fase
+  de Convergence anterior);
+- modificar, criar ou excluir qualquer código da aplicação; concluir as tarefas acrescentadas é
+  tarefa de `/speckit.implement`.
 
-When the codebase already satisfies everything, the command MUST leave `tasks.md`
-**byte-for-byte unchanged** (no empty Convergence header) and report a clean result.
+Quando o código já satisfaz tudo, o comando DEVE deixar o `tasks.md`
+**inalterado byte a byte** (sem cabeçalho de Convergence vazio) e relatar um resultado limpo.
 
-**Constitution Authority**: The project constitution (`.specify/memory/constitution.md`) is
-**non-negotiable**. Code that violates a MUST principle is the highest-severity finding and
-produces a corresponding remediation task. If the constitution is an unfilled template,
-skip constitution checks gracefully rather than failing.
+**Autoridade da Constituição**: a constituição do projeto (`.specify/memory/constitution.md`) é
+**inegociável**. Código que viola um princípio MUST é o achado de maior severidade e
+gera uma tarefa de remediação correspondente. Se a constituição for um template não preenchido,
+ignore as verificações de constituição com elegância em vez de falhar.
 
-## Execution Steps
+## Passos de execução
 
-### 1. Initialize Convergence Context
+### 1. Inicializar o Contexto de Convergência
 
-Run `.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks` once from repo root and parse JSON for FEATURE_DIR and AVAILABLE_DOCS. Derive absolute paths:
+Execute `.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks` uma vez a partir da raiz do repositório e analise o JSON para obter FEATURE_DIR e AVAILABLE_DOCS. Derive os caminhos absolutos:
 
 - SPEC = FEATURE_DIR/spec.md
 - PLAN = FEATURE_DIR/plan.md
 - TASKS = FEATURE_DIR/tasks.md
-- CONSTITUTION = `.specify/memory/constitution.md` (if present)
-If `spec.md`, `plan.md`, or `tasks.md` is missing, STOP with a clear, actionable message naming the
-prerequisite command to run (`/speckit.specify` for a missing spec, `/speckit.plan` for a missing plan,
-`/speckit.tasks` for missing tasks). Do not produce partial output.
-For single quotes in args like "I'm Groot", use escape syntax: e.g 'I'\''m Groot' (or double-quote if possible: "I'm Groot").
+- CONSTITUTION = `.specify/memory/constitution.md` (se presente)
+Se `spec.md`, `plan.md` ou `tasks.md` estiver faltando, PARE com uma mensagem clara e acionável que nomeie o
+comando de pré-requisito a executar (`/speckit.specify` para uma especificação ausente, `/speckit.plan` para um plano ausente,
+`/speckit.tasks` para tarefas ausentes). Não produza saída parcial.
+Para aspas simples nos argumentos, como "I'm Groot", use a sintaxe de escape: por exemplo 'I'\''m Groot' (ou aspas duplas se possível: "I'm Groot").
 
-### 2. Load Artifacts (Progressive Disclosure)
+### 2. Carregar os Artefatos (Divulgação Progressiva)
 
-Load only the minimal necessary context from each artifact:
+Carregue apenas o contexto mínimo necessário de cada artefato:
 
-**From spec.md:**
+**De spec.md:**
 
-- Functional Requirements (FR-###)
-- Success Criteria (SC-###) — include only items requiring buildable work; exclude
-  post-launch outcome metrics and business KPIs
-- User Stories and their Acceptance Scenarios
-- Edge Cases (if present)
+- Requisitos Funcionais (FR-###)
+- Critérios de Sucesso (SC-###): inclua apenas itens que exijam trabalho construível; exclua
+  métricas de resultado pós-lançamento e KPIs de negócio
+- Histórias de Usuário e seus Cenários de Aceite
+- Casos de Borda (se presentes)
 
-**From plan.md:**
+**De plan.md:**
 
-- Architecture/stack choices and technical decisions
-- Data Model references
-- Phases and named touch-points (files/components the plan says will be created or edited)
-- Technical constraints
+- Escolhas de arquitetura/stack e decisões técnicas
+- Referências ao Modelo de Dados
+- Fases e pontos de contato nomeados (arquivos/componentes que o plano diz que serão criados ou editados)
+- Restrições técnicas
 
-**From tasks.md:**
+**De tasks.md:**
 
-- Task IDs (to compute the next ID and next phase number)
-- Descriptions, phase grouping, and referenced file paths
+- IDs de tarefa (para calcular o próximo ID e o próximo número de fase)
+- Descrições, agrupamento por fase e caminhos de arquivo referenciados
 
-**From constitution (if not an unfilled template):**
+**Da constituição (se não for um template não preenchido):**
 
-- Principle names and MUST/SHOULD normative statements
+- Nomes de princípios e declarações normativas MUST/SHOULD
 
-### 3. Build the Intent Inventory
+### 3. Montar o Inventário de Intenção
 
-Create an internal model (do not echo raw artifacts):
+Crie um modelo interno (não reproduza os artefatos brutos):
 
-- **Requirements inventory**: one stable key per FR-### / SC-### / user-story acceptance
-  scenario (e.g. `US1/AC2`), plus the plan decisions and constitution principles that
-  impose buildable obligations.
-- **Code-scope map**: from the file paths named in `plan.md` and `tasks.md`, plus a keyword
-  search for the concepts each requirement describes, derive the set of source files and
-  components in scope for assessment. Bound the assessment to these — do **not** infer
-  scope beyond what the artifacts define.
+- **Inventário de requisitos**: uma chave estável por FR-### / SC-### / cenário de aceite de
+  história de usuário (por exemplo, `US1/AC2`), mais as decisões do plano e os princípios da constituição que
+  impõem obrigações construíveis.
+- **Mapa de escopo de código**: a partir dos caminhos de arquivo nomeados em `plan.md` e `tasks.md`, mais uma busca
+  por palavras-chave dos conceitos que cada requisito descreve, derive o conjunto de arquivos-fonte e
+  componentes no escopo da avaliação. Limite a avaliação a esses; **não** infira
+  escopo além do que os artefatos definem.
 
-### 4. Assess the Codebase and Classify Findings
+### 4. Avaliar o Código e Classificar os Achados
 
-For each item in the intent inventory, inspect the current code in scope and produce a
-`Finding` only where there is a gap. Classify every finding by **gap type**:
+Para cada item do inventário de intenção, inspecione o código atual no escopo e produza um
+`Finding` apenas onde houver lacuna. Classifique cada achado pelo **tipo de lacuna**:
 
-- **`missing`**: the required work is absent from the code entirely.
-- **`partial`**: the work exists but does not yet fully satisfy the requirement /
-  acceptance criterion / plan decision.
-- **`contradicts`**: the code does something that conflicts with stated intent or a
-  constitution MUST principle.
-- **`unrequested`**: the code contains work not called for by the spec, plan, or tasks
-  (surfaced for awareness — converge does **not** delete code, it only appends a task to
-  review/justify or remove it).
+- **`missing`**: o trabalho exigido está totalmente ausente do código.
+- **`partial`**: o trabalho existe, mas ainda não satisfaz plenamente o requisito /
+  critério de aceite / decisão do plano.
+- **`contradicts`**: o código faz algo que conflita com a intenção declarada ou com um
+  princípio MUST da constituição.
+- **`unrequested`**: o código contém trabalho não solicitado pela especificação, pelo plano ou pelas tarefas
+  (levantado para ciência; o converge **não** exclui código, apenas acrescenta uma tarefa para
+  revisar/justificar ou remover).
 
-Each `Finding` records: a stable id, the `source-ref` it traces to, the `gap-type`, a
-severity, and a short human-readable description with the evidence (the file/area observed).
+Cada `Finding` registra: um id estável, o `source-ref` a que se rastreia, o `gap-type`, uma
+severidade e uma descrição curta legível com a evidência (o arquivo/área observada).
 
-**Edge cases:**
+**Casos de borda:**
 
-- **Little or no code yet**: treat the entire specified scope as `missing` remaining work
-  rather than failing.
-- **Nothing remains**: produce zero findings and follow the converged branch in Step 7.
+- **Pouco ou nenhum código ainda**: trate todo o escopo especificado como trabalho restante
+  `missing` em vez de falhar.
+- **Nada resta**: produza zero achados e siga o ramo de convergência do Passo 7.
 
-### 5. Assign Severity
+### 5. Atribuir Severidade
 
-- **CRITICAL**: violates a constitution MUST principle, or a `missing`/`contradicts` gap
-  that blocks baseline functionality of a P1 user story.
-- **HIGH**: a `missing` or `partial` gap on a core functional requirement or acceptance
-  criterion.
-- **MEDIUM**: a `partial` gap on a secondary requirement, or an `unrequested` addition with
-  unclear justification.
-- **LOW**: minor partial gaps, polish, or low-risk `unrequested` additions.
+- **CRITICAL**: viola um princípio MUST da constituição, ou uma lacuna `missing`/`contradicts`
+  que bloqueia a funcionalidade básica de uma história de usuário P1.
+- **HIGH**: uma lacuna `missing` ou `partial` em um requisito funcional central ou critério de
+  aceite.
+- **MEDIUM**: uma lacuna `partial` em um requisito secundário, ou uma adição `unrequested` com
+  justificativa pouco clara.
+- **LOW**: lacunas parciais menores, polimento, ou adições `unrequested` de baixo risco.
 
-### 6. Present the In-Session Findings Summary
+### 6. Apresentar o Resumo de Achados na Sessão
 
-Before appending anything, output a compact, severity-graded summary (no file writes yet):
+Antes de acrescentar qualquer coisa, emita um resumo compacto, graduado por severidade (ainda sem escrita em arquivo):
 
-## Convergence Findings
+## Achados de convergência
 
 | ID | Gap Type | Severity | Source | Evidence | Remaining Work |
 |----|----------|----------|--------|----------|----------------|
-| F1 | missing  | HIGH     | FR-008 | Example: no append-only guard detected in path/to/module.py when writing tasks.md | Add append-only enforcement |
+| F1 | missing  | HIGH     | FR-008 | Exemplo: nenhuma guarda de somente-acrescentar detectada em path/to/module.py ao escrever tasks.md | Adicionar imposição de somente-acrescentar |
 
-**Summary metrics:**
+**Métricas do resumo:**
 
-- Requirements / acceptance criteria checked
-- Plan decisions checked
-- Constitution principles checked (or "skipped — template")
-- Findings by gap type (missing / partial / contradicts / unrequested)
-- Findings by severity
+- Requisitos / critérios de aceite verificados
+- Decisões do plano verificadas
+- Princípios da constituição verificados (ou "ignorados: template")
+- Achados por tipo de lacuna (missing / partial / contradicts / unrequested)
+- Achados por severidade
 
-### 7. Append Convergence Tasks (or report converged)
+### 7. Acrescentar as tarefas de convergência (ou relatar convergência)
 
-**If there are one or more actionable findings** (`tasks_appended` outcome):
+**Se houver um ou mais achados acionáveis** (desfecho `tasks_appended`):
 
-Append to the **end** of `tasks.md`, per the append contract:
+Acrescente ao **final** de `tasks.md`, conforme o contrato de acréscimo:
 
-1. Scan all existing task IDs; let `M` be the maximum. Determine the next phase number `N`
-   (highest existing phase + 1).
-2. Write a single new section header `## Phase N: Convergence`.
-3. Emit one checklist item per actionable finding, ordered CRITICAL/HIGH first, assigning
-   zero-padded IDs `T{M+1:03d}, T{M+2:03d}, …`:
+1. Varra todos os IDs de tarefa existentes; seja `M` o máximo. Determine o próximo número de fase `N`
+   (maior fase existente + 1).
+2. Escreva um único novo cabeçalho de seção `## Phase N: Convergence`.
+3. Emita um item de checklist por achado acionável, ordenado com CRITICAL/HIGH primeiro, atribuindo
+   IDs com zeros à esquerda `T{M+1:03d}, T{M+2:03d}, ...`:
 
    ```markdown
    - [ ] T042 <imperative description> per <source-ref> (<gap-type>)
    ```
 
-   `<source-ref>` traces the task to its origin: e.g. `FR-003`, `SC-002`,
+   `<source-ref>` rastreia a tarefa até sua origem: por exemplo, `FR-003`, `SC-002`,
    `US1/AC2`, `plan: storage decision`, `Constitution II`.
 
-   `<gap-type>` is one of `missing`, `partial`, `contradicts`, `unrequested`.
+   `<gap-type>` é um de `missing`, `partial`, `contradicts`, `unrequested`.
 
-   Constitution-violation tasks MUST be emitted first and described as
+   Tarefas de violação da constituição DEVEM ser emitidas primeiro e descritas como
    `CRITICAL`.
-4. Never reuse or renumber existing IDs. If a prior Convergence phase exists, add a new,
-   separately-numbered one below it — do not touch the old one.
+4. Nunca reutilize nem renumere IDs existentes. Se já existir uma fase de Convergence anterior, adicione uma nova
+   fase, numerada separadamente, abaixo dela; não toque na antiga.
 
-**If there are no actionable findings** (`converged` outcome):
+**Se não houver achados acionáveis** (desfecho `converged`):
 
-- Do **not** modify `tasks.md` at all — no empty phase header.
-- Report: **"✅ Converged — the implementation satisfies the spec, plan, and tasks."**
-- Include the summary counts of what was checked.
+- **Não** modifique o `tasks.md` de forma alguma: sem cabeçalho de fase vazio.
+- Relate: **"Convergiu: a implementação satisfaz a especificação, o plano e as tarefas."**
+- Inclua as contagens resumidas do que foi verificado.
 
-### 8. Provide Next Actions (Handoff)
+### 8. Fornecer as próximas ações
 
-- On `tasks_appended`: state how many tasks were appended under which phase, and recommend
-  running `/speckit.implement` to complete them; note that a follow-up converge
-  run will find fewer or no remaining items.
-- On `converged`: recommend proceeding to review / opening a PR. No further implement pass
-  is needed for this feature's specified scope.
+- Em `tasks_appended`: informe quantas tarefas foram acrescentadas e sob qual fase, e recomende
+  executar `/speckit.implement` para concluí-las; observe que uma nova execução do converge
+  encontrará menos itens restantes, ou nenhum.
+- Em `converged`: recomende prosseguir para a revisão / abertura de um PR. Nenhuma nova passagem do implement
+  é necessária para o escopo especificado desta funcionalidade.
 
-### 9. Check for extension hooks
+### 9. Verificar ganchos de extensão
 
-After producing the result, check if `.specify/extensions.yml` exists in the project root.
+Depois de produzir o resultado, verifique se `.specify/extensions.yml` existe na raiz do projeto.
 
-- If it exists, read it and look for entries under the `hooks.after_converge` key
-- If the YAML cannot be parsed or is invalid, skip hook checking silently and continue normally
-- Filter out hooks where `enabled` is explicitly `false`. Treat hooks without an `enabled` field as enabled by default.
-- For each remaining hook, do **not** attempt to interpret or evaluate hook `condition` expressions:
-  - If the hook has no `condition` field, or it is null/empty, treat the hook as executable
-  - If the hook defines a non-empty `condition`, skip the hook and leave condition evaluation to the HookExecutor implementation
-- Report the convergence outcome (`converged` or `tasks_appended`) in-session before listing
-  any hooks, so users can decide whether to run optional follow-up commands.
-- For each executable hook, output the following based on its `optional` flag:
-  - **Optional hook** (`optional: true`):
+- Se existir, leia o arquivo e procure entradas sob a chave `ganchos.after_converge`
+- Se o YAML não puder ser analisado ou for inválido, ignore a verificação de ganchos em silêncio e continue normalmente
+- Descarte ganchos em que `enabled` seja explicitamente `false`. Trate ganchos sem o campo `enabled` como habilitados por padrão.
+- Para cada gancho restante, **não** tente interpretar nem avaliar expressões de `condition` do gancho:
+  - Se o gancho não tiver o campo `condition`, ou ele estiver nulo/vazio, trate o gancho como executável
+  - Se o gancho definir um `condition` não vazio, ignore o gancho e deixe a avaliação da condição para a implementação do HookExecutor
+- Relate o desfecho da convergência (`converged` ou `tasks_appended`) na sessão antes de listar
+  quaisquer ganchos, para que os usuários possam decidir se executam comandos de acompanhamento opcionais.
+- Para cada gancho executável, emita a saída a seguir conforme o sinalizador `optional`:
+  - **Gancho opcional** (`optional: true`):
 
     ```text
-    ## Extension Hooks
+    ## Extension Ganchos
 
-    **Optional Hook**: {extension}
-    Command: `/{command}`
-    Description: {description}
+    **Gancho opcional**: {extension}
+    Comando: `/{command}`
+    Descrição: {description}
 
     Prompt: {prompt}
-    To execute: `/{command}`
+    Para executar: `/{command}`
     ```
 
-  - **Mandatory hook** (`optional: false`):
+  - **Gancho obrigatório** (`optional: false`):
 
     ```text
-    ## Extension Hooks
+    ## Extension Ganchos
 
-    **Automatic Hook**: {extension}
-    Executing: `/{command}`
+    **Gancho automático**: {extension}
+    Executando: `/{command}`
     EXECUTE_COMMAND: {command}
     ```
-    After emitting the block above you MUST actually invoke the hook and wait for it to finish before continuing. Run it the same way you would run the command yourself in this agent/session (the invocation may differ from the literal `{command}` id shown above, e.g. a skills-mode agent runs it as `/skill:speckit-...` or `$speckit-...`). Emitting the block alone does not run the hook.
+    Depois de emitir o bloco acima, você DEVE de fato invocar o gancho e aguardar que ele termine antes de continuar. Execute-o do mesmo modo que você executaria o comando por conta própria neste agente/sessão (a invocação pode diferir do id literal `{command}` mostrado acima, por exemplo, um agente em modo skills o executa como `/skill:speckit-...` ou `$speckit-...`). Emitir o bloco sozinho não executa o gancho.
 
-- If no hooks are registered or `.specify/extensions.yml` does not exist, skip silently
+- Se nenhum gancho estiver registrado ou `.specify/extensions.yml` não existir, ignore em silêncio
