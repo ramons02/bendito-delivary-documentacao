@@ -4,6 +4,8 @@ Liga cada história ao que a implementa no protótipo e registra o estado de val
 
 Estados de validação: Em validação, Validada, Ajustes pedidos.
 
+Os fluxos de todas as histórias têm testes de tela com Playwright em `prototipo/tests/e2e/`, em computador e em celular, conforme a disposição transitória do Artigo XI. Os testes não mudam o estado de validação de nenhuma história.
+
 HU-001 Vendas do dia sem abertura de caixa
 * Tela: Vendas do dia
 * Componentes: `App.jsx`, `CaixaDoDia.jsx`, `Painel.jsx`
