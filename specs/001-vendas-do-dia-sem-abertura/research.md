@@ -4,7 +4,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Criação automática do dia em andamento
 
-- **Decisão**: o dia em andamento é criado no primeiro acesso, de forma idempotente. A leitura do dia atual cria o dia quando ainda não existe um dia em andamento e, quando já existe, apenas o devolve. Um construtor de dia único garante que nunca existam dois dias em andamento ao mesmo tempo.
+- **Decisão**: o dia em andamento é criado no primeiro acesso, de forma idempotente. A leitura do dia atual cria o dia quando ainda não existe um dia em andamento e, quando já existe, apenas o devolve. Uma restrição de unicidade no banco garante que nunca existam dois dias em andamento ao mesmo tempo.
 - **Justificativa**: a regra da história diz que há sempre um dia em andamento e que o dia é criado no primeiro acesso, mesmo sem lançamento. A criação idempotente evita que duas abas ou dois acessos simultâneos criem dias duplicados.
 - **Alternativas consideradas**: criar o dia apenas no primeiro lançamento, o que quebraria a regra de haver sempre um dia em andamento e deixaria o topo sem horário de início. Criar o dia explicitamente por uma ação de abertura, que é justamente o que a história elimina.
 
@@ -40,6 +40,6 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Estratégia de testes
 
-- **Decisão**: cobrir a unidade do serviço e da validação com JUnit 5 e Mockito, o ponta a ponta de API com PostgreSQL real via Testcontainers e a tela com Playwright em computador e em largura de celular. Trazer as verificações do protótipo para o repositório como testes Playwright é pré-requisito, conforme a disposição transitória do Artigo XI.
+- **Decisão**: cobrir a unidade do serviço e da validação com JUnit 5 e Mockito, sem Spring, em classes com sufixo `Test`, o ponta a ponta de API e a regressão com PostgreSQL real via Testcontainers, em classes com sufixo `IT`, e a tela com Playwright em computador e em largura de celular. Trazer as verificações do protótipo para o repositório como testes Playwright é pré-requisito, conforme a disposição transitória do Artigo XI.
 - **Justificativa**: é o que o Artigo XI exige para toda funcionalidade.
 - **Alternativas consideradas**: verificação manual fora do repositório, que a constituição expressamente não aceita como substituta da suíte.

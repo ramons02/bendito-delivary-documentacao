@@ -14,7 +14,7 @@ Guia para provar, de ponta a ponta, que o fechamento encerra o dia e abre o dia 
 ## Cenário 1: encerrar o dia cria o dia seguinte vazio
 
 1. Parta de um dia em andamento com pelo menos uma movimentação.
-2. Chame `POST /api/v1/dias/atual/encerrar` com o `diaId` do dia em andamento.
+2. Chame `POST /api/v1/dias/atual/encerrar` com o `diaId` do dia em andamento, em texto decimal, por exemplo `{ "diaId": "17" }`.
 3. Confira que a resposta traz `diaEncerrado` com `estado` igual a `ENCERRADO` e `encerradoEm` preenchido.
 4. Confira que a resposta traz `diaEmAndamento` com `estado` igual a `EM_ANDAMENTO`, `totalLancamentos` igual a zero e a data e a hora do momento do encerramento.
 5. Abra a tela do dia e confirme que os totais estão zerados e os formulários de venda e de saída estão disponíveis.
@@ -36,7 +36,7 @@ Resultado esperado: o novo dia continua em andamento e o dia encerrado está dis
 1. Guarde o identificador do dia encerrado.
 2. Tente criar um lançamento nesse dia por uma rota de venda ou de saída.
 3. Confira que a resposta é `422` com a mensagem de dia encerrado.
-4. Tente estornar ou cancelar um lançamento desse dia.
+4. Tente estornar (depende da HU-007) ou cancelar um lançamento desse dia.
 5. Confira que a resposta é `422` com a mensagem de dia encerrado.
 6. Consulte os lançamentos do dia encerrado e confirme que nada foi gravado nem alterado.
 
@@ -82,7 +82,7 @@ Resultado esperado: não existe estado pela metade.
 2. Chame `POST /api/v1/dias/atual/encerrar` com o `diaId` do dia em andamento.
 3. Confira que a resposta é `422` com a mensagem de dia sem movimentações.
 4. Confira que o dia continua em andamento.
-5. Registre uma venda, estorne-a e chame o encerramento de novo. Confira que o dia é encerrado, porque a movimentação estornada continua registrada.
+5. Condicionado à HU-007: registre uma venda, estorne-a e chame o encerramento de novo. Confira que o dia é encerrado, porque a movimentação estornada continua registrada.
 
 Resultado esperado: a regra da constituição que impede fechar um dia vazio é respeitada.
 
@@ -95,10 +95,21 @@ Resultado esperado: a regra da constituição que impede fechar um dia vazio é 
 
 Resultado esperado: o novo dia começa no momento do encerramento e o aviso da HU-001 se aplica a partir da meia-noite.
 
+## Cenário 8B: dia inexistente ou id inválido
+
+1. Chame `POST /api/v1/dias/atual/encerrar` com um `diaId` de um dia que não existe, por exemplo `{ "diaId": "999999" }`.
+2. Confira que a resposta é `404` com a mensagem `Dia não encontrado.`.
+3. Repita com um `diaId` que não é número, por exemplo `{ "diaId": "abc" }`, e confira o mesmo `404`, sem erro `500`.
+4. Repita sem o campo `diaId` e confira `400` com `[diaId] Informe o dia que está sendo encerrado.`.
+5. Tente criar um lançamento em `/api/v1/dias/999999/lancamentos` e confira o mesmo `404`.
+6. Confira que o dia em andamento continua o mesmo.
+
+Resultado esperado: dia inexistente ou id inválido nunca vira erro genérico, e nada muda.
+
 ## Cenário 9: dia encerrado é somente leitura
 
 1. Abra o dia encerrado pelo histórico.
-2. Confira os valores e a quantidade de lançamentos. As movimentações são conferidas no detalhe da HU-010.
+2. Confira os valores e a quantidade de lançamentos. As movimentações são conferidas no detalhe da HU-010. Com a coluna de estorno da HU-007, os totais excluem os lançamentos estornados.
 3. Procure ações de lançar, alterar ou reabrir o dia.
 
 Resultado esperado: o dia aparece completo e sem nenhuma ação de escrita.

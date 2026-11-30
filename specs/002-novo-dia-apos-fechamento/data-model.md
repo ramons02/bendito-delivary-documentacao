@@ -8,12 +8,15 @@ Representa o período operacional do caixa. Existe no máximo um dia em andament
 
 | Campo | Descrição | Regra |
 |---|---|---|
-| `id` | Identificador do dia | Único, gerado na criação |
+| `id` | Identificador do dia | `Long` (`BIGSERIAL`), único, gerado na criação; no JSON é número, por exemplo `17`. Chega do cliente como texto decimal e é interpretado pelo serviço |
 | `dataInicio` | Data em que o dia começou | Obrigatória, registrada uma única vez na criação |
 | `horaInicio` | Horário em que o dia começou | Obrigatório, registrado uma única vez na criação |
 | `estado` | Situação do dia | `EM_ANDAMENTO` ou `ENCERRADO` |
 | `encerradoEm` | Momento em que o dia foi encerrado | Obrigatório quando o estado é `ENCERRADO`; nulo quando o estado é `EM_ANDAMENTO` |
-| `criadoEm` | Momento técnico do registro | Obrigatório |
+| `criadoEm` | Momento técnico do registro | Obrigatório; é o `data_hora_criacao` do `BaseModel` |
+| `ativo` | Campo do `BaseModel` | Sempre verdadeiro; nenhum dia é removido, então a exclusão lógica não é usada |
+
+O `DiaModel` estende o `BaseModel` do `core/` (`id` `Long` e `dataHoraCriacao`).
 
 Regras de integridade:
 
@@ -24,7 +27,7 @@ Regras de integridade:
 - O novo dia recebe `dataInicio` e `horaInicio` iguais ao momento local do restaurante em que o fechamento foi concluído.
 - O dia encerrado não é editável e não aceita lançamentos.
 - O dia sem nenhuma movimentação registrada não pode ser fechado, conforme a constituição e a HU-008. A movimentação estornada conta como registrada, porque continua visível na listagem.
-- O fechamento informa o `id` do dia exibido. Se ele não for o do dia em andamento, o fechamento é recusado como dia já encerrado.
+- O fechamento informa o `id` do dia exibido, como texto decimal. Ordem das verificações: campo informado (`DIA_ID_OBRIGATORIO`), existência do dia (`DIA_NAO_ENCONTRADO`, `404`, mensagem fixa `Dia não encontrado.`, inclusive para formato inválido), se é o dia em andamento (`DIA_JA_ENCERRADO`) e dia sem movimentações (`DIA_SEM_MOVIMENTACOES`).
 
 ## Lançamento
 
@@ -32,11 +35,15 @@ Representa uma venda ou uma saída que pertence a um dia de caixa. Os atributos 
 
 | Campo | Descrição | Regra |
 |---|---|---|
-| `id` | Identificador do lançamento | Único |
-| `diaId` | Dia ao qual o lançamento pertence | Obrigatório, aponta para um dia existente e em andamento no momento da gravação |
+| `id` | Identificador do lançamento | `Long` (`BIGSERIAL`), único; no JSON é número |
+| `diaId` | Dia ao qual o lançamento pertence | `Long`, obrigatório, aponta para um dia existente e em andamento no momento da gravação. Dia inexistente ou id inválido é `404` `DIA_NAO_ENCONTRADO` |
 | `tipo` | Natureza do lançamento | `VENDA` ou `SAIDA` |
 | `valor` | Valor do lançamento | Obrigatório, tratado pelas histórias de venda e de saída |
-| `registradoEm` | Data e hora do registro | Obrigatório |
+| `registradoEm` | Data e hora do registro | Obrigatório; é o `data_hora_criacao` do `BaseModel` |
+| `ativo` | Campo do `BaseModel` | Sempre verdadeiro; nenhum lançamento é removido |
+| `estornadoEm` | Momento do estorno | Nulo quando não estornado. Coluna entregue pela HU-007, que ainda não tem spec; dependência explícita desta história |
+
+O `LancamentoModel` estende o `BaseModel` do `core/` e vive em `business/lancamento`, no padrão do módulo `cardapio`. A migration V2 cria as tabelas `dia` e `lancamento` (HU-001), a V3 adiciona `encerrado_em` (esta história) e a V4 traz os campos de venda (HU-003).
 
 Regras de integridade:
 
@@ -55,6 +62,7 @@ Regras:
 - A lista do histórico é ordenada pelo momento do encerramento, do mais recente para o mais antigo.
 - Os valores apresentados são os do dia encerrado, iguais aos do momento do fechamento, e a lista não traz as movimentações, que são do detalhe da HU-010.
 - Cada item do histórico traz a quantidade de lançamentos e os valores de total de entradas, total de despesas, total de sangrias e resultado, calculados pelas regras do Artigo VIII.
+- A quantidade de lançamentos conta todos, inclusive os estornados. Os totais excluem os lançamentos estornados quando a coluna `estornado_em` da HU-007 existir; antes disso nenhum lançamento está estornado.
 - Um dia encerrado não pode ser reaberto, alterado, estornado, cancelado nem excluído.
 - A listagem completa, com filtros de período, e a consulta detalhada pertencem à HU-009 e à HU-010.
 
