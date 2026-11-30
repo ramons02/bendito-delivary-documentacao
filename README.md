@@ -19,9 +19,13 @@ Este repositório reúne a documentação do projeto e o protótipo navegável d
 
 ```text
 .
+├── .opencode/
+│   └── commands/                comandos do SpecKit para o opencode
 ├── .specify/
 │   ├── memory/constitution.md   constituição do projeto, em vigor
-│   └── templates/               modelos do SpecKit
+│   ├── templates/               modelos do SpecKit
+│   ├── scripts/bash/            scripts que os comandos executam
+│   └── integrations/            registro da integração do SpecKit instalada
 ├── docs/
 │   ├── HUs/                     histórias de usuário, um arquivo por história
 │   └── RASTREABILIDADE.md       liga cada história ao protótipo e ao estado de validação
@@ -35,6 +39,12 @@ Este repositório reúne a documentação do projeto e o protótipo navegável d
 * **Constituição** em `.specify/memory/constitution.md`: propósito, escopo, identidade visual, regras de redação, tecnologia, regras de negócio financeiras, versionamento, testes e arquitetura. Onde houver divergência com o escopo original, vale a constituição.
 * **Histórias de usuário** em `docs/HUs/`: cada uma tem contexto, regras de negócio e critérios de aceite em Dado, Quando, Então.
 * **Rastreabilidade** em `docs/RASTREABILIDADE.md`: tela e componentes de cada história e o estado de validação.
+
+## Comandos do SpecKit
+
+Os comandos ficam em `.opencode/commands/` e são lidos pelo opencode. O fluxo é o do próprio SpecKit: `/speckit.constitution` para a constituição, e por funcionalidade `/speckit.specify`, `/speckit.clarify`, `/speckit.plan`, `/speckit.tasks`, `/speckit.analyze`, `/speckit.checklist`, `/speckit.implement`, `/speckit.converge` e `/speckit.taskstoissues`.
+
+Os arquivos gerados pelo SpecKit foram traduzidos e ajustados às regras de redação do Artigo IV. Como isso altera arquivos administrados pela integração, uma atualização futura passa a exigir `specify integration upgrade opencode --force`.
 
 ## Tecnologia
 
