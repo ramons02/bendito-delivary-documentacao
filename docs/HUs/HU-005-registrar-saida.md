@@ -13,12 +13,20 @@ Como responsável pelo caixa, quero registrar saídas com categoria e origem do 
 * Sangria sempre tem origem na gaveta.
 * Saída com origem na gaveta reduz o dinheiro em gaveta. Saída por Conta/PIX não mexe na gaveta.
 * O valor é maior que zero e a descrição é opcional.
+* Se a sangria vier sem origem, o sistema a registra como Dinheiro da gaveta. Se vier com Conta/PIX, o sistema a recusa.
+* A saída com origem na gaveta é registrada mesmo que o dinheiro em gaveta fique negativo, porque o troco que já estava na gaveta só é informado no fechamento.
+* O sistema recusa a saída que traga campos que só valem para venda, como canal de venda, forma de pagamento ou valor recebido.
 
 ## Critérios de aceite
 * Dado que estou na tela de vendas do dia, quando informo valor, categoria e origem e confirmo, então a saída aparece na listagem e os totais do painel são atualizados.
 * Dado que escolhi Sangria, quando olho a origem, então ela está fixada em Dinheiro da gaveta.
 * Dado que a origem é Conta/PIX, quando confirmo, então o dinheiro em gaveta permanece o mesmo.
 * Dado que não escolhi categoria, quando tento confirmar, então vejo qual campo falta.
+* Dado que a categoria não é Sangria e não escolhi a origem, quando tento confirmar, então vejo que falta a origem e a saída não é registrada.
+* Dado que informei valor zero ou inválido, quando tento confirmar, então vejo uma mensagem de valor inválido e a saída não é registrada.
+* Dado que a sangria chega com origem Conta/PIX, quando o sistema a recebe, então ela é recusada com a origem indicada e nada é registrado.
+* Dado que a saída com origem na gaveta é maior que o dinheiro em gaveta, quando confirmo, então a saída é registrada e o dinheiro em gaveta mostra o saldo, mesmo negativo.
+* Dado que registrei uma saída, quando o registro termina, então o formulário volta limpo e posso lançar a próxima sem recarregar a tela.
 
 ## Fora do escopo desta história
 Contas a pagar de longo prazo e folha de pagamento.

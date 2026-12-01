@@ -19,9 +19,9 @@ O cálculo de troco pertence à HU-004. A listagem e o estorno das movimentaçõ
 
 - Q: Qual é o valor máximo aceito para uma venda? → A: R$ 99.999,99, com duas casas decimais. Nenhuma venda de marmitaria chega perto disso, então o teto só barra erro de digitação, como um valor com zeros a mais. O valor mínimo é R$ 0,01.
 - Q: Qual é o tamanho máximo da descrição? → A: 80 caracteres, o mesmo limite do campo no protótipo. A descrição é opcional, e um texto só com espaços vale como descrição ausente.
-- Q: Quando mais de um campo está errado, a recusa do servidor lista todos? → A: Não. A recusa do servidor informa o primeiro campo com problema, na ordem tipo, valor, canal, forma de pagamento, descrição (a HU-004 acrescenta o valor recebido entre a forma de pagamento e a descrição). A tela valida todos os campos antes de enviar e mostra todos os que faltam de uma vez. A validação do servidor é a rede de proteção.
+- Q: Quando mais de um campo está errado, a recusa do servidor lista todos? → A: Não. A recusa do servidor informa o primeiro campo com problema, na ordem tipo, valor, canal, forma de pagamento, descrição (a HU-004 acrescenta o valor recebido entre a forma de pagamento e a descrição, e a HU-005 acrescenta categoria e origem do recurso entre o valor recebido e a descrição). A tela valida todos os campos antes de enviar e mostra todos os que faltam de uma vez. A validação do servidor é a rede de proteção.
 - Q: O que acontece quando o valor chega em um formato que não é número? → A: A venda é recusada com o campo valor indicado, como qualquer outro valor inválido, e nunca com uma falha genérica. A forma técnica de garantir isso fica no plano e no contrato.
-- Q: O registro da venda é exclusivo de venda? → A: Não. O registro de lançamentos do dia é combinado com a HU-002 e comporta venda e saída. Nesta história só a venda é aceita, e a saída entra pela HU-005 sem mudar o que está aqui.
+- Q: O registro da venda é exclusivo de venda? → A: Não. O registro de lançamentos do dia é combinado com a HU-002 e comporta venda e saída. Nesta história só a venda é aceita, e a saída entra pela HU-005 sem mudar a rota nem os campos da venda.
 - Q: O servidor protege contra o envio duplicado da mesma venda? → A: Não. Duas vendas iguais podem ser legítimas. A proteção fica na tela, que desabilita a confirmação enquanto o envio está em andamento.
 
 ## Cenários de Uso e Testes (obrigatório)
@@ -139,7 +139,7 @@ Como responsável pelo caixa, quero que o formulário volte limpo depois de uma 
 - O cálculo de troco e a calculadora pertencem à HU-004. Esta história registra a venda e não guarda valor recebido nem troco. A HU-004 estende o formulário e o contrato sem mudar a rota nem os campos existentes: passa a exigir `valorRecebido` nas vendas em dinheiro e a recusá-lo nas demais formas, que são as únicas mudanças de comportamento, e a gravar o troco calculado pelo servidor.
 - A listagem e o estorno de movimentações pertencem à HU-007, e o painel de resumo pertence à HU-006. Esta história entrega os dados que elas leem. A atualização da listagem e dos totais na tela usa os serviços dessas histórias à medida que forem entregues.
 - A venda automática lançada por um pedido é da HU-015. Ela reaproveita a mesma regra de registro por dentro do back-end, com origem de pedido e descrição própria, e não pela rota desta história.
-- O tipo saída é da HU-005 e entra na mesma rota de lançamentos. Nesta história a rota só aceita o tipo venda.
+- O tipo saída é da HU-005 e entra na mesma rota de lançamentos. Nesta história a rota só aceita o tipo venda. Depois da HU-005, a rota passa a aceitar também o tipo saída e a recusar `categoria` e `origemRecurso` na venda, e a resposta da venda ganha esses dois campos nulos.
 - O dia em andamento, a leitura do dia atual e a restrição de um único dia em andamento são da HU-001. O encerramento e a guarda de dia encerrado são da HU-002.
 - Data e hora usam o fuso do restaurante configurado no servidor, e não o relógio do dispositivo do operador.
 - Existe um único caixa, um único restaurante e um único perfil de usuário, o de administrador.

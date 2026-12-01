@@ -28,7 +28,7 @@ HU-004 Calculadora de troco
 
 HU-005 Registrar saída
 * Tela: Vendas do dia, aba Nova saída
-* Componentes: `FormSaida.jsx`
+* Componentes: `Lancar.jsx`, `FormSaida.jsx`, `CampoValor.jsx`, `Opcoes.jsx`
 * Validação: Em validação
 
 HU-006 Painel de resumo do dia
