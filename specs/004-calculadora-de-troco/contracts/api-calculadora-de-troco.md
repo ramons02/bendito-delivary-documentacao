@@ -25,7 +25,7 @@ Sem mudança de rota. O servidor valida os campos, trava o dia, confere que é o
 |---|---|---|---|
 | `valorRecebido` | texto decimal | sim quando `formaPagamento` é `DINHEIRO`, e proibido nas outras formas | Mesmo formato do `valor`: sinal de menos opcional, dígitos, e ponto com dígitos opcionais, com os espaços das pontas removidos, sem notação científica nem sinal de mais. No máximo duas casas decimais, no máximo `99999.99` e não menor que `valor` |
 
-Campo nulo, ausente, vazio ou só com espaços vale como ausente, como a `descricao` da HU-003. Os demais campos seguem a HU-003. A tela não envia o troco, que o servidor calcula. Campos desconhecidos, inclusive `troco`, são ignorados.
+Campo nulo, ausente, vazio ou só com espaços vale como ausente, como a `descricao` da HU-003. Os demais campos seguem a HU-003. A tela não envia o troco, que o servidor calcula. Campos desconhecidos, inclusive `troco`, são ignorados, exceto `categoria` e `origemRecurso`, que a HU-005 passa a recusar na venda.
 
 Compatibilidade: quem envia venda sem `valorRecebido` continua aceito nas formas de pagamento que não são dinheiro. Para `DINHEIRO`, o campo passa a ser exigido, e uma venda em dinheiro sem ele deixa de ser aceita. A outra mudança de comportamento em relação à HU-003 é a recusa de `valorRecebido` nas demais formas, que na HU-003 seria ignorado como campo desconhecido.
 
@@ -54,7 +54,7 @@ Código `201`. O corpo é a venda gravada, direto, com os campos da HU-003 mais 
 | `valorRecebido` | texto decimal ou nulo | Valor entregue pelo cliente, com duas casas. Nulo quando a forma de pagamento não é `DINHEIRO` |
 | `troco` | texto decimal ou nulo | `valorRecebido - valor`, calculado pelo servidor, com duas casas. `"0.00"` quando não há troco. Nulo quando a forma de pagamento não é `DINHEIRO` |
 
-Em venda que não é dinheiro, a resposta traz os dois campos como `null`.
+Em venda que não é dinheiro, a resposta traz os dois campos como `null`. A HU-005 acrescenta `categoria` e `origemRecurso`, também `null` na venda, sem alterar estes.
 
 ### Respostas de erro
 
@@ -62,7 +62,7 @@ Os códigos e os formatos da HU-003 permanecem. A única recusa nova é `CAMPO_I
 
 ### Ordem das verificações
 
-Os campos são conferidos na ordem `tipo`, `valor`, `canal`, `formaPagamento`, `valorRecebido`, `descricao`. A descrição continua por último. Depois dos campos, o servidor confere a existência do dia, depois o estado do dia, e só então calcula o troco e grava. Um corpo inválido responde `400` mesmo que o dia não exista ou já tenha sido encerrado.
+Os campos são conferidos na ordem `tipo`, `valor`, `canal`, `formaPagamento`, `valorRecebido`, `descricao`. A descrição continua por último. A HU-005 acrescenta `categoria` e `origemRecurso` entre `valorRecebido` e `descricao`, e na saída recusa `valorRecebido` com mensagem própria, `O valor recebido só vale para venda.` Depois dos campos, o servidor confere a existência do dia, depois o estado do dia, e só então calcula o troco e grava. Um corpo inválido responde `400` mesmo que o dia não exista ou já tenha sido encerrado.
 
 O `valorRecebido` só é conferido depois de `valor` e `formaPagamento` serem válidos, porque a regra depende dos dois. Dentro do campo `valorRecebido`, as verificações seguem esta ordem: presença ou proibição conforme a forma de pagamento, formato, casas decimais, teto, menor que o valor da venda.
 
