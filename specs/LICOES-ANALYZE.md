@@ -35,3 +35,13 @@ Lista dos tipos de achado que as rodadas do `analyze` já encontraram. A skill `
 - Citar o artigo certo (categorias de saída estão no Artigo VIII, não no II).
 - Protótipo que diverge da spec: registrar a divergência no plano e alinhar com teste Playwright (Art. IX e XI), ou dizer por que não muda.
 - Regra geral de negócio nova entra por emenda da constituição, em pedido de merge à parte.
+
+## Aprendido na HU-006
+
+- "A rota não existe" não é testável com o `GlobalExceptionHandler` real: o tratador de `Exception` devolve 500 para método não suportado. Diga "recusada com resposta de erro (nunca 2xx), sem executar nada" e teste que nada mudou.
+- Consulta de leitura que precisa do mesmo instante: leia o estado e as somas na mesma transação somente de leitura (`REPEATABLE_READ`), aberta no ponto de entrada do serviço, e use leitura sem `FOR UPDATE`.
+- Id de rota recebido como texto: defina o formato aceito (só dígitos ASCII, dentro do alcance de `Long`, zeros à esquerda) e teste `+17`, `-1`, espaços, dígitos de outro alfabeto e número gigante.
+- Tela que passa a chamar um serviço novo quebra os testes de tela das HUs anteriores (simulado no Vitest, interceptação ou API real no Playwright): liste-os.
+- Tela que mostra dados do servidor: defina o que acontece na troca de dia, no primeiro carregamento com falha, no carregamento em andamento, com respostas fora de ordem e ao voltar para a aba depois de pedidos, e os papéis de acessibilidade (`status`, `alert`).
+- Tarefa que só roda quando outra HU entregar (coluna do estorno): dê dono único, marque `[condicionado HU-00X]` em todas as tarefas afetadas e diga em que pedido de merge cada uma entra.
+- Texto de moeda do `Intl.NumberFormat` traz espaço não separável: o teste normaliza.

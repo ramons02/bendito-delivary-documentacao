@@ -70,6 +70,7 @@ export default function Painel({ dia, onFechar }) {
         <div className={`kpi ${r.resultado < 0 ? 'kpi-alerta' : ''}`}>
           <span className="kpi-rotulo">Resultado do dia</span>
           <strong className={`kpi-valor ${r.resultado < 0 ? 'negativo' : 'positivo'}`}>{brl(r.resultado)}</strong>
+          {r.resultado < 0 && <span className="kpi-aviso">Atenção: o resultado do dia está negativo.</span>}
           <span className="kpi-nota">Entradas menos despesas</span>
         </div>
       </div>

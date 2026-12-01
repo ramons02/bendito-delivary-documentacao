@@ -1,4 +1,4 @@
-import { calcular, arred } from './utils.js'
+import { esperadoEmGaveta, arred } from './utils.js'
 
 export const CANAIS = ['WhatsApp/Balcão', 'Telefone', 'iFood', 'App Próprio', 'Rappi/Outros']
 
@@ -58,7 +58,7 @@ function saida(dia, h, m, valor, categoria, origem, descricao) {
 }
 
 function fechar(caixa, contado) {
-  const esperado = calcular(caixa).gaveta
+  const esperado = esperadoEmGaveta(caixa, caixa.trocoInicial)
   return { ...caixa, esperado, contado, diferenca: arred(contado - esperado) }
 }
 
