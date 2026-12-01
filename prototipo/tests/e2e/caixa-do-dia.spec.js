@@ -149,6 +149,26 @@ test.describe('Calculadora de troco', () => {
     }
   })
 
+  test('trocar a forma de pagamento descarta o valor recebido', async ({ page }) => {
+    await abrirSistema(page, dadosBase())
+    await form(page).getByLabel('Valor da venda').fill('25')
+    await form(page).getByRole('radio', { name: 'Dinheiro', exact: true }).click()
+    await form(page).getByLabel('Valor recebido do cliente').fill('50')
+    await form(page).getByRole('radio', { name: 'Cartão de Débito', exact: true }).click()
+    await expect(page.getByLabel('Valor recebido do cliente')).toHaveCount(0)
+    await form(page).getByRole('radio', { name: 'Dinheiro', exact: true }).click()
+    await expect(form(page).getByLabel('Valor recebido do cliente')).toHaveValue('')
+    await expect(troco(page)).toContainText('Informe o valor da venda e o valor recebido para ver o troco.')
+  })
+
+  test('dinheiro sem valor recebido pede quanto o cliente entregou e não registra', async ({ page }) => {
+    await abrirSistema(page, dadosBase())
+    await form(page).getByRole('radio', { name: 'Dinheiro', exact: true }).click()
+    await form(page).getByRole('button', { name: 'Registrar venda' }).click()
+    await expect(form(page)).toContainText('Informe quanto o cliente entregou, em reais.')
+    await expect(page.getByText('Ainda não houve lançamentos neste dia.')).toBeVisible()
+  })
+
   test('sem o valor da venda não há atalho de valor exato', async ({ page }) => {
     await abrirSistema(page, dadosBase())
     await form(page).getByRole('radio', { name: 'Dinheiro', exact: true }).click()

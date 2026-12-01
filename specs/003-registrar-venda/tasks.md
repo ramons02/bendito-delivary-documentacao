@@ -136,7 +136,7 @@ O módulo `lancamento` segue o padrão real do módulo `cardapio`: `LancamentoMo
 - [ ] T045 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
 - [ ] T046 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
 - [ ] T047 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
-- [ ] T048 [P] Ao especificar a HU-004 e a HU-015, partir das extensões previstas no contrato desta história: valor recebido opcional e venda com origem `PEDIDO` por dentro do back-end
+- [ ] T048 [P] Ao especificar a HU-004 e a HU-015, partir das extensões previstas no contrato desta história: valor recebido (obrigatório em dinheiro, pela HU-004) e venda com origem `PEDIDO` por dentro do back-end
 
 ---
 
@@ -157,7 +157,7 @@ O módulo `lancamento` segue o padrão real do módulo `cardapio`: `LancamentoMo
 - HU-006 entrega os totais usados na atualização do painel e no cenário 3 do guia rápido.
 - HU-007 entrega a coluna `estornado_em` do lançamento (nula quando não estornado) e o estorno, que esta história não usa, só registra como dependência. Entrega também a listagem usada na atualização depois do sucesso. Até lá, os testes de tela conferem a venda pela resposta da API e pela leitura do dia.
 - HU-013 entrega a autenticação do administrador. A resposta `401` do contrato é testada nela e fica fora desta entrega.
-- HU-004 estende o formulário com a calculadora de troco, sem mudar a rota.
+- HU-004 estende o formulário com a calculadora de troco e o contrato com `valorRecebido` e `troco`, sem mudar a rota. Como `valorRecebido` passa a ser obrigatório em `DINHEIRO`, a T044 da HU-004 ajusta os testes e o guia rápido desta história que registram dinheiro sem ele.
 - HU-005 entrega a saída na mesma rota, sem mudar o que está aqui.
 - HU-015 usa `LancamentoService.registrarVenda` por dentro do back-end, com origem `PEDIDO`.
 

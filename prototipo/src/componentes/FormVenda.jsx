@@ -34,9 +34,9 @@ export default function FormVenda({ onConfirmar }) {
     if (!valorOk) novos.valor = 'Informe um valor maior que zero.'
     if (!canal) novos.canal = 'Escolha o canal de venda.'
     if (!pagamento) novos.pagamento = 'Escolha a forma de pagamento.'
-    if (emDinheiro && valorOk) {
-      if (!recebidoOk) novos.recebido = 'Informe quanto o cliente entregou.'
-      else if (r < v) novos.recebido = 'O valor recebido é menor que o valor da venda.'
+    if (emDinheiro) {
+      if (!recebidoOk) novos.recebido = 'Informe quanto o cliente entregou, em reais.'
+      else if (valorOk && r < v) novos.recebido = 'O valor recebido é menor que o valor da venda.'
     }
     setErros(novos)
     if (Object.keys(novos).length) return
@@ -79,7 +79,8 @@ export default function FormVenda({ onConfirmar }) {
         valor={pagamento}
         onChange={(x) => {
           setPagamento(x)
-          setErros((e) => ({ ...e, pagamento: '' }))
+          if (x !== 'Dinheiro') setRecebido('')
+          setErros((e) => ({ ...e, pagamento: '', recebido: '' }))
         }}
         erro={erros.pagamento}
       />

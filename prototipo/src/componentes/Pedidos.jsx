@@ -71,7 +71,7 @@ export default function Pedidos({ dia, cardapio, onRegistrar, onCancelar }) {
     if (!canal) novos.canal = 'Escolha o canal de venda.'
     if (!pagamento) novos.pagamento = 'Escolha a forma de pagamento.'
     if (emDinheiro && total > 0) {
-      if (Number.isNaN(r)) novos.recebido = 'Informe quanto o cliente entregou.'
+      if (Number.isNaN(r)) novos.recebido = 'Informe quanto o cliente entregou, em reais.'
       else if (r < total) novos.recebido = 'O valor recebido é menor que o total do pedido.'
     }
     setErros(novos)
@@ -219,7 +219,8 @@ export default function Pedidos({ dia, cardapio, onRegistrar, onCancelar }) {
             valor={pagamento}
             onChange={(x) => {
               setPagamento(x)
-              limpaErro('pagamento')
+              if (x !== 'Dinheiro') setRecebido('')
+              setErros((e) => ({ ...e, pagamento: '', recebido: '' }))
             }}
             erro={erros.pagamento}
           />
