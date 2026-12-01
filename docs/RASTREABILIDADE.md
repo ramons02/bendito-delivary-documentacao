@@ -23,7 +23,7 @@ HU-003 Registrar venda
 
 HU-004 Calculadora de troco
 * Tela: Vendas do dia, aba Nova venda, pagamento em dinheiro
-* Componentes: `FormVenda.jsx`
+* Componentes: `FormVenda.jsx`, `BlocoTroco.jsx`
 * Validação: Em validação
 
 HU-005 Registrar saída

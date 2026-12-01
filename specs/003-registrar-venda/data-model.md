@@ -49,7 +49,7 @@ Regras de integridade:
 - Uma venda só é gravada em dia com estado `EM_ANDAMENTO`. O estado do dia é verificado na mesma transação da gravação, com a linha do dia bloqueada.
 - `registradoEm`, `valor`, `canal`, `formaPagamento` e `origem` não mudam depois da gravação por esta história. O estorno é da HU-007 e não altera esses campos.
 - Não existe exclusão física de venda. Corrigir um erro é estornar, na HU-007.
-- Esta história não guarda valor recebido nem troco. Isso é da HU-004.
+- Esta história não guarda valor recebido nem troco. A HU-004 acrescenta `valorRecebido` e `troco` ao lançamento do tipo venda em dinheiro, pela migration V5, sem mudar os campos daqui.
 
 ## Relação com os totais do dia
 
