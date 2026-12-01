@@ -33,7 +33,7 @@ HU-005 Registrar saída
 
 HU-006 Painel de resumo do dia
 * Tela: Vendas do dia
-* Componentes: `Painel.jsx`, `utils.js` (função de cálculo)
+* Componentes: `Painel.jsx`, `utils.js` (função de cálculo e valor esperado em gaveta do fechamento)
 * Validação: Em validação
 
 HU-007 Listar e estornar movimentações

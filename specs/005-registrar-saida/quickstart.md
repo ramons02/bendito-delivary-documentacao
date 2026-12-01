@@ -155,7 +155,7 @@ Resultado esperado: o aviso não bloqueia o registro.
 ## Cenário 17: persistência e ausência de alteração e exclusão
 
 1. Registre uma saída, reinicie a aplicação sobre o mesmo banco e recarregue a tela. Confira que a saída continua no dia.
-2. Chame `PUT`, `PATCH` e `DELETE` sobre o recurso de lançamentos. Confira que respondem como rota inexistente e que nenhuma saída mudou.
+2. Chame `PUT`, `PATCH` e `DELETE` sobre o recurso de lançamentos. Confira que a requisição é recusada com resposta de erro (nunca `2xx`), sem executar nenhuma ação, e que nenhuma saída mudou.
 
 Resultado esperado: a saída persiste, e não há como alterá-la nem excluí-la por esta história.
 
