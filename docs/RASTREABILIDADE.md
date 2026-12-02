@@ -57,6 +57,9 @@ HU-006 Painel de resumo do dia
 HU-007 Listar e estornar movimentações
 * Tela: Vendas do dia
 * Componentes: `ListaMovimentos.jsx`, `App.jsx` (função de estornar), `utils.js` (data e hora do estorno)
+* Back-end: `business/lancamento` em `bendito-delivary-api`, com `GET /api/v1/dias/{diaId}/lancamentos`, `POST /api/v1/dias/{diaId}/lancamentos/{lancamentoId}/estorno`, `IdRotaFormato` em `business/dia`, os estornados fora das somas de `FiltrosLancamento` e a migration `V8__adiciona_estornado_em_ao_lancamento.sql`
+* Front-end: `ListaMovimentos.jsx`, `constants/movimentacoes.js`, `listar` e `estornar` em `lancamentoService.js` e a listagem em `DiaPage.jsx`, em `bendito-delivary-app`
+* Spec: `specs/007-listar-e-estornar-movimentacoes/`
 * Validação: Em validação
 
 HU-008 Fechar o caixa do dia com conferência cega
