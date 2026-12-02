@@ -103,7 +103,7 @@ bendito-delivary-app/
 │   ├── components/
 │   │   ├── CupomPedido.jsx (novo)
 │   │   ├── JanelaPedido.jsx (novo)
-│   │   └── FormPedido.jsx (da spec 015, sem o aviso)
+│   │   └── FormPedido.jsx (da spec 015, sem o aviso, com a propriedade aoRegistrarPedido)
 │   ├── pages/
 │   │   └── PedidosPage.jsx (da spec 015, abre a janela no registro)
 │   ├── services/

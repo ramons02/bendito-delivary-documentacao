@@ -74,7 +74,7 @@ Código `200`.
 | `itens[].cancelado` | booleano | Verdadeiro exatamente quando a venda ligada está estornada |
 | `itens[].canceladoEm` | data e hora com fuso, ou nulo | O `estornadoEm` da venda ligada, no fuso do restaurante. Nulo quando não cancelado |
 
-O `PedidoDTO` passa a ter `cancelado` e `canceladoEm` em todas as respostas que o trazem: o registro da spec 015 (sempre `false` e `null`), cada item desta lista e o cancelamento abaixo.
+O `PedidoDTO` tem `cancelado` e `canceladoEm`, acrescentados pela spec 016, em todas as respostas que o trazem: o registro da spec 015 (sempre `false` e `null`), a leitura de um pedido da spec 016, cada item desta lista e o cancelamento abaixo.
 
 ### Respostas de erro
 
@@ -128,10 +128,10 @@ Todas no formato `ApiResponse` do `GlobalExceptionHandler` (`sucesso` falso, `me
 |---|---|---|---|
 | `DIA_NAO_ENCONTRADO` | `404` | `Dia não encontrado.` | `EntidadeNaoEncontradaException`, constante da HU-002 |
 | `DIA_ENCERRADO` | `422` | `Este dia está encerrado e não aceita lançamentos. A tela foi atualizada para o dia em andamento.` | `BusinessException`, constante da guarda da HU-002 |
-| `PEDIDO_NAO_ENCONTRADO` | `404` | `Pedido não encontrado.` | `PedidoNaoEncontradoException`, subclasse de `EntidadeNaoEncontradaException` no módulo `pedido`, que sobrescreve `getMessage()`; constante nova em `MensagensPedido` |
+| `PEDIDO_NAO_ENCONTRADO` | `404` | `Pedido não encontrado.` | `PedidoNaoEncontradoException`, subclasse de `EntidadeNaoEncontradaException` no módulo `pedido`, que sobrescreve `getMessage()`; exceção e constante da spec 016 |
 | `PEDIDO_JA_CANCELADO` | `422` | `Este pedido já foi cancelado.` | `BusinessException`, constante nova em `MensagensPedido` |
 
-São duas mensagens novas; `MensagensPedido` passa de 13 para 15 constantes. Nenhuma alteração no `core/`.
+É uma mensagem nova, `Este pedido já foi cancelado.`; `MensagensPedido` passa de 14 (depois da spec 016) para 15 constantes. Nenhuma alteração no `core/`.
 
 ## Efeito nos totais e nas outras telas
 
@@ -153,7 +153,7 @@ São duas mensagens novas; `MensagensPedido` passa de 13 para 15 constantes. Nen
 - HU-007: `IdRotaFormato`, `estornado_em` e `ILancamentoService.estornar`, que não mudam.
 - HU-013: a sessão, o `http.js` e o `RotasProtegidasIT`.
 - HU-015: o pedido, o `PedidoDTO`, o `PedidoMapper`, o `IPedidoRepository`, a `MensagensPedido`, o `PedidoController` e a `PedidosPage`.
-- HU-016: a janela do pedido aberta por `Reimprimir` (nome técnico segue a spec 016).
+- HU-016: a `JanelaPedido` aberta por `Reimprimir` no modo de reimpressão, a leitura de um pedido (`IPedidoRepository.buscarPorIdNoDia`), a `PedidoNaoEncontradoException` e os campos `cancelado` e `canceladoEm` do `PedidoDTO`.
 - HU-021: as mensagens da janela aberta por `WhatsApp`.
 
 ## Contrato do front-end
@@ -163,10 +163,10 @@ São duas mensagens novas; `MensagensPedido` passa de 13 para 15 constantes. Nen
 - Enquanto a primeira lista do dia exibido não chegou, inclusive depois de passar a exibir outro dia: `Carregando os pedidos do dia.` em `role="status"`, sem linhas de outro dia e sem a mensagem de lista vazia.
 - Lista vazia: `Ainda não houve pedidos hoje.`.
 - Cada linha: `Pedido N`, o cliente, `hh:mm · 1 item · <forma>` ou `hh:mm · N itens · <forma>`, com o horário recortado do texto de `registradoEm` (sem fuso do dispositivo), a soma das `quantidade` de `itens` e o nome mostrado da forma de `constants/venda.js`, o `total` em reais e, com `cancelado` verdadeiro, a etiqueta `Cancelado`.
-- Botões da linha: `Reimprimir` sempre; `WhatsApp` com `cancelado` falso (entregue com a HU-021); `Cancelar pedido` com `cancelado` falso e `estado` `EM_ANDAMENTO`. `Reimprimir` e `WhatsApp` abrem a janela do pedido da HU-016 com o item da lista, sem nova leitura; ao fechar a janela, o foco volta ao botão da linha que a abriu.
+- Botões da linha: `Reimprimir` sempre; `WhatsApp` com `cancelado` falso (entregue com a HU-021); `Cancelar pedido` com `cancelado` falso e `estado` `EM_ANDAMENTO`. `Reimprimir` e `WhatsApp` abrem a `JanelaPedido` da HU-016 no modo de reimpressão, com `diaId`, `pedidoId` e `numero` da linha, e a janela lê o pedido (`pedidoService.buscarPedido`, spec 016); ao fechar a janela, o foco volta ao botão da linha que a abriu.
 - `Cancelar pedido` mostra na linha `Confirmar cancelamento` e `Voltar`, com o foco em `Voltar`; só uma linha fica em confirmação por vez, e abrir a de outra fecha a anterior sem enviar nada. `Voltar` fecha sem enviar nada e devolve o foco a `Cancelar pedido`. Tocar em `Cancelar pedido` de qualquer linha apaga o aviso de cancelamento.
 - Enquanto o cancelamento está em andamento, `Confirmar cancelamento` fica desabilitado e novos toques são ignorados.
-- Sucesso (`200`): fecha a confirmação, troca a linha pelo pedido devolvido (com `Cancelado`, só `Reimprimir`), leva o foco a `Reimprimir` dela e pede a lista de novo; se a lista falhar, a linha continua cancelada e vale o aviso de falha da lista.
+- Sucesso (`200`): fecha a confirmação, troca a linha pelo pedido devolvido (com `Cancelado`, só `Reimprimir`), leva o foco a `Reimprimir` dela, chama `aoCancelarPedido` (a `PedidosPage` pede de novo a relação de itens vendidos da spec 018) e pede a lista de novo; se a lista falhar, a linha continua cancelada e vale o aviso de falha da lista.
 - `422` com a mensagem de `DIA_ENCERRADO`, ou `404` com a de `DIA_NAO_ENCONTRADO`: mostra a mensagem, fecha a confirmação e pede o dia em andamento atual pela mesma recarga da `PedidosPage` da spec 015, mantendo o pedido em montagem; ao chegar o dia novo, passa a exibi-lo e pede a lista dele.
 - `404` com `Pedido não encontrado.` ou `422` com `Este pedido já foi cancelado.`: mostra a mensagem, fecha a confirmação e pede a lista de novo.
 - `500` ou falha de rede no cancelamento: mostra `Não foi possível cancelar o pedido.`, mantém a confirmação aberta, reabilita `Confirmar cancelamento` e nada muda.

@@ -1,8 +1,10 @@
 # Modelo de Dados: Consultar e cancelar pedidos do dia
 
-Fase 1 do plano. Esta história não cria tabela, coluna nem migration (a V15 reservada não é usada). Ela lê as tabelas `pedido` e `item_pedido` da HU-015 (migration V13) e a coluna `estornado_em` do lançamento da HU-007 (migration V8), e grava só `estornado_em`, pelo estorno da HU-007.
+Fase 1 do plano. Esta história não cria tabela, coluna nem migration. Ela lê as tabelas `pedido` e `item_pedido` da HU-015 (migration V13) e a coluna `estornado_em` do lançamento da HU-007 (migration V8), e grava só `estornado_em`, pelo estorno da HU-007.
 
 ## Situação do pedido
+
+Os dois campos entram no `PedidoDTO` pela spec 016, com a mesma regra; esta história os usa na lista e no cancelamento.
 
 | Campo do DTO | Origem | Regra |
 |---|---|---|
@@ -30,9 +32,8 @@ Ordem da lista: `registrado_em` decrescente e, no mesmo instante, `numero` decre
 |---|---|---|
 | `listarPorDia(diaId)` | `SELECT p.*, l.valor, l.canal, l.forma_pagamento, l.valor_recebido, l.troco, l.estornado_em FROM pedido p JOIN lancamento l ON l.id = p.lancamento_id WHERE p.dia_id = ? ORDER BY p.registrado_em DESC, p.numero DESC` | Lista |
 | `listarItensPorPedidos(ids)` | `SELECT ... FROM item_pedido WHERE pedido_id = ANY(?) ORDER BY pedido_id, posicao` | Lista |
-| `buscarNoDia(diaId, pedidoId)` | A mesma junção, `WHERE p.id = ? AND p.dia_id = ?` | Cancelamento, antes e depois do estorno |
 
-`buscarPorId(id)` da spec 015 passa a trazer também `estornado_em`, pela mesma junção, para o registro devolver `cancelado` `false` e `canceladoEm` `null` pelo mesmo mapper.
+O cancelamento lê o pedido, antes e depois do estorno, pela leitura de um pedido da spec 016: `IPedidoRepository.buscarPorIdNoDia(pedidoId, diaId)` e a venda ligada por `ILancamentoRepository.buscarPorIdNoDia(lancamentoId, diaId)` da spec 007, montados pelo mesmo `PedidoMapper`. O registro da spec 015 devolve `cancelado` `false` e `canceladoEm` `null` pelo mesmo mapper (spec 016).
 
 ## Regras de integridade
 

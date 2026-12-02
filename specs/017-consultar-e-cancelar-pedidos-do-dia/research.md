@@ -4,7 +4,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## O que marca o pedido como cancelado
 
-- **Decisão**: o cancelado é derivado da venda ligada: `cancelado` é `lancamento.estornado_em IS NOT NULL` e `canceladoEm` é `lancamento.estornado_em`, lidos por junção com `pedido.lancamento_id`. Não há coluna nova nem migration; a V15 reservada não é usada.
+- **Decisão**: o cancelado é derivado da venda ligada: `cancelado` é `lancamento.estornado_em IS NOT NULL` e `canceladoEm` é `lancamento.estornado_em`, lidos por junção com `pedido.lancamento_id`. Não há coluna nova nem migration.
 - **Justificativa**: o Artigo VIII diz que cancelar é estornar a venda ligada e que estornar pela listagem também cancela. Com uma única fonte, os dois caminhos nunca divergem e o estorno da HU-007 não precisa mudar. A spec 015 já registrou que o cancelado vem de `estornado_em` e que o pedido não copia nada da venda.
 - **Alternativas consideradas**: coluna `cancelado_em` no pedido, gravada pelos dois caminhos, que exigiria alterar o `estornar` da HU-007 e abriria a chance de divergência. Exclusão lógica do pedido (`ativo` falso), que tiraria o pedido da lista e contraria a HU.
 
@@ -23,18 +23,18 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 ## Leitura da lista
 
 - **Decisão**: `GET /api/v1/dias/{diaId}/pedidos`, no mesmo caminho do registro, por `PedidoService.listar(diaId)`, em transação somente de leitura com `REPEATABLE_READ`, lendo o dia sem trava (`IDiaRepository.buscarPorId` da HU-002). Devolve `{ diaId, estado, itens }`, com cada item no formato do `PedidoDTO` da spec 015 mais `cancelado` e `canceladoEm`, do mais recente para o mais antigo por `registrado_em` e, no mesmo instante, por `numero` decrescente. Dia encerrado responde `200` com `estado` `ENCERRADO`.
-- **Justificativa**: segue a listagem da HU-007 (estado e itens do mesmo instante, `404` só para dia inválido ou inexistente) e a ordem do detalhe da HU-010. Os itens completos, com telefone, observação, itens do pedido, valor recebido e troco, deixam a janela do pedido da HU-016 e as mensagens da HU-021 abrirem sem nova leitura.
-- **Alternativas consideradas**: uma lista resumida mais uma rota `GET` por pedido para a janela, que somaria uma leitura e um estado de carregamento a cada `Reimprimir`. Recusar dia encerrado com `422`, que diverge da HU-007 e deixaria a tela velha sem saber o estado.
+- **Justificativa**: segue a listagem da HU-007 (estado e itens do mesmo instante, `404` só para dia inválido ou inexistente) e a ordem do detalhe da HU-010. Os itens do pedido vêm completos para a soma das quantidades da linha; a janela do pedido da HU-016 lê o pedido no servidor ao abrir (spec 016), então não depende do formato desta lista.
+- **Alternativas consideradas**: uma lista resumida sem os itens, com um campo de quantidade, que mudaria o `PedidoDTO` só para a lista. Recusar dia encerrado com `422`, que diverge da HU-007 e deixaria a tela velha sem saber o estado.
 
 ## O DTO do pedido ganha a situação
 
-- **Decisão**: o `PedidoDTO` da spec 015 ganha `cancelado` (booleano) e `canceladoEm` (data e hora com fuso, ou nulo), e passa a aparecer em três respostas: o registro da spec 015 (sempre `false` e `null`), cada item da lista e o cancelamento (`true` e preenchido). A quantidade de itens da linha é somada na tela a partir de `itens`, da mesma resposta.
-- **Justificativa**: a spec 015 deixou registrado que a HU-017 acrescenta o cancelado ao DTO. A soma das quantidades não é valor em reais e vem dos itens que a mesma resposta traz, então não há duas fontes; o total em reais vem pronto (`total`).
+- **Decisão**: o `PedidoDTO` da spec 015 ganha, pela spec 016, `cancelado` (booleano) e `canceladoEm` (data e hora com fuso, ou nulo), e aparece em quatro respostas: a leitura de um pedido da spec 016, o registro da spec 015 (sempre `false` e `null`), cada item da lista e o cancelamento (`true` e preenchido). A quantidade de itens da linha é somada na tela a partir de `itens`, da mesma resposta.
+- **Justificativa**: um único conjunto de campos para o mesmo fato, em todas as respostas do pedido. A soma das quantidades não é valor em reais e vem dos itens que a mesma resposta traz, então não há duas fontes; o total em reais vem pronto (`total`).
 - **Alternativas consideradas**: um campo `quantidadeItens` no DTO, como o detalhe da HU-010, que mudaria de novo a resposta de registro da spec 015 sem ganho.
 
 ## Mensagens novas
 
-- **Decisão**: `Pedido não encontrado.` (`EntidadeNaoEncontradaException` subclasse no módulo `pedido`, que sobrescreve `getMessage()`, como a lição da HU-014) e `Este pedido já foi cancelado.` (`BusinessException`), ambas em `MensagensPedido`, que passa de 13 para 15 constantes. As recusas de dia reaproveitam as constantes da HU-002.
+- **Decisão**: `Pedido não encontrado.` (`PedidoNaoEncontradoException`, subclasse de `EntidadeNaoEncontradaException` no módulo `pedido`, que sobrescreve `getMessage()`, como a lição da HU-014), criada pela spec 016 e reaproveitada aqui, e `Este pedido já foi cancelado.` (`BusinessException`), nova, em `MensagensPedido`, que passa de 14 (depois da spec 016) para 15 constantes. As recusas de dia reaproveitam as constantes da HU-002.
 - **Justificativa**: a tela de pedidos fala de pedido. Os códigos `PEDIDO_NAO_ENCONTRADO` e `PEDIDO_JA_CANCELADO` são nomes de especificação e de teste; o corpo não os leva.
 - **Alternativas consideradas**: reaproveitar as mensagens do estorno, descartado nas Clarifications.
 
@@ -52,7 +52,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## WhatsApp e Reimprimir
 
-- **Decisão**: `Reimprimir` abre a janela do pedido da HU-016 com o item da lista. O botão `WhatsApp` e os testes dele são tarefas condicionadas à HU-021, de dono único nesta spec, executadas no pedido de merge do app da HU-021.
+- **Decisão**: `Reimprimir` abre a `JanelaPedido` da HU-016 no modo de reimpressão, com `diaId`, `pedidoId` e `numero` da linha; a janela lê o pedido (spec 016). Os testes de tela da reimpressão pela lista são da spec 016, condicionados à HU-017, e entram no pedido de merge do app desta história. O botão `WhatsApp` e os testes dele são tarefas condicionadas à HU-021, de dono único nesta spec, executadas no pedido de merge do app da HU-021.
 - **Justificativa**: a janela é da HU-016, que vem antes na ordem de implementação; as mensagens são da HU-021, que vem depois. Lição da HU-006 sobre tarefas condicionadas.
 - **Alternativas consideradas**: mostrar `WhatsApp` já, descartado nas Clarifications.
 

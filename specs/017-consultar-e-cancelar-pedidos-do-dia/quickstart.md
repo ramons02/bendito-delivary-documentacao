@@ -90,7 +90,7 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 
 ## Cenário 13: reimprimir pela lista (História 4)
 
-1. Toque em `Reimprimir` no pedido ativo: a janela do pedido da HU-016 abre com o número, o cliente, os itens e o total dele, sem novo pedido ao servidor.
+1. Toque em `Reimprimir` no pedido ativo: a janela do pedido da HU-016 abre com o número, lê o pedido e mostra o cliente, os itens e o total dele. Este cenário é provado pelos testes de reimpressão pela lista da spec 016, condicionados à HU-017, que entram no pedido de merge do app desta história.
 2. Toque em `Reimprimir` no pedido cancelado: a janela abre com a marca de cancelado.
 3. Feche a janela: o foco volta a `Reimprimir` da linha que a abriu.
 
