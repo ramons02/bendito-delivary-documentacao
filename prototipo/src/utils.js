@@ -286,35 +286,49 @@ export function mensagemPedido(pedido, etapa) {
 export function textoComanda(pedido) {
   const obs = pedido.observacao ? `\nOBSERVAÇÃO: ${pedido.observacao}` : ''
   return (
-    `COZINHA, PEDIDO ${pedido.numero}\n${dataHora(pedido.criadoEm)}, ${pedido.canal}\n` +
+    `COZINHA, PEDIDO ${pedido.numero}\n${dataEHora(pedido.criadoEm)}, ${pedido.canal}\n` +
     `Cliente: ${pedido.cliente}\n\n${listaItens(pedido)}${obs}`
   )
 }
 
+// Sem item ativo, o texto é só o título. O preço leva espaço comum depois de "R$" (spec 023).
 export function textoCardapio(cardapio) {
   const ativos = cardapio.filter((i) => i.ativo).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
-  const linhas = ativos.map((i) => `${i.nome}: ${brl(i.preco)}`).join('\n')
+  if (ativos.length === 0) return 'Cardápio do Bendito Fogão'
+  const linhas = ativos.map((i) => `${i.nome}: ${brl(i.preco).replace(/\u00a0/g, ' ')}`).join('\n')
   return `Cardápio do Bendito Fogão\n\n${linhas}\n\nFeito no dia, feito com amor!`
 }
 
-export async function copiarTexto(texto) {
+// Cópia pela área de transferência e, sem ela, pelo modo alternativo por seleção. O campo
+// temporário fica dentro do recipiente (a janela aberta), para o foco não sair dela, e o foco
+// volta ao elemento que o tinha (specs 021 e 022).
+export async function copiarTexto(texto, recipiente) {
   try {
-    await navigator.clipboard.writeText(texto)
-    return true
-  } catch {
-    const area = document.createElement('textarea')
-    area.value = texto
-    area.style.position = 'fixed'
-    area.style.opacity = '0'
-    document.body.appendChild(area)
-    area.select()
-    let ok = false
-    try {
-      ok = document.execCommand('copy')
-    } catch {
-      ok = false
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(texto)
+      return true
     }
-    area.remove()
-    return ok
+  } catch {
+    // segue para o modo alternativo
   }
+  const anterior = document.activeElement
+  const area = document.createElement('textarea')
+  area.value = texto
+  area.readOnly = true
+  area.style.position = 'fixed'
+  area.style.top = '0'
+  area.style.left = '0'
+  area.style.opacity = '0'
+  ;(recipiente || document.body).appendChild(area)
+  area.select()
+  area.setSelectionRange(0, texto.length)
+  let ok = false
+  try {
+    ok = Boolean(document.execCommand('copy'))
+  } catch {
+    ok = false
+  }
+  area.remove()
+  if (anterior && typeof anterior.focus === 'function') anterior.focus()
+  return ok
 }

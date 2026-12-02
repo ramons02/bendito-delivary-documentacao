@@ -107,22 +107,26 @@ HU-019 Resultado do dia e totais por período
 
 HU-020 Comanda da cozinha
 * Tela: Pedidos, janela do pedido
-* Componentes: `CupomPedido.jsx`, regras de impressão em `estilos.css`
+* Componentes: `CupomPedido.jsx` (seletor Cupom e Comanda da cozinha, comanda com data e hora completas, Imprimir cupom e comanda), regras de impressão em `estilos.css`
+* Spec: `specs/020-comanda-da-cozinha/`
 * Validação: Em validação
 
 HU-021 Avisar o cliente pelo WhatsApp
 * Tela: Pedidos, janela do pedido
-* Componentes: `AvisoWhatsApp.jsx`, `BotaoCopiar.jsx`, `Pedidos.jsx` (campo de telefone), `utils.js` (mensagens e link)
+* Componentes: `AvisoWhatsApp.jsx`, `BotaoCopiar.jsx`, `Pedidos.jsx` (campo de telefone), `utils.js` (mensagens, link e cópia)
+* Spec: `specs/021-avisar-cliente-pelo-whatsapp/`
 * Validação: Em validação
 
 HU-022 Copiar a comanda em texto
 * Tela: Pedidos, janela do pedido
-* Componentes: `AvisoWhatsApp.jsx`, `BotaoCopiar.jsx`, `utils.js` (texto da comanda)
+* Componentes: `AvisoWhatsApp.jsx`, `BotaoCopiar.jsx` (aviso de 2 segundos a partir do último toque), `utils.js` (texto da comanda com data e hora completas e cópia alternativa dentro da janela)
+* Spec: `specs/022-copiar-comanda-em-texto/`
 * Validação: Em validação
 
 HU-023 Cardápio para enviar ao cliente
 * Tela: Cardápio
-* Componentes: `Cardapio.jsx`, `BotaoCopiar.jsx`, `utils.js` (texto do cardápio)
+* Componentes: `Cardapio.jsx` (link desativado sem endereço e fora da tabulação), `BotaoCopiar.jsx`, `utils.js` (texto do cardápio, só o título sem itens ativos, espaço comum depois de R$)
+* Spec: `specs/023-cardapio-para-enviar/`
 * Validação: Em validação
 
 ## Documentos de origem

@@ -12,7 +12,7 @@
 
 - **[P]**: pode rodar em paralelo, em arquivos diferentes e sem dependência de tarefa incompleta.
 - **[Story]**: história de usuário à qual a tarefa pertence: US1 a US4.
-- **[condicionado HU-021]**: a tarefa só é executada quando a HU-021 entregar as mensagens da janela do pedido. Dono único: esta história. Entra no pedido de merge do app da HU-021.
+- **[condicionado HU-021]**: a tarefa só é executada quando a HU-021 entregar as mensagens da janela do pedido. Dono único: esta história. Entra no pedido de merge do app da HU-021, executada por referência na T014 e na T015 da spec 021.
 
 ## Convenções de caminho
 

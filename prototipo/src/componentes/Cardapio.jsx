@@ -13,6 +13,7 @@ export default function Cardapio({ cardapio, onSalvar, onAlternar }) {
   const [edNome, setEdNome] = useState('')
   const [edPreco, setEdPreco] = useState('')
   const [edErros, setEdErros] = useState({})
+  const temAtivo = cardapio.some((i) => i.ativo)
 
   const validar = (n, p, idAtual) => {
     const novos = {}
@@ -148,12 +149,12 @@ export default function Cardapio({ cardapio, onSalvar, onAlternar }) {
         <p className="texto-suave">Lista só os itens ativos, com preço, pronta para colar na conversa ou no status do WhatsApp.</p>
         <pre className="whats-previa">{textoCardapio(cardapio)}</pre>
         <div className="whats-acoes">
+          {/* Sem item ativo, o link fica sem endereço: não abre nada nem pelo teclado e sai da tabulação (spec 023). */}
           <a
-            className={`botao botao-mini botao-principal ${cardapio.some((i) => i.ativo) ? '' : 'desativado'}`}
-            href={linkWhatsApp('', textoCardapio(cardapio))}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled={!cardapio.some((i) => i.ativo)}
+            className={`botao botao-mini botao-principal ${temAtivo ? '' : 'desativado'}`}
+            {...(temAtivo
+              ? { href: linkWhatsApp('', textoCardapio(cardapio)), target: '_blank', rel: 'noopener noreferrer' }
+              : { role: 'link', 'aria-disabled': 'true' })}
           >
             Abrir no WhatsApp
           </a>

@@ -330,6 +330,8 @@ test.describe('Cupom e comanda da cozinha', () => {
     await expect(c).toContainText('Pedido 1')
     await expect(c).toContainText(/\d{2}\/\d{2}\/\d{4}/)
     await expect(c).toContainText(/\d{2}:\d{2}/)
+    await expect(c.locator('.comanda-meta span').first()).toHaveText(/^\d{2}\/\d{2}\/\d{4} às \d{2}:\d{2}$/)
+    await expect(c.locator('.comanda-meta')).not.toContainText(',')
     await expect(c).toContainText('Ana Souza')
     await expect(c).toContainText('Telefone')
     await expect(c).toContainText('Marmita grande')
@@ -455,12 +457,55 @@ test.describe('Comanda em texto', () => {
     const copiado = await page.evaluate(() => navigator.clipboard.readText())
     const linhas = copiado.split('\n')
     expect(linhas[0]).toBe('COZINHA, PEDIDO 1')
-    expect(linhas[1]).toMatch(/^\d{2}\/\d{2}\/\d{4},? \d{2}:\d{2}, iFood$/)
+    expect(linhas[1]).toMatch(/^\d{2}\/\d{2}\/\d{4} às \d{2}:\d{2}, iFood$/)
     expect(copiado).toContain('Cliente: Ana')
     expect(copiado).toContain('2 x Marmita grande')
     expect(copiado).toContain('1 x Suco natural')
     expect(copiado).toContain('OBSERVAÇÃO: sem pimenta')
     expect(copiado).not.toMatch(/R\$|PIX/)
+  })
+
+  test('o aviso Copiado conta os 2 segundos a partir do último toque', async ({ page }) => {
+    await abrirSistema(page, dadosBase(), { aba: 'Pedidos' })
+    await montarEEnviar(page, { cliente: 'Ana' })
+    await cupom(page).getByRole('button', { name: 'Copiar comanda em texto' }).click()
+    await expect(cupom(page).getByRole('button', { name: 'Copiado' })).toBeVisible()
+    await page.waitForTimeout(1500)
+    await cupom(page).getByRole('button', { name: 'Copiado' }).click()
+    // 2,5 segundos depois do primeiro toque e 1 segundo depois do segundo: o aviso continua.
+    await page.waitForTimeout(1000)
+    await expect(cupom(page).getByRole('button', { name: 'Copiado' })).toBeVisible()
+    await expect(cupom(page).getByRole('button', { name: 'Copiar comanda em texto' })).toBeVisible({ timeout: 3000 })
+  })
+
+  test('sem área de transferência, copia pelo campo temporário dentro da janela e o foco volta ao botão', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true })
+      window.__copias = []
+      document.execCommand = (comando) => {
+        const campo = document.activeElement
+        window.__copias.push({
+          comando,
+          texto: campo && campo.value,
+          dentroDaJanela: Boolean(campo && campo.closest('[role="dialog"]')),
+          somenteLeitura: Boolean(campo && campo.readOnly),
+        })
+        return true
+      }
+    })
+    await abrirSistema(page, dadosBase(), { aba: 'Pedidos' })
+    await montarEEnviar(page, { cliente: 'Ana', canal: 'iFood' })
+    await cupom(page).getByRole('button', { name: 'Copiar comanda em texto' }).click()
+    const botao = cupom(page).getByRole('button', { name: 'Copiado' })
+    await expect(botao).toBeVisible()
+    await expect(botao).toBeFocused()
+    const copias = await page.evaluate(() => window.__copias)
+    expect(copias).toHaveLength(1)
+    expect(copias[0].comando).toBe('copy')
+    expect(copias[0].dentroDaJanela).toBe(true)
+    expect(copias[0].somenteLeitura).toBe(true)
+    expect(copias[0].texto.split('\n')[1]).toMatch(/^\d{2}\/\d{2}\/\d{4} às \d{2}:\d{2}, iFood$/)
+    await expect(page.locator('textarea')).toHaveCount(0)
   })
 
   test('copiar a mensagem do cliente leva o texto da etapa', async ({ page }) => {
