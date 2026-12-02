@@ -296,6 +296,21 @@ test.describe('Painel do dia e fórmulas do Artigo VIII', () => {
 })
 
 test.describe('Estorno', () => {
+  test('a listagem mostra a movimentação mais recente primeiro, com venda e saída distinguíveis', async ({ page }) => {
+    await abrirSistema(page, dadosBase())
+    await lancarVenda(page, { valor: '25', canal: 'Telefone', pagamento: 'PIX' })
+    await lancarSaida(page, { valor: '12', categoria: 'Compra de Insumos', origem: 'Conta/PIX' })
+    const linhas = lista(page).locator('li')
+    await expect(linhas).toHaveCount(2)
+    await expect(linhas.nth(0)).toContainText('Saída')
+    await expect(linhas.nth(0)).toContainText('Compra de Insumos · Conta/PIX')
+    await expect(linhas.nth(0)).toContainText(`Saiu ${brl(12)}`)
+    await expect(linhas.nth(1)).toContainText('Venda')
+    await expect(linhas.nth(1)).toContainText('Telefone · PIX')
+    await expect(linhas.nth(1)).toContainText(brl(25))
+    await expect(linhas.nth(1)).not.toContainText('Saiu')
+  })
+
   test('estornar pede confirmação e dá para desistir', async ({ page }) => {
     await abrirSistema(page, dadosBase({ dia: diaDeHoje({ movs: [venda(40, 'PIX')] }) }))
     await page.getByRole('button', { name: 'Estornar', exact: true }).click()

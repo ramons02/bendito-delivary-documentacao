@@ -136,7 +136,7 @@ Nenhuma alteração no `core/` é necessária. As exceções vêm de `core/excep
 
 ## Dependências
 
-- HU-007: entrega a coluna `estornado_em` do lançamento (nula quando não estornado) e o estorno. Esta história não lê nem grava essa coluna, e a resposta não traz `estornado`.
+- HU-007: entrega a coluna `estornado_em` do lançamento (nula quando não estornado) e o estorno. Esta história não lê nem grava essa coluna. A HU-007 acrescenta `estornado` e `estornadoEm` ao `LancamentoDTO`, e a resposta deste registro passa a trazê-los como `false` e `null`, sem alterar nenhum campo existente.
 
 ## Extensões previstas
 
