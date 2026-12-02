@@ -166,13 +166,13 @@
 
 ### Testes da História 2 (obrigatórios)
 
-- [ ] T043 [P] [US2] Teste Vitest do registro no `FormPedido`: rótulos `Nome do cliente` (até 60 caracteres), `Telefone com DDD (opcional)`, `Observação (opcional)` (até 100), `Canal de venda` e `Forma de pagamento` pelos nomes da constituição, `BlocoTroco` só em `Dinheiro` com o total do pedido e o valor recebido descartado ao trocar de forma, corpo enviado por `montarCorpoPedido` com o `diaId` exibido, e, no sucesso, formulário e busca limpos e `Pedido N registrado.` em `role="status"`, que some ao tocar no próximo item, ao enviar de novo e em `Limpar pedido`, em `bendito-delivary-app/tests/unit/FormPedidoRegistro.test.jsx`
+- [ ] T043 [P] [US2] Teste Vitest do registro no `FormPedido`: rótulos `Nome do cliente` (até 60 caracteres), `Telefone com DDD (opcional)`, `Observação (opcional)` (até 100), `Canal de venda` e `Forma de pagamento` pelos nomes da constituição, `BlocoTroco` só em `Dinheiro` com o total do pedido e o valor recebido descartado ao trocar de forma, corpo enviado por `montarCorpoPedido` com o `diaId` exibido, e, no sucesso, formulário e busca limpos e `Pedido N registrado.` em `role="status"`, que some ao tocar no próximo item, ao enviar de novo e em `Limpar pedido`, em `bendito-delivary-app/tests/unit/FormPedidoRegistro.test.jsx`. Com a HU-016, o aviso é retirado e este teste é ajustado pela tarefa da spec 016 que adapta os testes do aviso à janela do pedido.
 - [ ] T044 [P] [US2] Teste Playwright em computador dos cenários 4 a 8 do guia rápido, conferindo a venda e os totais na aba de vendas do dia, em `bendito-delivary-app/tests/e2e/pedido-registrar-desktop.spec.js`
 - [ ] T045 [P] [US2] Teste Playwright em largura de celular dos cenários 4, 5 e 8 do guia rápido, com teclado numérico no valor recebido, em `bendito-delivary-app/tests/e2e/pedido-registrar-mobile.spec.js`
 
 ### Implementação da História 2
 
-- [ ] T046 [US2] Acrescentar ao `FormPedido` os campos do cliente, do telefone e da observação, os grupos de canal e de forma com `constants/venda.js`, o `BlocoTroco` da HU-004 em dinheiro com o total do pedido e a mensagem de erro por propriedade, a validação de `validarPedido` antes de enviar, o envio por `pedidoService.registrarPedido` com o `diaId` da `PedidosPage`, e, no sucesso, a limpeza do pedido e da busca e o aviso `Pedido N registrado.`, que some ao tocar no próximo item ou ao enviar de novo, em `bendito-delivary-app/src/components/FormPedido.jsx` e `bendito-delivary-app/src/pages/PedidosPage.jsx`, dependente de T030, T038 e T042
+- [ ] T046 [US2] Acrescentar ao `FormPedido` os campos do cliente, do telefone e da observação, os grupos de canal e de forma com `constants/venda.js`, o `BlocoTroco` da HU-004 em dinheiro com o total do pedido e a mensagem de erro por propriedade, a validação de `validarPedido` antes de enviar, o envio por `pedidoService.registrarPedido` com o `diaId` da `PedidosPage`, e, no sucesso, a limpeza do pedido e da busca e o aviso `Pedido N registrado.`, que some ao tocar no próximo item ou ao enviar de novo, em `bendito-delivary-app/src/components/FormPedido.jsx` e `bendito-delivary-app/src/pages/PedidosPage.jsx`, dependente de T030, T038 e T042. Com a HU-016, o aviso é retirado pela tarefa da spec 016 que abre a janela do pedido no registro.
 
 **Checkpoint**: o pedido é registrado pela tela.
 
@@ -204,13 +204,13 @@
 
 ### Testes da História 4 (obrigatórios)
 
-- [ ] T051 [P] [US4] Teste Vitest do envio no `FormPedido`: dois toques rápidos geram uma única chamada, `Registrar pedido` desabilitado durante o envio e reabilitado depois do sucesso e de cada recusa, `Limpar pedido` esvazia o pedido, os campos, as mensagens, a busca e o aviso `Pedido N registrado.` sem chamar a API, e dois registros seguidos mostram `Pedido 1 registrado.` e `Pedido 2 registrado.` com os números da resposta, em `bendito-delivary-app/tests/unit/FormPedidoEnvio.test.jsx`
+- [ ] T051 [P] [US4] Teste Vitest do envio no `FormPedido`: dois toques rápidos geram uma única chamada, `Registrar pedido` desabilitado durante o envio e reabilitado depois do sucesso e de cada recusa, `Limpar pedido` esvazia o pedido, os campos, as mensagens, a busca e o aviso `Pedido N registrado.` sem chamar a API, e dois registros seguidos mostram `Pedido 1 registrado.` e `Pedido 2 registrado.` com os números da resposta, em `bendito-delivary-app/tests/unit/FormPedidoEnvio.test.jsx`. Com a HU-016, o aviso é retirado e este teste é ajustado pela tarefa da spec 016 que adapta os testes do aviso à janela do pedido.
 - [ ] T052 [P] [US4] Teste Playwright em computador dos cenários 13 e 14 do guia rápido, em `bendito-delivary-app/tests/e2e/pedido-numeracao-desktop.spec.js`
 - [ ] T053 [P] [US4] Teste Playwright em largura de celular do cenário 13 do guia rápido, em `bendito-delivary-app/tests/e2e/pedido-numeracao-mobile.spec.js`
 
 ### Implementação da História 4
 
-- [ ] T054 [US4] Desabilitar `Registrar pedido` enquanto o envio está em andamento, ignorando novos toques, e criar `Limpar pedido`, que esvazia o pedido, os campos, as mensagens, a busca e o aviso, em `bendito-delivary-app/src/components/FormPedido.jsx`, dependente de T046
+- [ ] T054 [US4] Desabilitar `Registrar pedido` enquanto o envio está em andamento, ignorando novos toques, e criar `Limpar pedido`, que esvazia o pedido, os campos, as mensagens, a busca e o aviso, em `bendito-delivary-app/src/components/FormPedido.jsx`, dependente de T046. Com a HU-016, o aviso é retirado pela tarefa da spec 016 que abre a janela do pedido no registro.
 
 **Checkpoint**: fim do segundo pedido de merge (app).
 
