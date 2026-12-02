@@ -31,7 +31,7 @@ Conferido contra `.specify/memory/constitution.md`.
 - [x] Plano de testes: unitários, regressão, ponta a ponta de API com PostgreSQL real e Playwright de tela em computador e em largura de celular, com Vitest no front-end (Artigo XI)
 - [x] Regras financeiras respeitadas: totais do Artigo VIII pelo resumo, valor esperado com o troco que estava na gaveta, quebra de caixa como contado menos esperado, estornadas visíveis e fora dos totais, itens vendidos só dos pedidos não cancelados e dia encerrado imutável (Artigo VIII)
 - [x] Texto da interface sem emoji, sem travessão e sem código de história (Artigos III, IV e VII)
-- [x] Artefatos alinhados: constituição, história, protótipo e código. O protótipo não foi alterado; as três divergências estão registradas como "A confirmar" (Artigo IX)
+- [x] Artefatos alinhados: constituição, história, protótipo e código. O texto do estorno e o singular de item foram alinhados no protótipo por decisão do responsável em 01/12/2026; a falta de Esc continua registrada como divergência (Artigo IX)
 - [x] Sem exclusão física e sem escrita: a rota só lê (Artigo XII)
 - [x] Impacto de versão avaliado e entrada prevista no `CHANGELOG.md` (Artigo X): proposta de MINOR, porque a rota é nova e aditiva. A decisão da versão é do responsável
 
@@ -51,7 +51,7 @@ Observação sobre a HU-007: a seção de movimentações usa o `ListaMovimentos
 
 Observação sobre a HU-011: a exportação em CSV e a impressão do detalhe são da HU-011, que acrescenta os botões à janela `DetalheFechamento` e pode reaproveitar o `detalheDiaService`. Esta história não cria esses botões.
 
-Observação sobre o protótipo: o `Detalhe.jsx` já traz a janela `Detalhe do caixa`, o título, o texto de início e de fechamento, a etiqueta `Sobra de`, `Falta de` ou `Exato`, os nove valores, os itens vendidos, os pedidos com `Cancelado`, as movimentações sem estorno e `Voltar ao histórico`, e os testes `fechamento-e-historico.spec.js` e `redacao.spec.js` já os cobrem. Diverge em três pontos, todos "A confirmar" e sem alteração no protótipo: `Estornada às hh:mm` só com a hora (pendência já registrada na spec 007), `1 itens` no singular e a falta da tecla Esc. O carregamento, a falha, o `Não registrado` com a etiqueta `Sem conferência` e as recusas `404` e `422` são próprios da tela de produção, porque o protótipo lê os dados do navegador.
+Observação sobre o protótipo: o `Detalhe.jsx` já traz a janela `Detalhe do caixa`, o título, o texto de início e de fechamento, a etiqueta `Sobra de`, `Falta de` ou `Exato`, os nove valores, os itens vendidos, os pedidos com `Cancelado`, as movimentações sem estorno e `Voltar ao histórico`, e os testes `fechamento-e-historico.spec.js` e `redacao.spec.js` já os cobrem. Mostrava `Estornada às hh:mm` só com a hora e `1 itens` no singular; o protótipo foi alinhado por decisão do responsável em 01/12/2026 e mostra `Estornada em dd/mm/aaaa às hh:mm` e `1 item`, com teste Playwright. Diverge ainda num ponto, sem alteração no protótipo: a falta da tecla Esc. O carregamento, a falha, o `Não registrado` com a etiqueta `Sem conferência` e as recusas `404` e `422` são próprios da tela de produção, porque o protótipo lê os dados do navegador.
 
 Observação sobre a entrega: o primeiro pedido de merge leva a Preparação e as Histórias 1 e 2, com os testes de back-end delas, e executa os cenários 1 a 10 do guia rápido e o cenário 18 do guia rápido da spec 009. O segundo leva a História 3, depois da HU-015, da HU-017 e da HU-018, e executa os cenários 11 e 12.
 

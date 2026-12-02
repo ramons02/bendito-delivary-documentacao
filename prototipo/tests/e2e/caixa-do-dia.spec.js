@@ -3,6 +3,7 @@ import {
   abrirSistema,
   brl,
   dadosBase,
+  dataBr,
   diaDeHoje,
   kpi,
   lancarSaida,
@@ -320,7 +321,7 @@ test.describe('Estorno', () => {
     await expect(valorKpi(page, 'Total de entradas')).toHaveText(brl(40))
   })
 
-  test('movimentação estornada sai dos totais, continua visível e registra a hora', async ({ page }) => {
+  test('movimentação estornada sai dos totais, continua visível e registra a data e a hora', async ({ page }) => {
     await abrirSistema(
       page,
       dadosBase({ dia: diaDeHoje({ movs: [venda(40, 'Dinheiro'), venda(60, 'PIX'), saida(10, 'Compra de Insumos', 'Dinheiro da gaveta')] }) })
@@ -330,7 +331,8 @@ test.describe('Estorno', () => {
     await alvo.getByRole('button', { name: 'Estornar', exact: true }).click()
     await alvo.getByRole('button', { name: 'Confirmar estorno' }).click()
     await expect(alvo).toContainText('Estornada')
-    await expect(alvo).toContainText(/Estornada às \d{2}:\d{2}/)
+    await expect(alvo).toContainText(new RegExp(`Estornada em ${dataBr().replace(/\//g, '\\/')} às \\d{2}:\\d{2}`))
+    await expect(alvo).not.toContainText('Estornada às')
     await expect(alvo.getByRole('button', { name: 'Estornar', exact: true })).toHaveCount(0)
     await expect(valorKpi(page, 'Total de entradas')).toHaveText(brl(40))
     await expect(valorKpi(page, 'Recebimentos digitais')).toHaveText(brl(0))

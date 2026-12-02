@@ -153,6 +153,7 @@ export default function Historico({ caixas }) {
                   <th>Data</th>
                   <th>Início</th>
                   <th>Fechamento</th>
+                  <th className="num">Lançamentos</th>
                   <th className="num">Entradas</th>
                   <th className="num">Despesas</th>
                   <th className="num">Resultado do dia</th>
@@ -168,6 +169,7 @@ export default function Historico({ caixas }) {
                       <td>{dataCurta(c.inicio)}</td>
                       <td>{hora(c.inicio)}</td>
                       <td>{hora(c.fechamento)}</td>
+                      <td className="num">{c.movs.length}</td>
                       <td className="num">{brl(r.entradas)}</td>
                       <td className="num">{brl(r.despesas)}</td>
                       <td className="num">{brl(r.resultado)}</td>
