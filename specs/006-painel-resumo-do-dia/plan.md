@@ -37,7 +37,7 @@ Conferido contra `.specify/memory/constitution.md`.
 
 Observação sobre a base: o ramo parte da `dev`, que já traz as especificações 001 a 005. A implementação da HU-006 depende da HU-001 a HU-005 implementadas.
 
-Observação sobre a migration: a V4 é da HU-003, a V5 da HU-004 e a V6 da HU-005, então o índice entra pela V7 `cria_indice_de_lancamento_por_dia`. Ela não altera dados nem colunas. A HU-007 acrescentará a migration da coluna `estornado_em` depois dela, com o número seguinte livre na hora.
+Observação sobre a migration: a V4 é da HU-003, a V5 da HU-004 e a V6 da HU-005, então o índice entra pela V7 `cria_indice_de_lancamento_por_dia`. Ela não altera dados nem colunas. A HU-007 acrescenta a coluna `estornado_em` pela V8, depois dela.
 
 Observação sobre os identificadores e o `core/`: `diaId` segue `Long`, o `diaId` do caminho chega como texto de dígitos ASCII `[0-9]+` (sem sinal; `017` aceito e igual a `17`, restrição só desta rota) e é interpretado pelo serviço, e nenhuma alteração no `core/` é necessária. Nenhuma mensagem fixa nova é criada no back-end: a única recusa é a de dia não encontrado da HU-002.
 
@@ -53,7 +53,7 @@ Observação sobre pedidos: a venda de um pedido (HU-015) e o cancelamento de pe
 
 Observação sobre a consulta: o resumo lê só `dia_id`, `tipo`, `valor`, `forma_pagamento`, `categoria` e `origem_recurso` da tabela `lancamento`. Ela não lê `valor_recebido` nem `troco`, o que impede que entrem nos totais.
 
-Observação sobre o estorno: a coluna `estornado_em` é entregue pela HU-007, que ainda não tem spec. Esta entrega não a referencia, e a HU-007 acrescenta `estornado_em IS NULL` à consulta e o teste correspondente. T016, T030 e as partes condicionadas de T023, T024 e T025 têm dono único: são executadas no pedido de merge da HU-007, que as cita por referência (a T046 só manda a HU-007 referenciá-las, sem duplicá-las).
+Observação sobre o estorno: a coluna `estornado_em` é entregue pela HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8). Esta entrega não a referencia, e a HU-007 acrescenta `estornado_em IS NULL` à consulta e o teste correspondente. T016, T030 e as partes condicionadas de T023, T024 e T025 têm dono único: são executadas no pedido de merge da HU-007, que as cita por referência (a T046 só manda a HU-007 referenciá-las, sem duplicá-las).
 
 Observação sobre o histórico: o `GET /api/v1/dias/encerrados` da HU-002 já calcula entradas, despesas, sangrias e resultado dos dias encerrados. Esta história não o altera, e o teste T013 garante que os valores coincidem com os do resumo.
 

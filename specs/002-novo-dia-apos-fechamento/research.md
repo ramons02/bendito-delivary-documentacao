@@ -67,7 +67,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 - **Decisão**: conta como dia com movimentação. Só o dia sem nenhuma movimentação registrada é recusado.
 - **Justificativa**: a movimentação estornada permanece visível e auditável, conforme o Artigo VIII, então o fechamento tem o que conferir.
 - **Alternativas consideradas**: contar só movimentações ativas, o que impediria fechar um dia em que houve erro e estorno de tudo e obrigaria a deixá-lo aberto.
-- **Dependência**: a coluna `estornado_em` do lançamento é entregue pela HU-007, que ainda não tem spec. Os totais do histórico excluem estornados quando a coluna existir; antes disso nenhum lançamento está estornado.
+- **Dependência**: a coluna `estornado_em` do lançamento é entregue pela HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8). Os totais do histórico excluem estornados quando a coluna existir; antes disso nenhum lançamento está estornado.
 
 ## Reconhecimento das recusas pela tela
 
