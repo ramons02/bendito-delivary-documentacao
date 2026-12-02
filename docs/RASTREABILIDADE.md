@@ -43,7 +43,7 @@ HU-007 Listar e estornar movimentações
 
 HU-008 Fechar o caixa do dia com conferência cega
 * Tela: Vendas do dia, janela de fechamento
-* Componentes: `Fechamento.jsx`
+* Componentes: `Fechamento.jsx`, `Painel.jsx` (botão de fechar indisponível sem lançamentos)
 * Validação: Em validação
 
 HU-009 Histórico de dias encerrados

@@ -28,7 +28,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Formato e limites dos valores
 
-- **Decisão**: o mesmo formato de texto decimal da HU-003. Zero é aceito nos dois campos, negativo não. Teto de `999999.99` nos dois ("A confirmar" na spec). Troco ausente, nulo ou em branco vale zero.
+- **Decisão**: o mesmo formato de texto decimal da HU-003. Zero é aceito nos dois campos, negativo não. Teto de `999999.99` nos dois ("Decidido (confirmado pelo responsável em 01/12/2026)" na spec). Troco ausente, nulo ou em branco vale zero.
 - **Justificativa**: o protótipo aceita contado zero e troco em branco. O teto da venda, `99999.99`, poderia impedir o fechamento de um dia com muito dinheiro na gaveta, e as colunas `NUMERIC(14,2)` comportam o teto e as somas.
 - **Alternativas consideradas**: sem teto, que deixaria a coluna recusar com erro genérico. Teto de `99999.99`, igual à venda.
 

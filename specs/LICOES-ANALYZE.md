@@ -53,3 +53,39 @@ Lista dos tipos de achado que as rodadas do `analyze` já encontraram. A skill `
 - Comportamento definido só no contrato e nas tarefas (como a falha da recarga do dia atual) também precisa estar no FR da spec.
 - Antes de mandar ajustar uma spec vizinha, confira se o texto dela fica de fato errado: guia rápido que não lista todos os campos da resposta não muda quando o DTO ganha campos.
 - Tarefas `[condicionado HU-00X]` de várias specs: a HU dona as executa por referência, numa tarefa própria por spec de origem, e as specs de origem passam a citar o número dessas tarefas.
+
+## Aprendido na HU-008
+
+- Rota de leitura que antecede uma escrita (conferência antes do encerramento): a escrita reenvia o valor que a tela mostrou e o servidor o recalcula sob a trava; diga a recusa quando divergir, e quais mudanças não a disparam.
+- Campo obrigatório novo no corpo de uma rota de spec vizinha quebra todo teste que a chama com o corpo antigo, inclusive os de 404 (viram 400 pela ordem campo antes de dia): liste-os por tarefa de origem e crie um auxiliar de teste único.
+- Leitura sem trava não distingue "sem dia em andamento" de "dia já encerrado": diga qual recusa a rota sem trava devolve.
+- Tela de ação que depende de "o dia tem movimentação": diga de onde a tela tira esse estado sem pedido novo (contagem do dia atual, sucesso do lançamento, listagem) e o que acontece na troca de dia.
+- DTO compartilhado que ganha campos: diga em que respostas eles aparecem, para a listagem de outra spec não mudar sem querer.
+
+## Aprendido na HU-009
+
+- Spec que estende uma rota de outra HU e passa a chamá-la por um serviço novo: diga o que acontece com o método antigo (removido ou delegando) e liste os testes da HU anterior que o cobriam.
+- Tela que filtra e mostra dados do servidor: na falha, não manter a lista anterior sob um filtro novo; defina se a lista some ou fica, e por quê.
+- Atalho de data na tela ("hoje", "este mês") precisa de uma fonte de data do servidor no contrato; sem ela, a tela cai no relógio do dispositivo.
+- Parâmetro de consulta do tipo data recebido como `LocalDate` vira erro de conversão e `500`: receba como texto e valide com mensagem fixa.
+- Tarefa condicionada a outra HU deve depender só do que precisa de fato, para não travar a outra HU atrás de um pedido de merge sem relação.
+
+## Aprendido na HU-010
+
+- Componente reaproveitado de outra HU traz o próprio título e textos (`Movimentações do dia`): a spec que o usa não inventa outro rótulo para a mesma seção sem alterar o componente.
+- Totais exibidos na tela (linha de total de uma tabela) vêm prontos do servidor; tarefa que reaproveita componente de outra HU precisa dizer se ele aceita o total pronto, para a tela não somar.
+
+## Aprendido na HU-011
+
+- Mesmo texto de data e hora em tela e em arquivo exportado: use o formato da spec que define a tela (`dd/mm/aaaa às hh:mm`), e registre como "A confirmar" se a planilha pedir outro.
+- Mensagem de recusa de campo (`FieldValidationException`) sai com o prefixo `[campo]`: escreva nos documentos de negócio também a forma devolvida, não só a constante.
+- Exemplo de contrato que inclui bloco condicionado a outra HU: a tarefa de teste do pedido atual precisa dizer que confere o exemplo sem o bloco.
+- Garantia de igualdade escrita no contrato ("iguais aos do detalhe") precisa de passo no teste de coerência para cada campo citado, não só para os totais.
+
+## Aprendido no lote paralelo das HU-007 a HU-011
+
+- Specs irmãs escritas em paralelo usam nomes provisórios umas das outras (colunas, DTOs, componentes, leituras): não deixe regra condicional ("se a irmã gravar X, lê; senão, calcula"); mescle em ordem numérica e, antes de cada mescla, alinhe a spec aos nomes das irmãs já mescladas.
+- O mesmo filtro ou a mesma recusa definido em duas specs irmãs diverge (parâmetros `de`/`ate` contra `dataInicial`/`dataFinal`, período invertido recusado numa e aceito na outra, mensagem nova para o caso que a irmã já cobre): a spec dona da tela ou da rota original define, e a outra reaproveita a validação e as mensagens dela.
+- Texto do mesmo estado em telas vizinhas (dia sem conferência: `Sem conferência` na lista e no detalhe) precisa ser o mesmo em todas as specs que o mostram.
+- Tarefas condicionadas que a spec irmã já assumiu: a dona continua sendo a spec de origem; a irmã as executa por referência, sem duplicar, e diz em que pedido de merge entram e qual cenário do guia rápido da origem roda junto.
+- Reserva de número de migration no lote: reserve só para a HU que de fato cria migration (aqui V8 para a HU-007 e V9 para a HU-008) e não anote números para as que não criam, senão as specs citam reservas que não existem.

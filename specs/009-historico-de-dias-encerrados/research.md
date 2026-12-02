@@ -58,7 +58,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Diferença do fechamento
 
-- **Decisão**: a consulta lê a coluna `diferenca` gravada pela HU-008 no dia encerrado (V9), que a restrição dela mantém igual a `valor_contado - valor_esperado`, e a devolve em texto decimal com duas casas e sinal. O serviço deriva `situacao`: `SOBRA` quando positiva, `FALTA` quando negativa, `EXATO` quando zero. Dia encerrado sem valor contado devolve `diferenca` e `situacao` nulos, e a tela mostra `Sem conferência`. **A confirmar** pelo responsável.
+- **Decisão**: a consulta lê a coluna `diferenca` gravada pela HU-008 no dia encerrado (V9), que a restrição dela mantém igual a `valor_contado - valor_esperado`, e a devolve em texto decimal com duas casas e sinal. O serviço deriva `situacao`: `SOBRA` quando positiva, `FALTA` quando negativa, `EXATO` quando zero. Dia encerrado sem valor contado devolve `diferenca` e `situacao` nulos, e a tela mostra `Sem conferência`. **Decidido (confirmado pelo responsável em 01/12/2026)**.
 - **Justificativa**: o Artigo VIII define a quebra como contado menos esperado. O código da situação sai do servidor para a tela, o CSV da HU-011 e o detalhe da HU-010 usarem a mesma classificação. O dia sem conferência só existe em dados de antes da HU-008, mas não pode quebrar a lista.
 - **Alternativas consideradas**: a tela classificar pelo sinal do texto, que repetiria a regra em cada tela. Esconder o dia sem conferência, que tiraria dias do histórico.
 
