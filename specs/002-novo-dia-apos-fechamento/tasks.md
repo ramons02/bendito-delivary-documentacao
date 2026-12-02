@@ -41,8 +41,8 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 - [x] T008 Implementar `DiaService.encerrarDia(diaId)` com transação única, marcando o dia como encerrado e criando o novo dia vazio com a data e a hora locais do restaurante, obtidas do fuso configurado no servidor, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaService.java`, dependente de T004, T006 e T007
 - [x] T009 Criar a guarda compartilhada `DiaLancamentoGuard` que valida, na mesma transação da gravação, que o dia informado é o dia em andamento para criação, estorno e cancelamento de lançamento, e que concentra as mensagens fixas de recusa do contrato, inclusive `Dia não encontrado.` do `DIA_NAO_ENCONTRADO`, como constante única, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaLancamentoGuard.java`, dependente de T006
 - [x] T010 Implementar `DiaController` com `POST /api/v1/dias/atual/encerrar`, que recebe o `diaId` exibido na tela como texto decimal, e `GET /api/v1/dias/encerrados`, sem expor os endpoints genéricos de escrita do `GenericController`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaController.java`, dependente de T008
-- [ ] T011 [P] Implementar `diaService.encerrarDia(diaId)` e `diaService.listarEncerrados()` no front-end, em `bendito-delivary-app/src/services/diaService.js`
-- [ ] T012 [P] Criar o esqueleto do front-end com Vite e React, caso a HU-001 ainda não tenha criado, em `bendito-delivary-app/`, com `package.json`, `vite.config.js` e `src/main.jsx`
+- [x] T011 [P] Implementar `diaService.encerrarDia(diaId)` e `diaService.listarEncerrados()` no front-end, em `bendito-delivary-app/src/services/diaService.js`
+- [x] T012 [P] Criar o esqueleto do front-end com Vite e React, caso a HU-001 ainda não tenha criado, em `bendito-delivary-app/`, com `package.json`, `vite.config.js` e `src/main.jsx`
 
 **Checkpoint**: o back-end encerra o dia e cria o novo em uma transação só, a guarda de escrita existe e o front-end tem o serviço de API pronto. Nenhuma tela nova ainda.
 
@@ -67,16 +67,16 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 - [x] T017B [P] [US1] Teste de regressão da aba desatualizada: encerra o dia A, lança no novo dia B, tenta encerrar com o `diaId` do dia A e confere recusa `422` com o dia B intacto e em andamento, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaAbaDesatualizadaRegressaoIT.java`
 - [x] T018 [P] [US1] Teste unitário do fuso do restaurante, conferindo que a data e a hora do novo dia vêm do relógio e do fuso do servidor, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaFusoTest.java`
 - [ ] T019 [P] [US1] Teste Vitest de `diaService.encerrarDia(diaId)`, em `bendito-delivary-app/tests/unit/diaService.test.js`
-- [ ] T020 [P] [US1] Teste Vitest da tela do dia depois do fechamento, com totais zerados e formulários disponíveis, em `bendito-delivary-app/tests/unit/DiaPage.test.jsx`
-- [ ] T021 [P] [US1] Teste Playwright de tela em computador do fechamento e do dia novo, em `bendito-delivary-app/tests/e2e/fechamento-desktop.spec.js`
-- [ ] T022 [P] [US1] Teste Playwright de tela em largura de celular do fechamento e do dia novo, em `bendito-delivary-app/tests/e2e/fechamento-mobile.spec.js`
+- [x] T020 [P] [US1] Teste Vitest da tela do dia depois do fechamento, com totais zerados e formulários disponíveis, em `bendito-delivary-app/tests/unit/DiaPage.test.jsx`
+- [x] T021 [P] [US1] Teste Playwright de tela em computador do fechamento e do dia novo, em `bendito-delivary-app/tests/e2e/fechamento-desktop.spec.js`
+- [x] T022 [P] [US1] Teste Playwright de tela em largura de celular do fechamento e do dia novo, em `bendito-delivary-app/tests/e2e/fechamento-mobile.spec.js`
 
 ### Implementação da História 1
 
-- [ ] T023 [US1] Adicionar a ação de encerrar o caixa na tela do dia, com confirmação, enviando o `diaId` exibido, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T008 e T011
-- [ ] T024 [US1] Depois do encerramento, descartar o estado da tela e recarregar o dia atual com `GET /api/v1/dias/atual`, sem montar o novo dia localmente, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T023
-- [ ] T025 [US1] Garantir que a tela do dia carregue o dia em andamento atual ao abrir e depois de recarregar a página, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T024
-- [ ] T026 [US1] Exibir a mensagem de fechamento concluído e os totais zerados do novo dia, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T024
+- [x] T023 [US1] Adicionar a ação de encerrar o caixa na tela do dia, com confirmação, enviando o `diaId` exibido, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T008 e T011
+- [x] T024 [US1] Depois do encerramento, descartar o estado da tela e recarregar o dia atual com `GET /api/v1/dias/atual`, sem montar o novo dia localmente, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T023
+- [x] T025 [US1] Garantir que a tela do dia carregue o dia em andamento atual ao abrir e depois de recarregar a página, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T024
+- [x] T026 [US1] Exibir a mensagem de fechamento concluído e os totais zerados do novo dia, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T024
 
 **Checkpoint**: a História 1 está funcional e testável de forma independente. O fechamento gera o dia novo e a operação continua sem etapa extra.
 
@@ -94,15 +94,15 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 - [x] T028 [P] [US2] Teste de regressão de ponta a ponta de API que lança antes do fechamento, encerra, tenta lançar de novo, inclusive em dia inexistente, e confere que nada é gravado, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaLancamentoGuardIT.java`
 - [x] T029 [P] [US2] Teste de imutabilidade que confere que o recurso do dia não expõe rota de escrita além do encerramento e que os valores do dia encerrado não mudam depois das tentativas de escrita (a tentativa de estorno é `[condicionado HU-007]`), em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaImutabilidadeIT.java`
 - [ ] T030 [P] [US2] Teste Vitest do tratamento da mensagem de dia encerrado e de dia não encontrado e da recarga do dia atual, em `bendito-delivary-app/tests/unit/diaEncerrado.test.jsx`
-- [ ] T031 [P] [US2] Teste Playwright em computador da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/dia-encerrado-desktop.spec.js`
-- [ ] T032 [P] [US2] Teste Playwright em largura de celular da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/dia-encerrado-mobile.spec.js`
+- [x] T031 [P] [US2] Teste Playwright em computador da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/dia-encerrado-desktop.spec.js`
+- [x] T032 [P] [US2] Teste Playwright em largura de celular da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/dia-encerrado-mobile.spec.js`
 
 ### Implementação da História 2
 
-- [ ] T033 [US2] Quando as rotas das HU-003 e HU-005 existirem, integrar `DiaLancamentoGuard` às rotas de criação de venda e de saída das HU-003 e HU-005 (`POST /api/v1/dias/{diaId}/lancamentos`), em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/`, dependente de T009
+- [x] T033 [US2] Quando as rotas das HU-003 e HU-005 existirem, integrar `DiaLancamentoGuard` às rotas de criação de venda e de saída das HU-003 e HU-005 (`POST /api/v1/dias/{diaId}/lancamentos`), em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/`, dependente de T009
 - [ ] T034 [US2] Quando as rotas das HU-007 e HU-017 existirem, integrar `DiaLancamentoGuard` ao estorno da HU-007, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/`, e ao cancelamento de pedido da HU-017, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/pedido/`, dependente de T009
-- [ ] T035 [US2] Reconhecer pela mensagem fixa do contrato a resposta `422` de dia encerrado e a `404` de dia não encontrado no front-end, mostrando a mensagem e recarregando o dia atual, em `bendito-delivary-app/src/services/diaService.js` e `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T011
-- [ ] T036 [US2] Esconder ou desabilitar as ações de lançamento, estorno e cancelamento quando o dia exibido estiver encerrado, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T035
+- [x] T035 [US2] Reconhecer pela mensagem fixa do contrato a resposta `422` de dia encerrado e a `404` de dia não encontrado no front-end, mostrando a mensagem e recarregando o dia atual, em `bendito-delivary-app/src/services/diaService.js` e `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T011
+- [x] T036 [US2] Esconder ou desabilitar as ações de lançamento, estorno e cancelamento quando o dia exibido estiver encerrado, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T035
 
 **Checkpoint**: as Histórias 1 e 2 funcionam de forma independente. O dia encerrado é imutável e nenhuma tela antiga grava nele.
 
@@ -117,16 +117,16 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 ### Testes da História 3 (obrigatórios)
 
 - [x] T037 [P] [US3] Teste de ponta a ponta de API do `GET /api/v1/dias/encerrados`, cobrindo ordem do mais recente para o mais antigo, valores do fechamento, `totalLancamentos` contando todos os lançamentos, totais sem os estornados (`[condicionado HU-007]`), dia encerrado sem movimentação, lista vazia, persistência do novo dia e do dia encerrado depois de recarregar e ausência de rota de escrita, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaHistoricoIT.java`
-- [ ] T038 [P] [US3] Teste Vitest da tela de histórico mínimo, incluindo o estado sem dias encerrados e os valores do dia, em `bendito-delivary-app/tests/unit/HistoricoPage.test.jsx`
-- [ ] T039 [P] [US3] Teste Playwright em computador do dia encerrado no histórico, em `bendito-delivary-app/tests/e2e/historico-desktop.spec.js`
-- [ ] T040 [P] [US3] Teste Playwright em largura de celular do dia encerrado no histórico, em `bendito-delivary-app/tests/e2e/historico-mobile.spec.js`
+- [x] T038 [P] [US3] Teste Vitest da tela de histórico mínimo, incluindo o estado sem dias encerrados e os valores do dia, em `bendito-delivary-app/tests/unit/HistoricoPage.test.jsx`
+- [x] T039 [P] [US3] Teste Playwright em computador do dia encerrado no histórico, em `bendito-delivary-app/tests/e2e/historico-desktop.spec.js`
+- [x] T040 [P] [US3] Teste Playwright em largura de celular do dia encerrado no histórico, em `bendito-delivary-app/tests/e2e/historico-mobile.spec.js`
 
 ### Implementação da História 3
 
-- [ ] T041 [US3] Implementar `HistoricoPage` com a listagem mínima dos dias encerrados, mostrando data, hora, momento do encerramento, quantidade de lançamentos e os valores de entradas, despesas, sangrias e resultado, sem a lista de movimentações, que é da HU-010, em `bendito-delivary-app/src/pages/HistoricoPage.jsx`, dependente de T011
-- [ ] T042 [US3] Exibir o estado sem dias encerrados com mensagem própria, em `bendito-delivary-app/src/pages/HistoricoPage.jsx`, dependente de T041
-- [ ] T043 [US3] Ligar a aba de histórico à navegação do sistema, reaproveitando a estrutura da HU-001, em `bendito-delivary-app/src/App.jsx`, dependente de T041
-- [ ] T044 [US3] Deixar o dia encerrado somente leitura na interface, sem ação de lançar, alterar, estornar, cancelar ou reabrir, em `bendito-delivary-app/src/pages/HistoricoPage.jsx`, dependente de T041
+- [x] T041 [US3] Implementar `HistoricoPage` com a listagem mínima dos dias encerrados, mostrando data, hora, momento do encerramento, quantidade de lançamentos e os valores de entradas, despesas, sangrias e resultado, sem a lista de movimentações, que é da HU-010, em `bendito-delivary-app/src/pages/HistoricoPage.jsx`, dependente de T011
+- [x] T042 [US3] Exibir o estado sem dias encerrados com mensagem própria, em `bendito-delivary-app/src/pages/HistoricoPage.jsx`, dependente de T041
+- [x] T043 [US3] Ligar a aba de histórico à navegação do sistema, reaproveitando a estrutura da HU-001, em `bendito-delivary-app/src/App.jsx`, dependente de T041
+- [x] T044 [US3] Deixar o dia encerrado somente leitura na interface, sem ação de lançar, alterar, estornar, cancelar ou reabrir, em `bendito-delivary-app/src/pages/HistoricoPage.jsx`, dependente de T041
 
 **Checkpoint**: as três histórias funcionam de forma independente. O dia encerrado está no histórico, imutável e completo.
 
@@ -137,10 +137,10 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 **Meta**: fechar a entrega com a suíte completa, a documentação de versão e a validação do guia rápido.
 
 - [x] T045 [P] Registrar a funcionalidade no `CHANGELOG.md` do back-end, em `bendito-delivary-api/CHANGELOG.md`
-- [ ] T046 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
-- [ ] T047 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
+- [x] T046 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
+- [x] T047 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
 - [ ] T048 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
-- [ ] T049 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
+- [x] T049 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
 
 ---
 

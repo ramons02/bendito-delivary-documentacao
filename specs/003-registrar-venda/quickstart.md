@@ -14,7 +14,7 @@ Guia para provar, de ponta a ponta, que a venda é registrada, validada e proteg
 ## Cenário 1: registrar uma venda completa
 
 1. Chame `POST /api/v1/dias/{diaId}/lancamentos` com `tipo` `VENDA`, `valor` `32.50`, `canal` `WHATSAPP_BALCAO`, `formaPagamento` `DINHEIRO` e `descricao` `Marmita grande`. Depois da HU-004, envie também `valorRecebido` `50.00`, porque dinheiro passa a exigi-lo (ajuste da T044 da HU-004).
-2. Confira que a resposta é `201` e traz `id` e `diaId` como números, `valor` igual a `32.50`, `origem` igual a `MANUAL` e `registradoEm` com o horário do servidor.
+2. Confira que a resposta é `201` e traz `id` e `diaId` como números, `valor` igual a `32.50`, `origem` igual a `MANUAL` e `registradoEm` com o horário do servidor. Depois da HU-005, a resposta também traz `categoria` e `origemRecurso` nulos (ajuste da T025 da HU-005).
 3. Confira que a venda está gravada no dia e que o horário não veio da requisição.
 4. Abra a tela do dia e confirme que a venda aparece no topo da listagem e que os totais mudaram.
 
