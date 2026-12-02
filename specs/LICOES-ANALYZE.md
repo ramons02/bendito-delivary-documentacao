@@ -129,3 +129,38 @@ Lista dos tipos de achado que as rodadas do `analyze` já encontraram. A skill `
 - Rota nova depois de uma história transversal (sessão): a spec da rota acrescenta a linha dela no teste de rotas protegidas e põe o `401` primeiro na ordem das verificações do contrato.
 - Arquivo de navegação citado como "da irmã": confira quem o criou de fato (aqui, as specs 001 e 002) e, na posição da aba nova, considere a ordem de implementação (a aba anterior ainda pode não existir).
 - Tarefa condicionada executada por referência numa spec com pedidos de merge separados para API e app: diga qual tarefa de origem entra em cada pedido. No `tasks.md`, cite tarefa de outra spec pela descrição, porque o script acusa número que não existe na spec; o número fica no plano.
+
+## Aprendido na HU-016
+
+- Tela que troca um elemento de spec anterior (aviso de sucesso trocado por janela): liste por arquivo os testes da spec anterior, e os executados por referência por ela, que conferem o elemento ou seguem na mesma tela depois dele, e anote nas tarefas de origem.
+- Janela que devolve o foco a um botão desabilitado durante o envio: diga a ordem (reabilitar antes de abrir a janela), senão o foco não volta.
+- Caso de borda de volume (pedido com muitos itens na impressão) precisa de dado na preparação do guia rápido que o permita executar.
+- Nota acrescentada ao fim de uma linha de tarefa existente leva ponto antes, para não emendar no "dependente de T0XX".
+
+## Aprendido na HU-017
+
+- Estado derivado de outra tabela (cancelado igual à venda estornada): não grave marca própria; a ação pelo outro caminho já produz o estado, e a spec vizinha que previa "estender" o método dela é ajustada para dizer que nada muda.
+- Ação de sucesso seguida de recarga da lista: aplique a resposta da ação na linha antes da recarga e diga o que acontece se a recarga falhar.
+- Botão que abre janela de outra história: diga para onde volta o foco ao fechar a janela, no FR e na tarefa.
+- Renumerar tarefas para a ordem de execução atualiza também as referências do plano (guarda, entrega, specs vizinhas).
+
+## Aprendido na HU-018
+
+- Ao trocar o pedido de merge em que tarefas condicionadas de uma spec entram, revise todas as passagens que citam o pedido antigo, inclusive a pesquisa e o guia rápido.
+- Cenário do guia rápido de spec vizinha escrito com condição ("se a HU-X já estiver entregue"): a HU que resolve a condição reescreve o passo dizendo qual teste confere o quê.
+- Ordem alfabética definida em spec de dados: diga onde é aplicada (serviço com `Collator` ou banco com collation) e o desempate final.
+
+## Aprendido na HU-019
+
+- História cujo comportamento já é entregue por specs anteriores: abra a spec com uma tabela "parte da HU / spec dona / onde", sem rota nem migration nova.
+- Casos de borda de uma história de consolidação: diga em cada um onde é provado (tarefa desta spec ou cenário do guia rápido da spec dona).
+- Teste de tela sobre banco compartilhado entre arquivos: compare a diferença do valor antes e depois da ação, não valores absolutos.
+- Número usado como exemplo num critério precisa ser o da massa do modelo de dados, não de outro cenário.
+
+## Aprendido no lote paralelo das HU-016 a HU-019
+
+- Duas specs irmãs decidiram o mesmo ponto de modos opostos (a janela lê o pedido no servidor contra a janela recebe o item da lista): na integração vale a spec dona do componente, e a outra registra a decisão nas Clarifications como "A confirmar", com a alternativa descartada.
+- Duas specs irmãs criaram a mesma peça (exceção, constante de mensagem, campos do DTO, teste Playwright): fixe um dono pela ordem de implementação, faça a outra citar "da spec N" e acerte as contagens em cadeia (constantes 13, 14 e 15).
+- Propriedade de aviso usada por três specs na mesma página (`aoRegistrarPedido`): a primeira a ser implementada a cria; as outras a reaproveitam e citam a dona.
+- Teste de tela da irmã condicionado à HU atual (reimprimir pela lista): a HU atual não cria outro arquivo para o mesmo cenário; executa o da dona por referência no seu pedido de merge.
+- Depois do merge, textos de "reserva de migration sem uso" e "escrita em paralelo" viram ruído: o integrador os retira.

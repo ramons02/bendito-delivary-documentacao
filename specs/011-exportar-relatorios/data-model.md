@@ -47,7 +47,7 @@ Montado pelo `ExportacaoCsvMapper` a partir de leituras já especificadas, na me
 | Totais: entradas, despesas, sangrias, resultado | `IResumoDiaRepository` da HU-006, que exclui os estornados desde a HU-007 |
 | Fechamento: troco, esperado, contado, diferença | `IDetalheDiaRepository.buscarFechamento` da HU-010, sobre as colunas da HU-008 |
 | Movimentações | `ILancamentoRepository.listarPorDia(diaId)` da HU-007, na ordem dela (`registrado_em` e `id` decrescentes) |
-| Itens vendidos | leitura da relação da HU-018 |
+| Itens vendidos | `IItensVendidosService.listarPorDia(diaId)` da HU-018 |
 
 ### Bloco do resumo
 

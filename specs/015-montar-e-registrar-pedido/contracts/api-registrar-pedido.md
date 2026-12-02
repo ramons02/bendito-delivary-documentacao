@@ -86,7 +86,7 @@ Código `201`. O corpo é o pedido gravado, direto.
 | `lancamentoId` | número (Long) | A venda ligada, que aparece na listagem da HU-007 com `origem` `PEDIDO` e `descricao` `Pedido N, <cliente>` |
 | `itens` | lista | Na ordem do corpo, cada um com `itemCardapioId`, `nome` e `precoUnitario` gravados, `quantidade` e `subtotal` |
 
-A HU-017 acrescenta o estado de cancelado a este DTO quando definir a leitura dos pedidos do dia; a resposta deste registro nunca traz pedido cancelado.
+A HU-016 acrescenta a este DTO os campos `cancelado` e `canceladoEm`, que nesta resposta são sempre `false` e `null`, e a leitura de um pedido (spec 016); a HU-017 os reaproveita na lista dos pedidos do dia e no cancelamento (spec 017).
 
 ### Ordem das verificações
 
@@ -164,7 +164,7 @@ Nenhuma alteração no `core/` é necessária.
 - O número é o maior do dia mais 1, único, sem lacuna entre registros simultâneos.
 - O preço e o nome gravados em cada item não mudam depois, nem quando o cardápio muda.
 - A venda ligada segue todas as regras da venda da HU-003 e da HU-004 e entra nos totais como qualquer venda.
-- A rota não tem leitura, alteração nem exclusão: `GET`, `PUT`, `PATCH` e `DELETE` sobre `/api/v1/dias/{diaId}/pedidos` são recusados com resposta de erro (nunca `2xx`), sem efeito. A leitura dos pedidos do dia é da HU-017: se ela usar `GET` neste caminho, ajusta o passo de `GET` da T020 desta spec.
+- A rota não tem leitura, alteração nem exclusão: `GET`, `PUT`, `PATCH` e `DELETE` sobre `/api/v1/dias/{diaId}/pedidos` são recusados com resposta de erro (nunca `2xx`), sem efeito. A leitura dos pedidos do dia é da HU-017, que usa `GET` neste caminho e ajusta o passo de `GET` da T020 desta spec (spec 017, T015); depois dela, só `PUT`, `PATCH` e `DELETE` são recusados.
 
 ## Dependências
 
@@ -181,7 +181,7 @@ Nenhuma alteração no `core/` é necessária.
 - A lista mostra cada item ativo com nome e preço como botão; sem itens ativos, `Não há itens ativos. Cadastre itens na aba Cardápio.`; com busca sem resultado, `Nenhum item combina com a busca.`. A busca tem o rótulo `Buscar item` e o texto de exemplo `Digite parte do nome`.
 - O pedido atual mostra `Nome do cliente`, `Telefone com DDD (opcional)`, `Itens` (com `Toque em um item do cardápio para adicionar.` quando vazio), cada linha com `<preço> cada`, `Diminuir <nome>`, `Quantidade de <nome>`, `Aumentar <nome>` (desabilitado em 999), o subtotal e `Remover`, a linha `Total do pedido`, `Canal de venda`, `Forma de pagamento`, o `BlocoTroco` em dinheiro, `Observação (opcional)`, `Limpar pedido` e `Registrar pedido`.
 - Antes de enviar, a tela mostra de uma vez, junto de cada campo, as mensagens sem o prefixo: `Informe o nome do cliente.`, `Informe o telefone com DDD, 10 ou 11 números.`, `Adicione ao menos um item ao pedido.`, `Escolha o canal de venda.`, `Escolha a forma de pagamento.`, `Informe quanto o cliente entregou, em reais.`, `Informe um valor recebido válido, em reais.`, `Use no máximo duas casas decimais.`, `O valor recebido deve ser de no máximo R$ 99.999,99.`, `O valor recebido é menor que o total do pedido.` e, junto do total, `O total do pedido deve ser de no máximo R$ 99.999,99.`. Os campos `Nome do cliente` e `Observação (opcional)` limitam a digitação a 60 e 100 caracteres.
-- Em sucesso (`201`): limpa o pedido, os campos, as mensagens e a busca, e mostra `Pedido N registrado.` em `role="status"`, que some ao tocar no próximo item, ao enviar de novo ou em `Limpar pedido`.
+- Em sucesso (`201`): limpa o pedido, os campos, as mensagens e a busca, e mostra `Pedido N registrado.` em `role="status"`, que some ao tocar no próximo item, ao enviar de novo ou em `Limpar pedido`. Com a HU-016 (spec 016, T026), o aviso é retirado e a janela do pedido com o cupom abre no lugar dele.
 - Em `400`: mostra a mensagem sem o prefixo junto do campo indicado e mantém tudo. `[total]` aparece junto do total. Com `[itens] Um item escolhido não está mais disponível no cardápio.`, a tela também recarrega o cardápio e tira as linhas cujo item não está mais entre os ativos.
 - Em `422` com `PRECO_ALTERADO`: mostra a mensagem em `role="alert"` acima de `Registrar pedido`, recarrega o cardápio, atualiza o preço das linhas e o total, e mantém o restante. Linhas cujo item saiu do cardápio também são retiradas.
 - Em `422` com `DIA_ENCERRADO` ou `404` com `DIA_NAO_ENCONTRADO`: mostra a mensagem em `role="alert"` acima de `Registrar pedido` e pede o dia atual de novo, mantendo o pedido montado; o próximo envio usa o `diaId` novo.

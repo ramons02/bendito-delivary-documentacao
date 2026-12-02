@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { brl, dataHora, imprimir } from '../utils.js'
+import { brl, dataEHora, dataHora, imprimir } from '../utils.js'
 import AvisoWhatsApp from './AvisoWhatsApp.jsx'
 
 function Cupom({ pedido }) {
@@ -11,7 +11,7 @@ function Cupom({ pedido }) {
       </header>
       <div className="cupom-linha-forte">
         <span>Pedido {pedido.numero}</span>
-        <span>{dataHora(pedido.criadoEm)}</span>
+        <span>{dataEHora(pedido.criadoEm)}</span>
       </div>
       {pedido.cancelado && <p className="cupom-cancelado">Pedido cancelado</p>}
       <p className="cupom-cliente">
@@ -24,7 +24,7 @@ function Cupom({ pedido }) {
               {i.qtd} x {i.nome}
             </span>
             <span>{brl(i.preco * i.qtd)}</span>
-            {i.qtd > 1 && <span className="cupom-item-unit">{brl(i.preco)} cada</span>}
+            <span className="cupom-item-unit">{brl(i.preco)} cada</span>
           </li>
         ))}
       </ul>

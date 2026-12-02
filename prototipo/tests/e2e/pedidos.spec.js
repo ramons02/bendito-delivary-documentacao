@@ -310,6 +310,17 @@ test.describe('Cupom e comanda da cozinha', () => {
     await expect(c).toContainText('Feito no dia, feito com amor!')
   })
 
+  test('o cupom traz a data e a hora completas e o preço unitário em toda linha', async ({ page }) => {
+    await pedidoComTudo(page)
+    const c = cupom(page).locator('article.cupom:not(.comanda)')
+    await expect(c.locator('.cupom-linha-forte')).toContainText(/Pedido 1\d{2}\/\d{2}\/\d{4} às \d{2}:\d{2}$/)
+    await expect(c.locator('.cupom-linha-forte')).not.toContainText(',')
+    const linhas = c.locator('.cupom-itens li')
+    await expect(linhas).toHaveCount(2)
+    await expect(linhas.nth(0).locator('.cupom-item-unit')).toHaveText(`${brl(28)} cada`)
+    await expect(linhas.nth(1).locator('.cupom-item-unit')).toHaveText(`${brl(8)} cada`)
+  })
+
   test('a comanda da cozinha mostra o necessário e nenhum preço nem forma de pagamento', async ({ page }) => {
     await pedidoComTudo(page)
     await cupom(page).getByRole('tab', { name: 'Comanda da cozinha' }).click()
