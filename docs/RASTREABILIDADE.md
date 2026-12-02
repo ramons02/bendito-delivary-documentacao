@@ -38,7 +38,7 @@ HU-006 Painel de resumo do dia
 
 HU-007 Listar e estornar movimentações
 * Tela: Vendas do dia
-* Componentes: `ListaMovimentos.jsx`, `App.jsx` (função de estornar)
+* Componentes: `ListaMovimentos.jsx`, `App.jsx` (função de estornar), `utils.js` (data e hora do estorno)
 * Validação: Em validação
 
 HU-008 Fechar o caixa do dia com conferência cega
@@ -53,7 +53,7 @@ HU-009 Histórico de dias encerrados
 
 HU-010 Consulta detalhada de fechamento
 * Tela: Histórico, janela de detalhe
-* Componentes: `Detalhe.jsx`, `ListaMovimentos.jsx`
+* Componentes: `Detalhe.jsx`, `ListaMovimentos.jsx`, `utils.js` (singular e plural da contagem de itens)
 * Validação: Em validação
 
 HU-011 Exportar relatórios

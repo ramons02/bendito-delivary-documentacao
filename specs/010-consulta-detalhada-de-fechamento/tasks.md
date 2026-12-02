@@ -123,7 +123,7 @@ Nenhum módulo novo: o detalhe entra em `business/dia`. Nenhuma migration.
 - [ ] T034 Rodar a suíte completa dos dois repositórios: unitários, ponta a ponta de API, Vitest e Playwright nas duas larguras
 - [ ] T035 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
 - [ ] T036 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
-- [ ] T037 [P] Conferir que os testes Playwright do protótipo `prototipo/tests/e2e/fechamento-e-historico.spec.js` e `redacao.spec.js` continuam passando, sem alteração do protótipo, no repositório de documentação
+- [ ] T037 [P] Conferir que os testes Playwright do protótipo `prototipo/tests/e2e/fechamento-e-historico.spec.js` e `redacao.spec.js` continuam passando no repositório de documentação (o protótipo foi alinhado ao estorno com data e hora e ao singular `1 item` por decisão do responsável em 01/12/2026)
 
 ---
 
