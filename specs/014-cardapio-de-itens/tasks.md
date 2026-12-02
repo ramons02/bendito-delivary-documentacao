@@ -13,6 +13,7 @@
 - **[P]**: pode rodar em paralelo, em arquivos diferentes e sem dependência de tarefa incompleta.
 - **[Story]**: história de usuário à qual a tarefa pertence: US1, US2 ou US3.
 - **[condicionado HU-015]**: a tarefa só é executada quando a HU-015 entregar a montagem do pedido, no pedido de merge dela, que a cita por referência.
+- A HU-023 acrescenta à `CardapioPage` a seção `Cardápio para enviar`, cuja prévia repete o nome e o preço dos itens ativos: os testes de tela desta especificação buscam os itens dentro da lista `Itens do cardápio`, ajuste feito pela tarefa da spec 023 que corrige as buscas dos testes da spec 014.
 - As rotas desta especificação nascem protegidas pela sessão da HU-013: os testes de API usam a sessão da base de testes dela e as linhas do cardápio entram no `RotasProtegidasIT` (T056 a T058).
 
 ## Convenções de caminho

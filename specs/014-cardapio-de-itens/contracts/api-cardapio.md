@@ -27,7 +27,7 @@ Este contrato substitui o do módulo existente: o caminho `/api/itens-cardapio` 
 `GET /api/v1/itens-cardapio`
 `GET /api/v1/itens-cardapio?inativos=true`
 
-Sem parâmetro ou com `inativos=false`: só os itens ativos, usada pela montagem de pedidos (HU-015) e pelo texto do cardápio (HU-023). Com `inativos=true`: todos os itens, usada pela aba Cardápio. Código `200`, corpo com a lista direta, em ordem de `id`. Cardápio vazio: `[]`. O parâmetro é lido como texto; outro valor responde `400` com `[inativos] Informe true ou false.`.
+Sem parâmetro ou com `inativos=false`: só os itens ativos, usada pela montagem de pedidos (HU-015). Com `inativos=true`: todos os itens, usada pela aba Cardápio e, filtrada na tela, pelo texto do cardápio (HU-023). Código `200`, corpo com a lista direta, em ordem de `id`. Cardápio vazio: `[]`. O parâmetro é lido como texto; outro valor responde `400` com `[inativos] Informe true ou false.`.
 
 ## Consulta de um item
 

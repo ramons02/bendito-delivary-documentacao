@@ -68,4 +68,4 @@ Inativar um item inativo e reativar um item ativo não mudam nada e respondem `2
 ## Relação com outras histórias
 
 - HU-015: o pedido grava nome e preço de cada item no registro. A edição e a inativação de um item não tocam nenhuma tabela de pedido.
-- HU-023: lê a relação de itens ativos (`GET /api/v1/itens-cardapio`).
+- HU-023: usa a lista de todos os itens que a aba já leu (`GET /api/v1/itens-cardapio?inativos=true`) e filtra os ativos na tela.
