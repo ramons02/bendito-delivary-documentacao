@@ -68,3 +68,12 @@ Os comandos exatos de execução são os dos repositórios de código, conforme 
 - Tela: Playwright em computador e em largura de celular, para cada fluxo afetado.
 
 Este guia não substitui a suíte do repositório. A suíte é a prova exigida pelo Artigo XI.
+
+## Resultado da execução
+
+Executado em 02/12/2026 sobre a `main`, com a API e o app rodando localmente sobre um PostgreSQL novo, com as migrations até a V8. A tela foi conferida no navegador em largura de computador (1280) e de celular (390).
+
+- Cenários de API (1, 2, 3 e 5): 6 verificações, todas aprovadas. O primeiro acesso criou o dia com a data de hoje, as chamadas repetidas trouxeram o mesmo `id` e o mesmo `horaInicio` e o banco ficou com um único dia.
+- Cenários de tela (1, 3, 4, 5 e 6): 7 verificações em cada largura, todas aprovadas. O lançamento continuou no dia depois de recarregar a página e de abrir um navegador novo.
+- Cenários 5 e 6 com dia iniciado ontem: o dia em andamento foi preparado direto no banco com `dataInicio` de ontem, e o aviso, o topo com a data real e os lançamentos de venda e de saída pela tela foram aprovados.
+- Proteção da rota por sessão de administrador: não executada, depende da HU-013.

@@ -158,7 +158,7 @@ Nenhum módulo novo: a saída entra em `business/lancamento`.
 - [x] T050 [P] Registrar a funcionalidade no `CHANGELOG.md` do back-end, em `bendito-delivary-api/CHANGELOG.md`
 - [x] T051 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
 - [x] T052 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
-- [ ] T053 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
+- [x] T053 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
 - [x] T054 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
 - [x] T055 [P] Ao especificar a HU-006, a HU-007 e a HU-015, partir do contrato desta história: `categoria` e `origemRecurso` para os totais, a listagem e o estorno da saída, e a venda automática do pedido, que não usa `categoria` nem `origemRecurso`
 

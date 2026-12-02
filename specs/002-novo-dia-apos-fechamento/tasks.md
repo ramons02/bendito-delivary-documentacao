@@ -139,7 +139,7 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 - [x] T045 [P] Registrar a funcionalidade no `CHANGELOG.md` do back-end, em `bendito-delivary-api/CHANGELOG.md`
 - [x] T046 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
 - [x] T047 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
-- [ ] T048 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
+- [x] T048 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
 - [x] T049 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
 
 ---

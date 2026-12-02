@@ -134,7 +134,7 @@ O módulo `lancamento` segue o padrão real do módulo `cardapio`: `LancamentoMo
 - [x] T043 [P] Registrar a funcionalidade no `CHANGELOG.md` do back-end, em `bendito-delivary-api/CHANGELOG.md`
 - [x] T044 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
 - [x] T045 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
-- [ ] T046 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
+- [x] T046 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
 - [x] T047 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
 - [x] T048 [P] Ao especificar a HU-004 e a HU-015, partir das extensões previstas no contrato desta história: valor recebido (obrigatório em dinheiro, pela HU-004) e venda com origem `PEDIDO` por dentro do back-end
 
