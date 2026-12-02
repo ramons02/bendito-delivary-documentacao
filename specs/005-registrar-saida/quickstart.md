@@ -185,3 +185,13 @@ Os comandos exatos de execução são os dos repositórios de código, conforme 
 - Tela: Playwright em computador e em largura de celular, para cada fluxo afetado.
 
 Este guia não substitui a suíte do repositório. A suíte é a prova exigida pelo Artigo XI.
+
+## Resultado da execução
+
+Executado em 02/12/2026 sobre a `main` com as HU-001 a HU-007, com a API e o app rodando localmente sobre um PostgreSQL novo, com as migrations até a V8. A tela foi conferida no navegador em largura de computador (1280) e de celular (390). Como o painel (HU-006) e a listagem (HU-007) já estão entregues, os passos que falam em tela do dia, painel ou listagem foram conferidos na própria tela.
+
+- Cenários de API e de banco (1 a 7, 14, 15, 16, 17, 18 e 19): 70 verificações, todas aprovadas. No cenário 15, as três rodadas de saída e encerramento disparados ao mesmo tempo terminaram com a saída antes do fechamento, contada nos valores do dia encerrado, um dos dois desfechos aceitos, e nenhuma saída ficou gravada depois do encerramento. No cenário 18, o banco recusou as 13 inserções diretas inválidas e aceitou a inserção válida de controle.
+- Cenários de tela (1, 2, 8 a 13 e 16): 20 verificações em cada largura, todas aprovadas.
+- Cenário 17, persistência: a saída registrada continuou no dia e na listagem depois de reiniciar a API sobre o mesmo banco e recarregar a tela. `PUT`, `PATCH` e `DELETE` foram recusados sem alterar a saída.
+- Cenário 16: o dia de data anterior foi preparado mudando a data de início do dia direto no banco. O aviso da HU-001 apareceu e a saída foi aceita.
+- Sessão de administrador: não executada, depende da HU-013. As chamadas foram feitas sem sessão, porque as rotas ainda não são protegidas.

@@ -176,3 +176,14 @@ Os comandos exatos de execução são os dos repositórios de código, conforme 
 - Tela: Playwright em computador e em largura de celular, para cada fluxo afetado.
 
 Este guia não substitui a suíte do repositório. A suíte é a prova exigida pelo Artigo XI.
+
+## Resultado da execução
+
+Executado em 02/12/2026 sobre a `main` com as HU-001 a HU-007, com a API e o app rodando localmente sobre um PostgreSQL novo, com as migrations até a V8. A tela foi conferida no navegador em largura de computador (1280) e de celular (390).
+
+- Cenários de API e de banco (1 a 9, 14 e 15): 29 verificações, todas aprovadas. No cenário 8, 2296 leituras do resumo feitas durante vendas e saídas em paralelo vieram todas coerentes. No cenário 9, o catálogo do PostgreSQL mostra `idx_lancamento_dia` sobre `dia_id`.
+- Cenários de tela (1, 2, 10 a 16): 25 verificações em cada largura, todas aprovadas. No cenário 12, a resposta atrasada do primeiro pedido de resumo chegou depois da do segundo e não sobrepôs os valores.
+- Cenário 13, estorno recalcula o painel: executado em 02/12/2026 junto do guia rápido da HU-007 e executado de novo nesta rodada, aprovado na tela e pela API.
+- Cenário 1, passo 5: o dia de data anterior foi preparado mudando a data de início do dia direto no banco. Os totais apareceram junto do aviso da HU-001.
+- Cenário 10, passo 5: não executado, depende da HU-015 e da HU-017.
+- Sessão de administrador: não executada, depende da HU-013. As chamadas foram feitas sem sessão, porque as rotas ainda não são protegidas.

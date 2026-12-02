@@ -122,3 +122,12 @@ Os comandos exatos de execução são os dos repositórios de código, conforme 
 - Tela: Playwright em computador e em largura de celular, para cada fluxo afetado.
 
 Este guia não substitui a suíte do repositório. A suíte é a prova exigida pelo Artigo XI.
+
+## Resultado da execução
+
+Executado em 02/12/2026 sobre a `main` com as HU-001 a HU-007, com a API e o app rodando localmente sobre um PostgreSQL novo, com as migrations até a V8. A tela foi conferida no navegador em largura de computador (1280) e de celular (390).
+
+- Cenários de API (1, 2, 3, 4, 10, 11 e 12): 25 verificações, todas aprovadas. No cenário 11, o encerramento entrou antes e a venda foi recusada como dia encerrado, sem nenhuma venda gravada depois do fechamento, um dos dois desfechos aceitos. No cenário 12, o dia foi levado a uma data anterior direto no banco, e a venda foi aceita com `iniciadoEmDataAnterior` verdadeiro.
+- Cenários de tela (1, 3, 5, 6, 7, 8 e 9): 9 verificações em cada largura, todas aprovadas. No cenário 8, a tela limita a descrição a 80 caracteres no próprio campo, então a recusa do servidor foi provocada pela interceptação da resposta; a recusa real com 81 caracteres foi conferida pela API no cenário 4.
+- Sessão de administrador: não executado, depende da HU-013.
+- Achado fora do guia: um corpo de requisição malformado, como JSON quebrado, texto que não é JSON ou um campo com tipo errado (por exemplo `diaId` com texto ou `valor` como objeto), recebe `500` com `Erro interno. Tente novamente em instantes.` em vez de uma recusa `400`. O `diaId` inválido no caminho, que é o que o cenário 10 pede, responde `404` com `Dia não encontrado.` como esperado. O achado foi levado ao responsável e não muda este guia.
