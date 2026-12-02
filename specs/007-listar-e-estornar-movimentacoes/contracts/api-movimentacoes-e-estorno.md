@@ -197,7 +197,7 @@ São duas mensagens novas no back-end. Nenhuma alteração no `core/` é necess�
 - HU-003, HU-004 e HU-005: o lançamento, o `LancamentoDTO`, os campos lidos e a constante `MensagensLancamento`.
 - HU-006: a regra de formato do identificador, o índice por `dia_id` (V7) e a consulta do resumo, que passa a excluir os estornados.
 - HU-013: a autenticação do administrador.
-- HU-017: estende o estorno para cancelar o pedido quando a venda estornada tem origem `PEDIDO`.
+- HU-017: o pedido cuja venda é estornada fica cancelado, porque o cancelado é derivado de `estornado_em`; o cancelamento de pedido chama este estorno, que não muda.
 
 ## Contrato do front-end
 

@@ -51,7 +51,7 @@ Observação sobre a recarga do dia atual: o painel da HU-006 (T028 dela) e a li
 
 Observação sobre a aba de vendas do dia: como na HU-006, a navegação de topo; sair para Pedidos e voltar conta como volta, e trocar entre venda e saída dentro da tela não conta.
 
-Observação sobre pedidos: a venda de um pedido (HU-015) aparece na listagem como as demais. O cancelamento de pedido e o cancelamento do pedido quando a venda dele é estornada pela listagem (Artigo VIII) são da HU-017, que estende o `estornar` e pede a listagem de novo depois de cancelar.
+Observação sobre pedidos: a venda de um pedido (HU-015) aparece na listagem como as demais. O cancelamento de pedido e o cancelamento do pedido quando a venda dele é estornada pela listagem (Artigo VIII) são da HU-017. Ela deriva o cancelado do `estornado_em` da venda ligada e cancela chamando este `estornar`, que não muda; o painel e a listagem refletem o cancelamento ao voltar à aba de vendas do dia (spec 017).
 
 Observação sobre a entrega: o primeiro pedido de merge leva a Preparação e a História 1, com a coluna, a listagem e a tela da listagem, e executa os cenários 1 a 8 do guia rápido. O segundo leva a História 2, com a rota e a tela do estorno, a exclusão dos estornados nos totais e as tarefas condicionadas das HU-002 e HU-006, e executa os cenários 9 a 16 e o cenário 13 da HU-006. No primeiro pedido nenhuma rota grava `estornado_em`, então os totais continuam certos sem o filtro; os testes da listagem que precisam de uma movimentação estornada a gravam direto no banco.
 

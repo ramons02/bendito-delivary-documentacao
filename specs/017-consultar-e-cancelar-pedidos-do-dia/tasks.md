@@ -1,0 +1,215 @@
+# Tarefas: Consultar e cancelar pedidos do dia
+
+**Entrada**: Documentos de desenho em `/specs/017-consultar-e-cancelar-pedidos-do-dia/`
+**Pré-requisitos**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/)
+**Dependência de história**: as HU-001 a HU-007, a HU-013, a HU-014, a HU-015 e a HU-016 implementadas. A HU-002 entrega a `DiaLancamentoGuard`, o `IDiaRepository.buscarPorId` e as mensagens de dia; a HU-007 o `IdRotaFormato`, o `estornado_em` e o `ILancamentoService.estornar`; a HU-013 a sessão, o `http.js` e o `RotasProtegidasIT`; a HU-015 o pedido, o `PedidoDTO`, o `PedidoMapper`, o `IPedidoRepository`, a `MensagensPedido`, o `PedidoController`, o `PedidoService`, a `PedidosPage` e o `pedidoService`; a HU-016 a janela do pedido (`JanelaPedido`, nome provisório que segue a spec 016) e o estado da `PedidosPage` que diz qual pedido está aberto nela.
+
+**Testes**: Obrigatórios pelo Artigo XI da constituição, no mesmo pedido de merge do código que cobrem.
+
+**Organização**: as tarefas são agrupadas por história de usuário.
+
+## Formato: `[ID] [P?] [Story] Descrição`
+
+- **[P]**: pode rodar em paralelo, em arquivos diferentes e sem dependência de tarefa incompleta.
+- **[Story]**: história de usuário à qual a tarefa pertence: US1 a US4.
+- **[condicionado HU-021]**: a tarefa só é executada quando a HU-021 entregar as mensagens da janela do pedido. Dono único: esta história. Entra no pedido de merge do app da HU-021.
+
+## Convenções de caminho
+
+- Back-end: `bendito-delivary-api/`, pacote `br.com.beneditofogao`, padrão `core/` mais `business/` do Artigo XII.
+- Front-end: `bendito-delivary-app/`.
+
+---
+
+## Fase 1: Preparação do back-end
+
+**Meta**: DTO com a situação, mensagens e leituras do repositório, sem migration e sem alterar o `core/`.
+
+- [ ] T001 [P] Acrescentar ao `PedidoDTO` os campos `cancelado` (booleano) e `canceladoEm` (data e hora com fuso, ou nulo), criar `PedidosDiaDTO` (`diaId` `Long`, `estado` texto, `itens` lista de `PedidoDTO`) e fazer o `PedidoMapper` preencher a situação a partir do `estornado_em` da venda ligada (`cancelado` igual a não nulo, `canceladoEm` igual a ele), em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/pedido/PedidoDTO.java`, `PedidosDiaDTO.java` e `PedidoMapper.java`
+- [ ] T002 [P] Acrescentar a `MensagensPedido` as constantes `Pedido não encontrado.` e `Este pedido já foi cancelado.`, que passa a ter 15, e criar `PedidoNaoEncontradoException`, subclasse de `EntidadeNaoEncontradaException` que sobrescreve `getMessage()` com `Pedido não encontrado.`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/pedido/MensagensPedido.java` e `PedidoNaoEncontradoException.java`
+- [ ] T003 [P] Ajustar o teste das mensagens da spec 015 para conferir, texto a texto, as 15 constantes de `MensagensPedido`, inclusive as duas novas, contra as tabelas dos contratos das specs 015 e 017, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/pedido/MensagensPedidoTest.java`, dependente de T002
+- [ ] T004 Acrescentar a `IPedidoRepository` e `PedidoRepositoryImpl`, com SQL explícito, `listarPorDia(diaId)` (junção com `lancamento` por `lancamento_id`, trazendo `valor`, `canal`, `forma_pagamento`, `valor_recebido`, `troco` e `estornado_em`, em ordem de `registrado_em` decrescente e `numero` decrescente), `listarItensPorPedidos(ids)` (`pedido_id = ANY(?)`, ordem `pedido_id` e `posicao`, lista vazia sem consulta quando `ids` é vazio) e `buscarNoDia(diaId, pedidoId)` (mesma junção, `WHERE p.id = ? AND p.dia_id = ?`, vazio quando não acha), e passar o `buscarPorId` da spec 015 a ler também `estornado_em`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/pedido/IPedidoRepository.java` e `PedidoRepositoryImpl.java`, dependente de T001
+
+**Checkpoint**: DTO, mensagens e leituras prontos. Ainda não há rota nova.
+
+---
+
+## Fase 2: História 1 no back-end, ver os pedidos do dia (Prioridade: P1)
+
+**Meta**: a rota de leitura da lista.
+
+**Teste independente**: passos `API` do cenário 1 e do passo 3 do cenário 8 do guia rápido, e o passo 1 do cenário 9 para a lista.
+
+### Testes da História 1 (obrigatórios)
+
+- [ ] T005 [P] [US1] Teste unitário de `PedidoService.listar` com dependências simuladas: `diaId` `abc`, `+17`, `-1`, espaço nas pontas, dígito de outro alfabeto e `99999999999999999999` com `Dia não encontrado.` sem chamar o repositório do pedido; dia inexistente igual; `017` como o dia `17`; dia encerrado devolvido com `estado` `ENCERRADO`; dia sem pedidos com `itens` vazio e sem chamar `listarItensPorPedidos`; itens de cada pedido na ordem da posição; `cancelado` e `canceladoEm` vindos do `estornado_em`, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/pedido/PedidoListagemServiceTest.java`
+- [ ] T006 [P] [US1] Teste de ponta a ponta de API do `GET /api/v1/dias/{diaId}/pedidos` com PostgreSQL real: três pedidos registrados pela rota da spec 015 devolvidos do mais recente para o mais antigo com todos os campos do contrato, `cancelado` `false` e `canceladoEm` `null`; dois pedidos com o mesmo `registrado_em` (ajustado direto no banco) pelo número maior primeiro; um pedido com a venda estornada direto no banco devolvido com `cancelado` `true` e `canceladoEm` igual ao `estornado_em`; dia sem pedidos com `itens` vazio; pedidos de outro dia fora; dia encerrado com `200` e `estado` `ENCERRADO`; `404` com `Dia não encontrado.` para `abc`, `+17`, `-1`, `99999999999999999999` e inexistente; `017` igual a `17`; nenhum dia, pedido nem lançamento alterado depois das leituras, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/pedido/PedidoListagemIT.java`
+
+### Implementação da História 1
+
+- [ ] T007 [US1] Acrescentar a `IPedidoService` e `PedidoService` o `listar(diaId)`, ponto de entrada com transação somente de leitura e `REPEATABLE_READ` aberta nele: conferir o `diaId` pelo `IdRotaFormato` e ler o dia pelo `IDiaRepository.buscarPorId` sem trava (nova dependência por construtor), lançando `EntidadeNaoEncontradaException` com a mensagem de dia não encontrado da HU-002; chamar `listarPorDia` e `listarItensPorPedidos`; devolver o `PedidosDiaDTO` pelo `PedidoMapper`. Acrescentar ao `PedidoController` o `@GetMapping` em `/api/v1/dias/{diaId}/pedidos`, com `diaId` como `String` e resposta `200` com o DTO direto, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/pedido/IPedidoService.java`, `PedidoService.java` e `PedidoController.java`, dependente de T004
+
+**Checkpoint**: a lista é lida pela API.
+
+---
+
+## Fase 3: Histórias 2 e 3 no back-end, cancelar o pedido e estorno pela listagem (Prioridade: P1 e P2)
+
+**Meta**: a rota de cancelamento e a prova de que o estorno pela listagem cancela o pedido.
+
+**Teste independente**: cenários 9, 10 e 11 e os passos `API` dos cenários 4, 6, 7 e 8 do guia rápido.
+
+### Testes das Histórias 2 e 3 (obrigatórios)
+
+- [ ] T008 [P] [US2] Teste de ponta a ponta de API do `POST /api/v1/dias/{diaId}/pedidos/{pedidoId}/cancelamento`: `200` com o pedido no formato do contrato, `cancelado` `true` e `canceladoEm` igual ao `estornado_em` gravado na venda ligada; corpo enviado ignorado; `pedido`, `item_pedido` e os demais campos da venda iguais antes e depois; `GET /api/v1/dias/{diaId}/resumo` sem o valor do pedido e `GET /api/v1/dias/{diaId}/lancamentos` com a venda `estornado` `true`; o próximo pedido registrado recebe o maior número mais 1; segundo cancelamento com `422` `Este pedido já foi cancelado.` sem mudar `estornado_em`; `diaId` inválido ou inexistente com `404` `Dia não encontrado.`; dia encerrado com `422` e a mensagem de dia encerrado, inclusive com `pedidoId` inexistente (ordem do contrato), sem gravar nada (integração da guarda ao cancelamento, a tarefa de integrar a guarda ao cancelamento de pedido da spec 002, por referência); `pedidoId` `abc`, `+3`, `-1`, `99999999999999999999`, inexistente e de outro dia com `404` `Pedido não encontrado.`; zeros à esquerda aceitos; `PUT`, `PATCH` e `DELETE` em `/pedidos` e `GET`, `PUT`, `PATCH` e `DELETE` em `/cancelamento` com resposta de erro, nunca `2xx`, sem gravar nada, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/pedido/PedidoCancelamentoIT.java`
+- [ ] T009 [P] [US2] Teste unitário de `PedidoService.cancelar` com dependências simuladas, conferindo a ordem (formato e existência do dia sem chamar a guarda; guarda sem ler o pedido; formato do `pedidoId` e `buscarNoDia` com `PedidoNaoEncontradoException`; já cancelado com `BusinessException` `Este pedido já foi cancelado.` sem chamar o `estornar`), a chamada a `ILancamentoService.estornar(diaId, lancamentoId)` com o `lancamentoId` do pedido, a nova leitura do pedido depois do estorno e o DTO devolvido com `cancelado` `true`, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/pedido/PedidoCancelamentoServiceTest.java`
+- [ ] T010 [P] [US2] Teste de ponta a ponta de API da concorrência: dois cancelamentos simultâneos do mesmo pedido terminam com um `200` e um `422` `Este pedido já foi cancelado.` e um único `estornado_em`; cancelamento pela lista e estorno pela listagem da mesma venda ao mesmo tempo terminam com um gravado e o outro recusado com a mensagem do próprio caminho; cancelamento e fechamento do caixa ao mesmo tempo terminam com o cancelamento antes do fechamento (dia fechado sem o valor do pedido) ou recusado com `422`, nunca pela metade, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/pedido/PedidoCancelamentoConcorrenciaIT.java`
+- [ ] T011 [P] [US3] Teste de ponta a ponta de API do cenário 7 do guia rápido: estornar pela rota da HU-007 a venda de um pedido deixa o pedido com `cancelado` `true` na lista e `canceladoEm` igual ao `estornadoEm`; cancelar esse pedido responde `422` `Este pedido já foi cancelado.`; estornar pela HU-007 a venda de um pedido cancelado pela lista responde `422` `Esta movimentação já foi estornada.`; o estorno de uma venda manual não muda nenhum pedido, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/pedido/PedidoEstornoPelaListagemIT.java`
+
+### Implementação das Histórias 2 e 3
+
+- [ ] T012 [US2] Acrescentar a `IPedidoService` e `PedidoService` o `cancelar(diaId, pedidoId)`, ponto de entrada com `@Transactional`, na ordem do contrato: conferir o `diaId` pelo `IdRotaFormato` e a existência do dia por `buscarPorId`; chamar a `DiaLancamentoGuard` (a tarefa de integrar a guarda ao cancelamento de pedido da spec 002, por referência); conferir o `pedidoId` pelo `IdRotaFormato` e ler por `buscarNoDia`, lançando `PedidoNaoEncontradoException`; recusar o pedido com `estornado_em` preenchido com `BusinessException` e `Este pedido já foi cancelado.`; chamar `ILancamentoService.estornar(diaId, String.valueOf(lancamentoId))`, que participa da mesma transação; ler o pedido de novo e devolver o `PedidoDTO` pelo mapper, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/pedido/IPedidoService.java` e `PedidoService.java`, dependente de T002, T004 e T007
+- [ ] T013 [US2] Acrescentar ao `PedidoController` o `@PostMapping` em `/api/v1/dias/{diaId}/pedidos/{pedidoId}/cancelamento`, sem corpo, com `diaId` e `pedidoId` como `String` e resposta `200` com o `PedidoDTO` direto, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/pedido/PedidoController.java`, dependente de T012
+
+**Checkpoint**: o pedido é cancelado pela API, e o estorno pela listagem o cancela.
+
+---
+
+## Fase 3B: Polimento do back-end e specs vizinhas
+
+- [ ] T014 Acrescentar à tabela de rotas do `RotasProtegidasIT` da HU-013 as linhas de `GET /api/v1/dias/{diaId}/pedidos` e de `POST /api/v1/dias/{diaId}/pedidos/{pedidoId}/cancelamento`, com o `401` antes da conferência do dia e do pedido e sem gravar nada, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/sessao/RotasProtegidasIT.java`, dependente de T007 e T013
+- [ ] T015 Ajustar os testes da spec 015 que esta história muda, sem mudar o que verificam além disso: no teste de recusas do registro, o passo de `GET` em `/api/v1/dias/{diaId}/pedidos` passa a esperar `200` com a lista, e `PUT`, `PATCH` e `DELETE` continuam recusados; no teste de ponta a ponta do registro, a resposta passa a trazer `cancelado` `false` e `canceladoEm` `null`; no teste unitário do serviço do pedido, o construtor recebe o simulado do `IDiaRepository` e o DTO esperado traz os dois campos. Depois, rodar a suíte completa da API e conferir por busca que as mensagens novas não têm emoji, travessão nem código de história (Artigo IV), em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/pedido/PedidoRecusasIT.java`, `PedidoControllerIT.java` e `PedidoServiceTest.java`, dependente de T001, T007 e T013
+
+**Checkpoint**: fim do primeiro pedido de merge (API).
+
+---
+
+## Fase 4: Preparação do front-end
+
+**Meta**: textos, regras puras da linha e o serviço das duas rotas, testados sem tela.
+
+- [ ] T016 [P] Teste Vitest de `utils/listaPedidos.js`: `quantidadeItens` (soma das `quantidade`), `textoLinhaPedido` (`12:35 · 1 item · PIX`, `12:35 · 3 itens · Dinheiro`, horário recortado do texto de `registradoEm` sem depender do fuso do dispositivo, forma pelo nome mostrado de `constants/venda.js`) e `botoesDaLinha` (`Reimprimir` sempre; `Cancelar pedido` só com `cancelado` falso e `estado` `EM_ANDAMENTO`; nenhum `Cancelar pedido` em cancelado nem em dia encerrado), em `bendito-delivary-app/tests/unit/listaPedidos.test.js`
+- [ ] T017 [P] Teste Vitest de `pedidoService.listar` e `pedidoService.cancelar`: rotas e método chamados, cancelamento sem corpo, `{ diaId, estado, itens }` e o pedido devolvidos no sucesso, e a falha com o status e a mensagem em `404` de dia, `404` de pedido, `422` de dia encerrado, `422` de já cancelado, `500` e falha de rede, em `bendito-delivary-app/tests/unit/pedidoServiceLista.test.js`
+- [ ] T018 Criar as constantes `Pedidos de hoje`, `Pedido`, `item`, `itens`, `Cancelado`, `Reimprimir`, `WhatsApp`, `Cancelar pedido`, `Confirmar cancelamento`, `Voltar`, `Ainda não houve pedidos hoje.`, `Carregando os pedidos do dia.`, `Não foi possível atualizar os pedidos.`, `Tentar de novo` e `Não foi possível cancelar o pedido.`, e as funções puras de T016, em `bendito-delivary-app/src/constants/listaPedidos.js` e `bendito-delivary-app/src/utils/listaPedidos.js`
+- [ ] T019 Acrescentar ao `pedidoService` o `listar(diaId)` e o `cancelar(diaId, pedidoId)`, sobre o `http.js` da HU-013, sem mudar o `registrarPedido`, em `bendito-delivary-app/src/services/pedidoService.js`
+
+---
+
+## Fase 5: História 1, ver os pedidos do dia (Prioridade: P1)
+
+**Meta**: a seção `Pedidos de hoje` na aba `Pedidos`, sempre atualizada.
+
+**Teste independente**: cenários 1, 2 e os passos 1, 2 e 4 do cenário 12 do guia rápido.
+
+### Testes da História 1 (obrigatórios)
+
+- [ ] T020 [P] [US1] Teste Vitest de `ListaPedidos`: título `Pedidos de hoje`, uma linha por pedido na ordem recebida com `Pedido N`, cliente, `hh:mm · 1 item · <forma>` ou `N itens`, total `R$ 20,00` (com o espaço não separável do `Intl.NumberFormat` normalizado) e `Cancelado` no cancelado; `Reimprimir` em todas as linhas chamando a ação com o pedido; `Cancelar pedido` só nas não canceladas com `estado` `EM_ANDAMENTO`; nenhum `WhatsApp` antes da HU-021; `Ainda não houve pedidos hoje.` com lista vazia; `Carregando os pedidos do dia.` em `role="status"` sem linhas; `Não foi possível atualizar os pedidos.` em `role="alert"` com `Tentar de novo`, desabilitado enquanto pede, mantendo as linhas e sem a mensagem de lista vazia, e só o aviso e o botão na falha da primeira lista, em `bendito-delivary-app/tests/unit/ListaPedidos.test.jsx`
+- [ ] T021 [P] [US1] Teste Vitest da lista na `PedidosPage`, com os serviços simulados: pede a lista depois que o dia atual chega, ao voltar à aba, depois de um registro com sucesso, depois de passar a exibir outro dia (descartando as linhas e voltando a `Carregando os pedidos do dia.`) e em `Tentar de novo`, sem pedido periódico; resposta antiga que chega depois de uma mais nova descartada; `404` da lista com uma única recarga do dia atual seguida da lista do dia novo, sem laço; lista com `estado` `ENCERRADO` mostrando as linhas sem `Cancelar pedido` e sem trocar de dia; `Reimprimir` abrindo a janela do pedido da HU-016 com o item da lista, sem nova chamada ao servidor, e o foco de volta a `Reimprimir` da linha ao fechar a janela, em `bendito-delivary-app/tests/unit/PedidosPageLista.test.jsx`
+- [ ] T022 [P] [US1] Teste Playwright em computador dos cenários 1, 2 e dos passos 1, 2 e 4 do cenário 12 do guia rápido, em `bendito-delivary-app/tests/e2e/pedidos-lista-desktop.spec.js`
+- [ ] T023 [P] [US1] Teste Playwright em largura de celular dos cenários 1 e 2 do guia rápido, sem rolagem horizontal, em `bendito-delivary-app/tests/e2e/pedidos-lista-mobile.spec.js`
+
+### Implementação da História 1
+
+- [ ] T024 [US1] Criar `ListaPedidos`, que recebe as linhas, o estado do dia, os estados de carregamento e de falha e as ações, e mostra o título, as linhas pelas funções de `utils/listaPedidos.js`, a etiqueta `Cancelado` também em texto, `Reimprimir` e `Cancelar pedido` com alvo de toque grande, a lista vazia, o carregamento em `role="status"` e a falha em `role="alert"` com `Tentar de novo`, em `bendito-delivary-app/src/components/ListaPedidos.jsx`, dependente de T018
+- [ ] T025 [US1] Montar a `ListaPedidos` na `PedidosPage`, abaixo do pedido em montagem, com o estado da lista no `useReducer` da página: pedir a lista nos momentos do FR-015, numerar as cargas e aplicar só a mais recente, descartar as linhas ao passar a exibir outro dia, tratar a falha e o `404` da lista como o contrato do front-end, e abrir a janela do pedido da HU-016 por `Reimprimir`, com o item da lista, pelo estado de pedido aberto da página, em `bendito-delivary-app/src/pages/PedidosPage.jsx`, dependente de T019 e T024
+
+**Checkpoint**: a lista aparece e se atualiza.
+
+---
+
+## Fase 6: Histórias 2 e 3, cancelar o pedido e ver o estorno pela listagem (Prioridade: P1 e P2)
+
+**Meta**: confirmação na linha, envio, recusas e foco.
+
+**Teste independente**: cenários 3 a 8 e o passo 3 do cenário 12 do guia rápido.
+
+### Testes das Histórias 2 e 3 (obrigatórios)
+
+- [ ] T026 [P] [US2] Teste Vitest do cancelamento na `ListaPedidos` e na `PedidosPage`: `Cancelar pedido` mostra `Confirmar cancelamento` e `Voltar` com o foco em `Voltar`; só uma linha em confirmação, e abrir a de outra fecha a anterior sem chamar o serviço; `Voltar` fecha sem chamar o serviço e devolve o foco a `Cancelar pedido`; `Confirmar cancelamento` desabilitado durante o envio e um segundo toque sem nova chamada; sucesso troca a linha pelo pedido devolvido com `Cancelado`, leva o foco a `Reimprimir` da mesma linha e pede a lista de novo, e com essa lista falhando a linha continua cancelada com o aviso de falha, e avisa a página de que um cancelamento terminou; `422` de dia encerrado e `404` de dia não encontrado com a mensagem em `role="alert"`, a confirmação fechada, a recarga do dia atual, o pedido em montagem mantido e a lista do dia novo; `404` `Pedido não encontrado.` e `422` `Este pedido já foi cancelado.` com a mensagem, a confirmação fechada e a lista pedida de novo; `500` e falha de rede com `Não foi possível cancelar o pedido.`, a confirmação aberta e o botão habilitado; o aviso some ao tocar em `Cancelar pedido` de qualquer linha e ao trocar de aba; o foco não é movido pelos avisos; trocar de aba fecha a confirmação; lista com `estado` `ENCERRADO` fecha a confirmação aberta, em `bendito-delivary-app/tests/unit/ListaPedidosCancelamento.test.jsx`
+- [ ] T027 [P] [US2] Teste Playwright em computador dos cenários 3 a 8 e do passo 3 do cenário 12 do guia rápido, incluindo o estorno pela listagem de movimentações (História 3) e, por referência, o passo 5 do cenário 10 do guia rápido da spec 006 (painel de volta ao valor anterior depois do cancelamento), em `bendito-delivary-app/tests/e2e/pedido-cancelar-desktop.spec.js`
+- [ ] T028 [P] [US2] Teste Playwright em largura de celular dos cenários 3, 4, 7 e 8 do guia rápido, em `bendito-delivary-app/tests/e2e/pedido-cancelar-mobile.spec.js`
+
+### Implementação das Histórias 2 e 3
+
+- [ ] T029 [US2] Acrescentar à `ListaPedidos` a confirmação na linha (`Confirmar cancelamento` e `Voltar`, uma linha por vez, foco em `Voltar` ao abrir e de volta a `Cancelar pedido` ao desistir, botão desabilitado durante o envio) e o aviso do cancelamento em `role="alert"` no topo da seção; e à `PedidosPage` o envio por `pedidoService.cancelar` com o `diaId` exibido, a troca da linha pelo pedido devolvido, o foco em `Reimprimir` dela e a nova lista, o aviso de cancelamento terminado para as outras seções da aba (gancho que segue a spec 018), as recusas do contrato do front-end reaproveitando a recarga do dia atual da spec 015, e o fechamento da confirmação e dos avisos ao trocar de aba e com `estado` `ENCERRADO`, em `bendito-delivary-app/src/components/ListaPedidos.jsx` e `bendito-delivary-app/src/pages/PedidosPage.jsx`, dependente de T025
+
+**Checkpoint**: o pedido é cancelado pela tela.
+
+---
+
+## Fase 7: História 4, reimprimir a partir da lista (Prioridade: P3)
+
+**Meta**: provar a janela da HU-016 aberta pela lista.
+
+**Teste independente**: cenário 13 do guia rápido.
+
+### Testes da História 4 (obrigatórios)
+
+- [ ] T030 [P] [US4] Teste Playwright em computador do cenário 13 do guia rápido, em `bendito-delivary-app/tests/e2e/pedido-reimprimir-lista-desktop.spec.js`
+- [ ] T031 [P] [US4] Teste Playwright em largura de celular do cenário 13 do guia rápido, em `bendito-delivary-app/tests/e2e/pedido-reimprimir-lista-mobile.spec.js`
+
+### Implementação da História 4
+
+- [ ] T032 [US4] Guardar na `PedidosPage` qual botão de linha abriu a janela do pedido da HU-016 e devolver o foco a ele quando a janela fecha, passando à janela o item da lista com `cancelado` para a marca de cancelado, em `bendito-delivary-app/src/pages/PedidosPage.jsx`, dependente de T025
+
+---
+
+## Fase 8: Polimento do front-end e specs vizinhas
+
+- [ ] T033 Rodar a suíte completa do app e os cenários 1 a 8, 12, 13 e 15 do guia rápido, e conferir por busca que os textos novos da tela não têm emoji, travessão nem código de história (Artigo IV), em `bendito-delivary-app/`, dependente de T029 e T032
+- [ ] T034 Ajustar os testes da spec 015 que a lista afeta, sem mudar o que verificam: os testes Vitest que montam a `PedidosPage` ganham o simulado de `pedidoService.listar` (`PedidosPage.test.jsx` e `FormPedidoRecusas.test.jsx`), e os testes Playwright que interceptam `/api/v1/dias/*/pedidos` passam a distinguir `GET` de `POST` (`pedido-registrar-desktop.spec.js`, `pedido-recusas-desktop.spec.js` e `pedido-recusas-mobile.spec.js`), em `bendito-delivary-app/tests/unit/` e `bendito-delivary-app/tests/e2e/`, dependente de T025
+
+**Checkpoint**: fim do segundo pedido de merge (app).
+
+---
+
+## Fase 9: História 4, WhatsApp a partir da lista [condicionado HU-021]
+
+**Meta**: o botão `WhatsApp` da lista, que abre a janela com as mensagens da HU-021.
+
+**Teste independente**: cenário 14 do guia rápido.
+
+- [ ] T035 [P] [US4] [condicionado HU-021] Testes do botão `WhatsApp`: no Vitest, a linha não cancelada tem `WhatsApp`, que abre a janela do pedido com o item da lista, e a cancelada não tem; no Playwright, o cenário 14 do guia rápido em computador e em largura de celular, em `bendito-delivary-app/tests/unit/ListaPedidosWhatsApp.test.jsx`, `bendito-delivary-app/tests/e2e/pedido-whatsapp-lista-desktop.spec.js` e `bendito-delivary-app/tests/e2e/pedido-whatsapp-lista-mobile.spec.js`
+- [ ] T036 [US4] [condicionado HU-021] Acrescentar à `ListaPedidos` o botão `WhatsApp` nas linhas não canceladas, que abre a janela do pedido pela mesma ação de `Reimprimir`, e à função `botoesDaLinha` a regra dele, ajustando o teste de T016, em `bendito-delivary-app/src/components/ListaPedidos.jsx`, `bendito-delivary-app/src/utils/listaPedidos.js` e `bendito-delivary-app/tests/unit/listaPedidos.test.js`, dependente de T029
+
+---
+
+## Fase 10: Documentação das specs vizinhas
+
+- [x] T037 Ajustar as specs vizinhas que esta história contradiz: no guia rápido da spec 015, o passo 4 do cenário 10 passa a dizer que o `GET` na rota de pedidos lista os pedidos do dia (HU-017) e só `PUT`, `PATCH` e `DELETE` são recusados; no contrato da spec 015, a garantia sobre o `GET`; na spec 007, as passagens que diziam que a HU-017 estende o `estornar` (observação sobre pedidos do plano, caso de borda e suposição da spec, dependência do contrato e as tarefas de orientação às próximas HUs) passam a dizer que o cancelado é derivado do estorno da venda ligada, sem mudar o estorno, em `specs/015-montar-e-registrar-pedido/quickstart.md`, `specs/015-montar-e-registrar-pedido/contracts/api-registrar-pedido.md`, `specs/007-listar-e-estornar-movimentacoes/plan.md`, `specs/007-listar-e-estornar-movimentacoes/spec.md`, `specs/007-listar-e-estornar-movimentacoes/contracts/api-movimentacoes-e-estorno.md` e `specs/007-listar-e-estornar-movimentacoes/tasks.md`
+
+---
+
+## Dependências e ordem
+
+- Fase 1: T001, T002 em paralelo; T003 depois de T002; T004 depois de T001.
+- Fase 2: T005 e T006 em paralelo; T007 depois de T004.
+- Fase 3 depois de T007: T008 a T011 em paralelo; T012 depois de T002, T004 e T007; T013 depois de T012.
+- Fase 3B: T014 depois de T007 e T013; T015 depois de T001, T007 e T013, por último no primeiro pedido.
+- Fase 4 depois do primeiro pedido mesclado: T016 e T017 em paralelo; T018 e T019 depois.
+- História 1 na tela: T020 a T023 em paralelo; T024 depois de T018; T025 depois de T019 e T024.
+- Histórias 2 e 3 na tela: T026 a T028 em paralelo; T029 depois de T025.
+- História 4 na tela: T030 e T031 em paralelo; T032 depois de T025.
+- Fase 8: T033 depois de T029 e T032; T034 depois de T025.
+- Fase 9 só no pedido de merge do app da HU-021: T035; T036 depois de T029.
+- T037 entra no pedido de merge da documentação desta spec.
+
+## Entrega incremental
+
+| Pedido de merge | Repositório | Tarefas | Cenários do guia rápido |
+|---|---|---|---|
+| 1 | `bendito-delivary-api` | T001 a T015 | 9, 10 e 11, e os passos `API` de 1, 4, 6, 7 e 8 |
+| 2 | `bendito-delivary-app` | T016 a T034 | 1 a 8, 12, 13 e 15 |
+| App da HU-021 | `bendito-delivary-app` | T035 e T036 | 14 |
+| Documentação | `bendito-delivary-documentacao` | T037 | Nenhum |
+
+Cada pedido leva os testes do código que entrega. O primeiro funciona sozinho pela API; o segundo depende do primeiro mesclado e da janela do pedido da HU-016 implementada.
+
+## Exemplo de paralelismo
+
+```text
+Fase 1: T001 e T002 juntos.
+Fase 3: T008, T009, T010 e T011 juntos.
+História 1 na tela: T020, T021, T022 e T023 juntos.
+Histórias 2 e 3 na tela: T026, T027 e T028 juntos.
+```

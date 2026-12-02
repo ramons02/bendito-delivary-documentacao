@@ -164,7 +164,7 @@ Nenhuma alteração no `core/` é necessária.
 - O número é o maior do dia mais 1, único, sem lacuna entre registros simultâneos.
 - O preço e o nome gravados em cada item não mudam depois, nem quando o cardápio muda.
 - A venda ligada segue todas as regras da venda da HU-003 e da HU-004 e entra nos totais como qualquer venda.
-- A rota não tem leitura, alteração nem exclusão: `GET`, `PUT`, `PATCH` e `DELETE` sobre `/api/v1/dias/{diaId}/pedidos` são recusados com resposta de erro (nunca `2xx`), sem efeito. A leitura dos pedidos do dia é da HU-017: se ela usar `GET` neste caminho, ajusta o passo de `GET` da T020 desta spec.
+- A rota não tem leitura, alteração nem exclusão: `GET`, `PUT`, `PATCH` e `DELETE` sobre `/api/v1/dias/{diaId}/pedidos` são recusados com resposta de erro (nunca `2xx`), sem efeito. A leitura dos pedidos do dia é da HU-017, que usa `GET` neste caminho e ajusta o passo de `GET` da T020 desta spec (spec 017, T015); depois dela, só `PUT`, `PATCH` e `DELETE` são recusados.
 
 ## Dependências
 
