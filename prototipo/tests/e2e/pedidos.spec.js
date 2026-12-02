@@ -330,6 +330,8 @@ test.describe('Cupom e comanda da cozinha', () => {
     await expect(c).toContainText('Pedido 1')
     await expect(c).toContainText(/\d{2}\/\d{2}\/\d{4}/)
     await expect(c).toContainText(/\d{2}:\d{2}/)
+    await expect(c.locator('.comanda-meta span').first()).toHaveText(/^\d{2}\/\d{2}\/\d{4} às \d{2}:\d{2}$/)
+    await expect(c.locator('.comanda-meta')).not.toContainText(',')
     await expect(c).toContainText('Ana Souza')
     await expect(c).toContainText('Telefone')
     await expect(c).toContainText('Marmita grande')
