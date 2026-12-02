@@ -29,13 +29,13 @@ Fase 0 do plano. Não restou nenhuma dúvida técnica em aberto. As decisões ma
 
 ## 5. Link do WhatsApp
 
-- **Decisão**: função própria `linkCardapioWhatsApp(texto)`, que devolve `https://wa.me/?text=` seguido de `encodeURIComponent(texto)`. O botão habilitado é um link `<a>` com `target="_blank"` e `rel="noopener noreferrer"`. Desativado, é o mesmo `<a>` sem `href`, com `role="link"`, `aria-disabled="true"` e a classe de aparência desativada, fora da ordem de tabulação.
-- **Justificativa**: o link sem número deixa o atendente escolher o contato (HU). Sem `href`, nem o clique nem o teclado abrem nada; o `role="link"` mantém o elemento anunciado como link indisponível, como o teste do protótipo procura. A função própria não depende de como a spec 021 trata a ausência de telefone, já que lá o link só existe com número.
-- **Alternativas consideradas**: reaproveitar a função de link da spec 021 com telefone vazio, descartada pela dependência acima (o integrador pode unificar no merge); `<button disabled>` no estado desativado, descartada por trocar o papel do elemento entre os estados; manter o `href` com bloqueio só por estilo, como o protótipo, descartada porque o teclado ainda abre o link.
+- **Decisão**: `linkWhatsApp(null, texto)` da spec 021, que com telefone nulo devolve `https://wa.me/?text=` seguido de `encodeURIComponent(texto)`. O botão habilitado é um link `<a>` com `target="_blank"` e `rel="noopener noreferrer"`. Desativado, é o mesmo `<a>` sem `href`, com `role="link"`, `aria-disabled="true"` e a classe de aparência desativada, fora da ordem de tabulação.
+- **Justificativa**: o link sem número deixa o atendente escolher o contato (HU). Sem `href`, nem o clique nem o teclado abrem nada; o `role="link"` mantém o elemento anunciado como link indisponível, como o teste do protótipo procura. A spec 021 define a forma sem telefone justamente para esta história, então uma única função monta os links `wa.me`.
+- **Alternativas consideradas**: função própria `linkCardapioWhatsApp(texto)`, com o mesmo resultado, descartada para não repetir a montagem do link da spec 021; `<button disabled>` no estado desativado, descartada por trocar o papel do elemento entre os estados; manter o `href` com bloqueio só por estilo, como o protótipo, descartada porque o teclado ainda abre o link.
 
 ## 6. Botão de copiar
 
-- **Decisão**: reaproveitar o botão de copiar e a função de cópia da spec 021 (nomes do protótipo: `BotaoCopiar` e `copiarTexto`), com o rótulo `Copiar cardápio`: `Copiado` por dois segundos, `Não foi possível copiar` na falha, alternativa para navegador sem área de transferência.
+- **Decisão**: reaproveitar o botão de copiar e a função de cópia da spec 021 (`BotaoCopiar` e `copiarTexto`), com o rótulo `Copiar cardápio`: `Copiado` por dois segundos, `Não foi possível copiar` na falha, alternativa para navegador sem área de transferência.
 - **Justificativa**: o mesmo comportamento já é pedido pela HU-021 e pela HU-022; a spec 021 é a primeira a ser implementada e fica como dona (lição do lote 016 a 019).
 - **Alternativas consideradas**: um botão próprio desta história, descartado por duplicar a peça.
 

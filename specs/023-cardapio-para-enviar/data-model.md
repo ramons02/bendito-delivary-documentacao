@@ -37,7 +37,7 @@ Regras:
 
 ## Link do WhatsApp (derivado)
 
-`linkCardapioWhatsApp(texto)` devolve `https://wa.me/?text=` mais `encodeURIComponent(texto)`. Só é usado com ao menos um item ativo.
+`linkWhatsApp(null, texto)`, da spec 021, devolve `https://wa.me/?text=` mais `encodeURIComponent(texto)`. Só é usado com ao menos um item ativo.
 
 ## Massa do guia rápido e dos testes de tela
 

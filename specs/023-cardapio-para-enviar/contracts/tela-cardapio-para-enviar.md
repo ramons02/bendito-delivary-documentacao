@@ -11,7 +11,7 @@ Contrato do front-end da seção `Cardápio para enviar`, na aba Cardápio. Esta
 `src/utils/textoCardapio.js` (novo):
 
 - `textoCardapio(itens)`: recebe a lista da página (ativos e inativos) e devolve o texto do [data-model.md](../data-model.md). Não altera a lista recebida.
-- `linkCardapioWhatsApp(texto)`: devolve `https://wa.me/?text=` mais `encodeURIComponent(texto)`.
+- `linkWhatsApp(null, texto)`, de `src/utils/whatsapp.js` (spec 021): devolve `https://wa.me/?text=` mais `encodeURIComponent(texto)`.
 
 ## Textos fixos
 
@@ -37,8 +37,8 @@ Estrutura, nesta ordem, dentro de uma `section` rotulada pelo título:
 1. Título `Cardápio para enviar`.
 2. Texto de ajuda.
 3. `<pre>` com `textoCardapio(itens)`, com quebra automática das linhas longas.
-4. Com ao menos um item ativo: link `Abrir no WhatsApp` com `href` igual a `linkCardapioWhatsApp(texto)`, `target="_blank"` e `rel="noopener noreferrer"`. Sem item ativo: o mesmo elemento `<a>` sem `href`, com `role="link"`, `aria-disabled="true"` e a classe de aparência desativada; não recebe foco pela tabulação e não abre nada.
-5. Botão de copiar da spec 021 com `texto` igual ao da prévia e rótulo `Copiar cardápio`, sempre disponível.
+4. Com ao menos um item ativo: link `Abrir no WhatsApp` com `href` igual a `linkWhatsApp(null, texto)`, `target="_blank"` e `rel="noopener noreferrer"`. Sem item ativo: o mesmo elemento `<a>` sem `href`, com `role="link"`, `aria-disabled="true"` e a classe de aparência desativada; não recebe foco pela tabulação e não abre nada.
+5. `BotaoCopiar` da spec 021 com `texto` igual ao da prévia e rótulo `Copiar cardápio`, sempre disponível; fora de janela, `copiarTexto` recebe nenhum `recipiente` e usa `document.body`.
 
 O texto é recalculado a cada renderização a partir de `itens`; não há estado próprio além do estado do botão de copiar. Nenhuma ação do componente chama serviço.
 

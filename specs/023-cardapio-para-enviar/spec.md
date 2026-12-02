@@ -18,7 +18,7 @@ A funcionalidade é só de tela. O cardápio, a lista da aba, os itens ativos e 
 | Itens ativos e inativos, nome, preço, inativar e reativar | HU-014 | `specs/014-cardapio-de-itens`, FR-002, FR-011, FR-017 e FR-018 |
 | Leitura da lista da aba Cardápio, carregamento e falha | HU-014 | `specs/014-cardapio-de-itens`, FR-013 e FR-024 |
 | Ordem alfabética do português | HU-014 | `specs/014-cardapio-de-itens`, FR-011 e pesquisa |
-| Botão de copiar com `Copiado` por instantes | HU-021 | Spec irmã, em especificação no mesmo lote |
+| Botão de copiar com `Copiado` por instantes e link `wa.me` | HU-021 | Spec 021, dona do botão, da cópia e do link |
 | Texto do cardápio, prévia, link `wa.me` sem número e estado desativado | HU-023 (esta) | FR-001 a FR-012 |
 
 ## Clarifications
@@ -154,10 +154,10 @@ Como responsável pelo caixa, quero que a prévia mude assim que eu altero o car
 ## Assumptions
 
 - A aba Cardápio, a página `CardapioPage`, a leitura da lista com ativos e inativos (`cardapioService.listar({ incluirInativos: true })`), os estados de carregamento e de falha, o preço em texto com ponto (`"28.00"`), a formatação de moeda da lista e a ordem alfabética com `Intl.Collator('pt-BR', { sensitivity: 'base' })` e empate pelo identificador são da spec 014.
-- O botão de copiar com `Copiado` e a função de cópia com alternativa para navegador sem área de transferência são criados pela spec 021 (HU-021), implementada antes desta. Os nomes técnicos (`BotaoCopiar`, `copiarTexto`) seguem a spec 021; o integrador os alinha no merge.
-- A HU-021 também monta links `wa.me`, mas sempre com o número do cliente. Esta história monta o próprio link, sem número, numa função própria, para não depender de como a spec 021 trata a ausência de telefone.
+- O botão de copiar com `Copiado` e a função de cópia com alternativa para navegador sem área de transferência são criados pela spec 021 (HU-021), implementada antes desta. Os nomes técnicos (`BotaoCopiar`, `copiarTexto`) são os da spec 021.
+- A HU-021 também monta links `wa.me`, com o número do cliente. A função de link da spec 021 (`linkWhatsApp`) aceita o telefone nulo e então devolve o endereço sem número, que esta história usa.
 - As HU-001 a HU-022 são implementadas antes desta, na ordem da numeração.
-- Não há rota, tabela nem migration nova. A migration reservada para esta HU no lote não é usada.
+- Não há rota, tabela nem migration nova.
 - Catálogo do WhatsApp Business, envio em massa, imagens dos itens e envio automático estão fora do escopo, conforme a HU e o Artigo II.
 - O protótipo validado traz a seção em `prototipo/src/componentes/Cardapio.jsx` e o texto em `textoCardapio` de `prototipo/src/utils.js`. A spec segue os textos dele. Divergências, alinhadas por tarefa: sem itens ativos o protótipo mostra o título, duas linhas vazias e o lema, em vez de só o título; o link desativado do protótipo mantém o endereço, só bloqueado pelo estilo, e abre o WhatsApp pelo teclado; e o preço no texto do protótipo traz o espaço não separável depois de `R$`, e esta spec usa espaço comum.
 - Existe um único caixa, um único restaurante e um único perfil, o de administrador.
