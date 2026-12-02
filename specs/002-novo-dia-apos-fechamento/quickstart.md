@@ -124,3 +124,15 @@ Os comandos exatos de execução são os dos repositórios de código, conforme 
 - Tela: Playwright em computador e em largura de celular, para cada fluxo afetado.
 
 Este guia não substitui a suíte do repositório. A suíte é a prova exigida pelo Artigo XI.
+
+## Resultado da execução
+
+Executado em 02/12/2026 sobre a `main`, com a API e o app rodando localmente sobre um PostgreSQL novo, com as migrations até a V8. A tela foi conferida no navegador em largura de computador (1280) e de celular (390).
+
+- Cenários de API (1, 2, 3, 5, 5B, 6, 7, 8, 8B e 9): 25 verificações, todas aprovadas. Os passos condicionados à HU-007 (estorno recusado em dia encerrado no cenário 3, dia só com venda estornada encerrado no cenário 7 e histórico sem o estornado no cenário 9) foram executados e aprovados.
+- Cenário 5, encerramentos simultâneos: uma chamada respondeu `200` e a outra `422` com `Este dia já foi encerrado. A tela foi atualizada para o dia em andamento.`, com um único dia novo.
+- Cenário 6, falha no meio da transição: a falha foi forçada por um gatilho no banco descartável que recusa a criação do novo dia com conflito de unicidade. O encerramento respondeu `500` com a mensagem de erro interno, o dia continuou em andamento e nenhum dia novo foi criado.
+- Cenário 8, perto da meia-noite: o novo dia começou com a data e a hora do encerramento. A virada da meia-noite foi simulada preparando no banco a `dataInicio` de ontem: o dia continuou o mesmo, com o aviso e aceitando lançamento. O encerramento pouco antes da meia-noite não foi executado à mão, porque depende do relógio; está coberto pelo `DiaMeiaNoiteTest`.
+- Cenários de tela (1, 2, 4 e 9): 5 verificações em cada largura, todas aprovadas. No cenário 9, o histórico mostra os dias encerrados com os valores e a quantidade e não tem nenhuma ação de escrita; o detalhe do dia encerrado depende da HU-010 e não foi executado.
+- Ação de cancelar no cenário 3: não executada, depende da HU-017.
+- Proteção das rotas por sessão de administrador: não executada, depende da HU-013.

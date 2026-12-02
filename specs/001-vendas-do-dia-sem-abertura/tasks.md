@@ -142,7 +142,7 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 **Propósito**: melhorias que afetam as três histórias.
 
 - [ ] T046 Integrar a proteção da rota por sessão de administrador, com retorno `401` sem sessão, dependência externa da HU-013, executada por referência pela T039 da spec 013, com o filtro em `business/sessao/SessaoFiltro.java` e registrado em `config/SegurancaConfig.java` (o `core/` não pode depender do `business/`)
-- [ ] T047 [P] Executar a validação do [quickstart.md](./quickstart.md) de ponta a ponta
+- [x] T047 [P] Executar a validação do [quickstart.md](./quickstart.md) de ponta a ponta
 - [x] T048 [P] Revisar a redação da interface, sem emoji, sem travessão e sem código de história, em `bendito-delivary-app/src/`, conforme os Artigos III e IV
 - [X] T049 [P] Atualizar `docs/RASTREABILIDADE.md` com a ligação entre a história e a implementação
 - [x] T050 [P] Criar o `CHANGELOG.md` em `bendito-delivary-api/` e em `bendito-delivary-app/`, com a entrada da versão que entrega esta funcionalidade, conforme o Artigo X

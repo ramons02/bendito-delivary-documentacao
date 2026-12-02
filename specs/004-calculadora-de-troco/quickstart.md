@@ -138,3 +138,13 @@ Os comandos exatos de execução são os dos repositórios de código, conforme 
 - Tela: Playwright em computador e em largura de celular, para cada fluxo afetado.
 
 Este guia não substitui a suíte do repositório. A suíte é a prova exigida pelo Artigo XI.
+
+## Resultado da execução
+
+Executado em 02/12/2026 sobre a `main` com as HU-001 a HU-007, com a API e o app rodando localmente sobre um PostgreSQL novo, com as migrations até a V8. A tela foi conferida no navegador em largura de computador (1280) e de celular (390).
+
+- Cenários de API e de banco (6, 7, 8, 9 e 11): 24 verificações, todas aprovadas. O troco enviado no corpo foi ignorado, e o banco recusou as cinco inserções incoerentes do cenário 11 pelas restrições da V5.
+- Cenário 10, persistência: aprovado. A venda em dinheiro com troco continuou com `valor_recebido` `50.00` e `troco` `17.50` na tabela `lancamento` e na listagem da HU-007 depois de reiniciar a API.
+- Cenário 14, migration sobre vendas antigas: aprovado num banco à parte com as migrations V1 a V4 e três vendas antigas. Depois da V5, as duas vendas em dinheiro ficaram com `valor_recebido` igual ao `valor` e troco `0.00`, a venda em PIX ficou com os dois campos nulos, e as somas não mudaram.
+- Cenários de tela (1, 2, 3, 4, 5, 12 e 13): 10 verificações em cada largura, todas aprovadas. No cenário 4, os atalhos preenchem o recebido com duas casas, como `50,00`, o que a decisão já registrada para os atalhos prevê.
+- Sessão de administrador: não executado, depende da HU-013.
