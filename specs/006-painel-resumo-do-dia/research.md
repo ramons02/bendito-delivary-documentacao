@@ -60,6 +60,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 - **Decisão**: criar o índice de `lancamento` por `dia_id` pela migration `V7__cria_indice_de_lancamento_por_dia`.
 - **Justificativa**: nenhuma migration anterior (V2 a V6) cria índice em `dia_id`, e a consulta lê todos os lançamentos de um dia a cada ação do operador. O PostgreSQL não indexa a chave estrangeira sozinho.
+- **Correção na implementação (02/12/2026)**: a V2 da HU-001 já cria `idx_lancamento_dia ON lancamento (dia_id)`. A V7 foi mantida com `CREATE INDEX IF NOT EXISTS`, sem efeito no banco, para não duplicar o índice e manter a numeração prevista.
 - **Alternativas consideradas**: nenhum índice, que obrigaria a leitura da tabela inteira conforme o histórico cresce. Alterar a V2 da HU-001, que reescreveria uma migration de outra especificação.
 
 ## Coerência com o histórico de dias encerrados

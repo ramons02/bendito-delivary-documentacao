@@ -49,6 +49,9 @@ HU-005 Registrar saída
 HU-006 Painel de resumo do dia
 * Tela: Vendas do dia
 * Componentes: `Painel.jsx`, `utils.js` (função de cálculo e valor esperado em gaveta do fechamento)
+* Back-end: `business/dia` em `bendito-delivary-api`, com `GET /api/v1/dias/{diaId}/resumo`, a regra de soma única em `FiltrosLancamento` e a migration `V7__cria_indice_de_lancamento_por_dia.sql`
+* Front-end: `PainelResumo.jsx`, `ResumoDia.jsx`, `resumoDiaService.js` e `constants/painel.js` em `bendito-delivary-app`
+* Spec: `specs/006-painel-resumo-do-dia/`
 * Validação: Em validação
 
 HU-007 Listar e estornar movimentações
