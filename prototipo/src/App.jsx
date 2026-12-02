@@ -7,7 +7,7 @@ import Historico from './componentes/Historico.jsx'
 import Pedidos from './componentes/Pedidos.jsx'
 import Cardapio from './componentes/Cardapio.jsx'
 import Inicio from './componentes/Inicio.jsx'
-import Login from './componentes/Login.jsx'
+import Login, { ADMIN } from './componentes/Login.jsx'
 
 const CHAVE = 'bendito-fogao-caixa'
 const CHAVE_SESSAO = 'bendito-fogao-sessao'
@@ -17,7 +17,7 @@ const VALIDADE_SESSAO_MS = 8 * 60 * 60 * 1000
 function sessaoAtiva() {
   try {
     const s = JSON.parse(localStorage.getItem(CHAVE_SESSAO))
-    return Boolean(s && s.usuario === 'admin' && s.ate > Date.now())
+    return Boolean(s && s.usuario === ADMIN.usuario && s.ate > Date.now())
   } catch {
     return false
   }
@@ -164,7 +164,7 @@ export default function App() {
 
   const entrar = () => {
     try {
-      localStorage.setItem(CHAVE_SESSAO, JSON.stringify({ usuario: 'admin', ate: Date.now() + VALIDADE_SESSAO_MS }))
+      localStorage.setItem(CHAVE_SESSAO, JSON.stringify({ usuario: ADMIN.usuario, ate: Date.now() + VALIDADE_SESSAO_MS }))
     } catch {
       // a sessão vale só enquanto a página estiver aberta
     }

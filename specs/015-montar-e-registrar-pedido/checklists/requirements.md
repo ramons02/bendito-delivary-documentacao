@@ -33,5 +33,5 @@
 
 - Especificação derivada da HU-015, da constituição (Artigo VIII) e do protótipo validado (`Pedidos.jsx`, `BlocoTroco.jsx`, `App.jsx` e `utils.js`), com os mesmos textos de tela.
 - A relação entre pedido e venda está na Visão geral e no FR-013 e FR-014: uma venda por pedido, gravadas juntas, com os valores do caixa só na venda.
-- As decisões tomadas no modo automático estão nas Clarifications, todas "A confirmar", menos a do telefone, que segue o protótipo e a constituição.
+- As decisões tomadas no modo automático estão nas Clarifications, todas confirmadas pelo responsável em 02/12/2026 ("Decidido"), menos a do telefone, que segue o protótipo e a constituição.
 - O cardápio é da HU-014, o registro de venda das HU-003 e HU-004, o cupom da HU-016, a lista e o cancelamento da HU-017 e os itens vendidos da HU-018.

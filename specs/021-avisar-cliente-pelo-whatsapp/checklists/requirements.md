@@ -33,5 +33,5 @@
 
 - Especificação derivada da HU-021, da constituição (Artigo II: WhatsApp sem custo, links `wa.me` sem API; Artigo VIII: telefone só com dígitos, `55` no link, mensagens sem alterar o pedido nem o caixa, pedido cancelado sem mensagem) e do protótipo validado (`AvisoWhatsApp.jsx`, `BotaoCopiar.jsx` e `mensagemPedido` em `utils.js`), com os mesmos textos.
 - O endereço `wa.me` e o nome `Abrir no WhatsApp` aparecem na spec porque são regra da constituição e texto da tela, não escolha de implementação.
-- As decisões tomadas no modo automático estão nas Clarifications; as que o protótipo não responde estão "A confirmar".
+- As decisões tomadas no modo automático estão nas Clarifications; as que o protótipo não responde foram confirmadas pelo responsável em 02/12/2026 ("Decidido").
 - O pedido e o telefone são da HU-015, a janela do pedido da HU-016, o botão `WhatsApp` da lista da HU-017, a comanda da HU-020, a comanda em texto da HU-022 e o cardápio para enviar da HU-023.

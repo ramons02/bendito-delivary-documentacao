@@ -32,6 +32,6 @@
 ## Observações
 
 - Especificação derivada da HU-007 e da constituição do projeto, com foco na listagem cronológica das movimentações do dia e no estorno com confirmação.
-- As decisões tomadas sem o responsável estão na seção Clarifications, marcadas como "A confirmar", com a alternativa descartada.
+- As decisões tomadas sem o responsável estão na seção Clarifications, confirmadas pelo responsável em 02/12/2026 ("Decidido"), com a alternativa descartada.
 - O registro da venda pertence à HU-003, o troco à HU-004, a saída à HU-005, o painel à HU-006 e o fechamento à HU-008.
 - Esta história entrega a coluna do estorno e assume as tarefas condicionadas a ela nas especificações 002 e 006.

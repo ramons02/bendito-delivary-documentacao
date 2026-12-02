@@ -5,8 +5,10 @@ export const CHAVE = 'bendito-fogao-caixa'
 export const CHAVE_SESSAO = 'bendito-fogao-sessao'
 export const CHAVE_BLOQUEIO = 'bendito-fogao-bloqueio'
 
-// A senha do administrador vem do ambiente e nunca é escrita nos testes.
-export const SENHA = process.env.PROTOTIPO_SENHA
+// A credencial do administrador vem do ambiente, pelas mesmas variáveis que o protótipo lê
+// (o servidor do Vite herda o ambiente do Playwright). A senha nunca é escrita nos testes.
+export const SENHA = process.env.VITE_PROTOTIPO_SENHA
+export const USUARIO = (process.env.VITE_PROTOTIPO_USUARIO || 'admin').trim().toLowerCase()
 
 const NBSP = ' '
 export const brl = (n) =>
@@ -66,13 +68,13 @@ export function dadosBase({ dia, historico = [], cardapio = CARDAPIO_BASE } = {}
 // Só semeia na primeira carga, para que recarregar a página mantenha o que o protótipo gravou.
 export async function semear(page, { dados, logado = true } = {}) {
   await page.addInitScript(
-    ({ chave, chaveSessao, dados: d, logado: l }) => {
+    ({ chave, chaveSessao, dados: d, logado: l, usuario: u }) => {
       if (localStorage.getItem('__semeado_e2e')) return
       localStorage.setItem('__semeado_e2e', '1')
       if (d) localStorage.setItem(chave, JSON.stringify(d))
-      if (l) localStorage.setItem(chaveSessao, JSON.stringify({ usuario: 'admin', ate: Date.now() + 3600 * 1000 }))
+      if (l) localStorage.setItem(chaveSessao, JSON.stringify({ usuario: u, ate: Date.now() + 3600 * 1000 }))
     },
-    { chave: CHAVE, chaveSessao: CHAVE_SESSAO, dados, logado }
+    { chave: CHAVE, chaveSessao: CHAVE_SESSAO, dados, logado, usuario: USUARIO }
   )
 }
 

@@ -1,10 +1,10 @@
 # Pesquisa e Decisões: Exportar relatórios
 
-Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As marcadas "A confirmar" foram tomadas no modo automático e estão nas Clarifications da spec.
+Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As tomadas no modo automático foram confirmadas pelo responsável em 02/12/2026 e estão também nas Clarifications da spec.
 
 ## Quem monta o CSV
 
-- **Decisão**: o servidor monta os dois arquivos e os devolve como `text/csv` em `GET /api/v1/dias/encerrados/exportacao` e `GET /api/v1/dias/{diaId}/exportacao`. A tela só pede o arquivo e o entrega para download. A confirmar.
+- **Decisão**: o servidor monta os dois arquivos e os devolve como `text/csv` em `GET /api/v1/dias/encerrados/exportacao` e `GET /api/v1/dias/{diaId}/exportacao`. A tela só pede o arquivo e o entrega para download. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: o CSV da lista traz colunas que a lista do histórico não mostra (troco, esperado, contado) e precisa de todos os dias do período, mesmo os que a tela não carregou. O servidor já tem os decimais exatos e o fuso do restaurante, e o arquivo é testado de ponta a ponta com PostgreSQL real.
 - **Alternativas consideradas**: a tela montar o arquivo a partir do que mostra, como o protótipo, que depende do que a tela carregou e duplica formatação no front-end. Gerar o arquivo e guardá-lo, que cria um dado derivado sem necessidade.
 
@@ -46,6 +46,6 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## Ordem das movimentações e fechamento depois da meia-noite
 
-- **Decisão**: movimentações da mais recente para a mais antiga, pela ordem da HU-007 (A confirmar). Fechamento só com a hora: decidido (confirmado pelo responsável em 01/12/2026).
+- **Decisão**: movimentações da mais recente para a mais antiga, pela ordem da HU-007 (Decidido, confirmado pelo responsável em 02/12/2026). Fechamento só com a hora: decidido (confirmado pelo responsável em 01/12/2026).
 - **Justificativa**: o arquivo repete o que o operador vê na listagem e no histórico, como o protótipo.
 - **Alternativas consideradas**: ordem crescente e fechamento com data e hora, descritas nas Clarifications.

@@ -22,7 +22,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Data de hoje para os atalhos
 
-- **Decisão**: a resposta traz `hoje`, a data local do restaurante, obtida do mesmo relógio e do mesmo fuso que a HU-002 usa para criar o dia. A tela calcula os atalhos com aritmética de calendário sobre o texto `AAAA-MM-DD`, sem criar data no fuso do dispositivo: `Últimos 7 dias` vai de `hoje` menos seis dias até `hoje`, e `Este mês` vai do dia 1 até o último dia do mês de `hoje`, contando ano bissexto. **A confirmar** pelo responsável.
+- **Decisão**: a resposta traz `hoje`, a data local do restaurante, obtida do mesmo relógio e do mesmo fuso que a HU-002 usa para criar o dia. A tela calcula os atalhos com aritmética de calendário sobre o texto `AAAA-MM-DD`, sem criar data no fuso do dispositivo: `Últimos 7 dias` vai de `hoje` menos seis dias até `hoje`, e `Este mês` vai do dia 1 até o último dia do mês de `hoje`, contando ano bissexto. **Decidido (confirmado pelo responsável em 02/12/2026).**
 - **Justificativa**: a constituição manda usar o fuso do restaurante, e a HU-006 já proibiu o relógio do dispositivo na tela. Uma rota só para a data seria um pedido a mais por nada.
 - **Alternativas consideradas**: relógio do dispositivo, como o protótipo simulado. Enviar o atalho ao servidor, que devolveria as datas, o que exige um pedido antes de preencher os campos.
 
@@ -40,7 +40,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Data inicial posterior à final
 
-- **Decisão**: aceita, sem erro. A consulta não encontra nenhum dia e os totais vêm zerados, como o protótipo validado. **A confirmar** pelo responsável.
+- **Decisão**: aceita, sem erro. A consulta não encontra nenhum dia e os totais vêm zerados, como o protótipo validado. **Decidido (confirmado pelo responsável em 02/12/2026).**
 - **Justificativa**: o protótipo validado faz isso, e ele vale como resposta do cliente.
 - **Alternativas consideradas**: recusar com mensagem de erro, que o protótipo não tem.
 
@@ -52,7 +52,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Sem paginação
 
-- **Decisão**: a lista traz todos os dias do período. **A confirmar** pelo responsável.
+- **Decisão**: a lista traz todos os dias do período. **Decidido (confirmado pelo responsável em 02/12/2026).**
 - **Justificativa**: um caixa encerra um dia por dia, cerca de 365 linhas por ano, e o protótipo validado não tem paginação. Os totais do período continuam iguais à soma das linhas.
 - **Alternativas consideradas**: paginação, que exigiria os totais de outra consulta e uma navegação que o protótipo não tem.
 

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { CHAVE_BLOQUEIO, CHAVE_SESSAO, SENHA, semear } from './apoio.js'
+import { CHAVE_BLOQUEIO, CHAVE_SESSAO, SENHA, USUARIO, semear } from './apoio.js'
 
 async function irParaLogin(page) {
   await page.goto('/')
@@ -56,7 +56,7 @@ test.describe('Login do administrador', () => {
 
   test('credencial errada mostra erro e não entra', async ({ page }) => {
     await irParaLogin(page)
-    await tentar(page, 'admin', 'senha-errada-de-teste')
+    await tentar(page, USUARIO, 'senha-errada-de-teste')
     await expect(page.getByRole('alert')).toHaveText('Usuário ou senha incorretos.')
     await expect(page.getByRole('navigation', { name: 'Seções', exact: true })).toHaveCount(0)
   })
@@ -81,7 +81,7 @@ test.describe('Login do administrador', () => {
     await page.clock.install()
     await irParaLogin(page)
     for (let i = 0; i < 5; i++) {
-      await tentar(page, 'admin', `errada-${i}`)
+      await tentar(page, USUARIO, `errada-${i}`)
       await expect(page.getByRole('alert')).toBeVisible()
     }
     await expect(page.getByRole('alert')).toContainText('Muitas tentativas erradas')
@@ -94,7 +94,7 @@ test.describe('Login do administrador', () => {
 
     await page.clock.runFor(31_000)
     await expect(page.getByRole('button', { name: 'Entrar' })).toBeEnabled()
-    await tentar(page, 'admin', 'errada-depois')
+    await tentar(page, USUARIO, 'errada-depois')
     await expect(page.getByRole('alert')).toHaveText('Usuário ou senha incorretos.')
   })
 
@@ -102,7 +102,7 @@ test.describe('Login do administrador', () => {
     await page.clock.install()
     await irParaLogin(page)
     for (let i = 0; i < 5; i++) {
-      await tentar(page, 'admin', `errada-${i}`)
+      await tentar(page, USUARIO, `errada-${i}`)
       await expect(page.getByRole('alert')).toBeVisible()
     }
     await expect(page.getByRole('alert')).toHaveText(
@@ -117,15 +117,15 @@ test.describe('Login do administrador', () => {
 
   test('na quarta tentativa errada ainda não bloqueia', async ({ page }) => {
     await irParaLogin(page)
-    for (let i = 0; i < 4; i++) await tentar(page, 'admin', `errada-${i}`)
+    for (let i = 0; i < 4; i++) await tentar(page, USUARIO, `errada-${i}`)
     await expect(page.getByRole('alert')).toHaveText('Usuário ou senha incorretos.')
     await expect(page.getByRole('button', { name: 'Entrar' })).toBeEnabled()
   })
 
   test('credencial correta entra no sistema e Sair volta ao início', async ({ page }) => {
-    test.skip(!SENHA, 'defina PROTOTIPO_SENHA para testar o login com a credencial correta')
+    test.skip(!SENHA, 'defina VITE_PROTOTIPO_SENHA para testar o login com a credencial correta')
     await irParaLogin(page)
-    await tentar(page, 'admin', SENHA)
+    await tentar(page, USUARIO, SENHA)
     await expect(page.getByRole('navigation', { name: 'Seções', exact: true })).toBeVisible()
     await expect(page.getByText('Vendas de hoje')).toBeVisible()
     await page.getByRole('button', { name: 'Sair' }).click()
@@ -135,10 +135,18 @@ test.describe('Login do administrador', () => {
   })
 
   test('o nome de usuário não diferencia maiúsculas de minúsculas', async ({ page }) => {
-    test.skip(!SENHA, 'defina PROTOTIPO_SENHA')
+    test.skip(!SENHA, 'defina VITE_PROTOTIPO_SENHA')
     await irParaLogin(page)
-    await tentar(page, '  ADMIN ', SENHA)
+    await tentar(page, `  ${USUARIO.toUpperCase()} `, SENHA)
     await expect(page.getByRole('navigation', { name: 'Seções', exact: true })).toBeVisible()
+  })
+
+  test('sem VITE_PROTOTIPO_SENHA, o login recusa toda tentativa', async ({ page }) => {
+    test.skip(Boolean(SENHA), 'só vale quando a senha de demonstração não está definida')
+    await irParaLogin(page)
+    await tentar(page, USUARIO, 'qualquer-senha-de-teste')
+    await expect(page.getByRole('alert')).toHaveText('Usuário ou senha incorretos.')
+    await expect(page.getByRole('navigation', { name: 'Seções', exact: true })).toHaveCount(0)
   })
 
   test('sessão válida abre direto o sistema', async ({ page }) => {

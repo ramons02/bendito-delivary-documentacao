@@ -4,7 +4,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Onde a comanda entra
 
-- **Decisão**: na `JanelaPedido` da spec 016, no estado pronto, com um seletor de abas `Cupom` e `Comanda da cozinha` e um componente novo `ComandaPedido`. A janela abre sempre em `Cupom`. A confirmar.
+- **Decisão**: na `JanelaPedido` da spec 016, no estado pronto, com um seletor de abas `Cupom` e `Comanda da cozinha` e um componente novo `ComandaPedido`. A janela abre sempre em `Cupom`. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: o protótipo validado põe a comanda na mesma janela do cupom, com o seletor. A spec 016 fez da `JanelaPedido` o ponto de extensão das HU-020 a HU-022. Abrir em `Cupom` mantém o comportamento da HU-016 para quem só quer o cupom.
 - **Alternativas consideradas**: uma janela própria da comanda, que duplicaria a leitura do pedido e os botões; lembrar o último modelo escolhido, que faria imprimir a comanda por engano.
 
@@ -28,7 +28,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Imprimir cupom e comanda
 
-- **Decisão**: o botão liga `imprimindoAmbos` com `flushSync`, para que o cupom e a comanda já estejam desenhados, registra uma escuta única de `afterprint` que desliga `imprimindoAmbos`, e chama `imprimir('ambos')`. O modo `ambos` da folha de impressão aplica as regras do modo `pedido` e põe `break-before: page` (e `page-break-before: always`) na comanda. O cupom vem primeiro. Na impressora de rolo, a quebra vira o ponto de corte ou o espaço entre os dois, conforme a impressora (A confirmar).
+- **Decisão**: o botão liga `imprimindoAmbos` com `flushSync`, para que o cupom e a comanda já estejam desenhados, registra uma escuta única de `afterprint` que desliga `imprimindoAmbos`, e chama `imprimir('ambos')`. O modo `ambos` da folha de impressão aplica as regras do modo `pedido` e põe `break-before: page` (e `page-break-before: always`) na comanda. O cupom vem primeiro. Na impressora de rolo, a quebra vira o ponto de corte ou o espaço entre os dois, conforme a impressora (Decidido, confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: uma única janela de impressão do navegador, como no protótipo (modo `ambos`); a quebra de página dá uma folha para cada um.
 - **Alternativas consideradas**: duas chamadas a `window.print`, que abririam a janela do navegador duas vezes; desligar `imprimindoAmbos` logo depois de `window.print`, que não é garantido em todos os navegadores, porque nem todos esperam o fim da impressão.
 
@@ -40,13 +40,13 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Seletor no teclado
 
-- **Decisão**: `role="tablist"` com o nome `Modelo de impressão`, duas `role="tab"` com `aria-selected` e `aria-controls` para a área do modelo, que é `role="tabpanel"` com `aria-labelledby` da aba escolhida. Só a aba escolhida tem `tabindex="0"`; a outra tem `tabindex="-1"`. Setas para a esquerda e para a direita passam à outra aba, levam o foco a ela e trocam o modelo; Home e End vão à primeira e à última. A confirmar.
+- **Decisão**: `role="tablist"` com o nome `Modelo de impressão`, duas `role="tab"` com `aria-selected` e `aria-controls` para a área do modelo, que é `role="tabpanel"` com `aria-labelledby` da aba escolhida. Só a aba escolhida tem `tabindex="0"`; a outra tem `tabindex="-1"`. Setas para a esquerda e para a direita passam à outra aba, levam o foco a ela e trocam o modelo; Home e End vão à primeira e à última. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: padrão de abas com ativação automática, o que o leitor de tela espera de `role="tab"`, que o protótipo já usa.
 - **Alternativas consideradas**: cada aba como parada do Tab, sem setas, que foge do padrão.
 
 ## Foco
 
-- **Decisão**: o foco inicial continua em `Imprimir` (spec 016). Depois de `Imprimir` ou de `Imprimir cupom e comanda`, fica no botão tocado. Trocar o modelo pelo clique ou pelas setas deixa o foco na aba. O Tab continua preso na janela, passando pela aba escolhida e pelos três botões. A confirmar.
+- **Decisão**: o foco inicial continua em `Imprimir` (spec 016). Depois de `Imprimir` ou de `Imprimir cupom e comanda`, fica no botão tocado. Trocar o modelo pelo clique ou pelas setas deixa o foco na aba. O Tab continua preso na janela, passando pela aba escolhida e pelos três botões. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: não muda o caminho mais usado (registrar e imprimir o cupom) e segue a spec 016.
 - **Alternativas consideradas**: levar o foco a `Imprimir` depois de trocar o modelo, que tiraria o foco do seletor de quem está usando as setas.
 

@@ -33,5 +33,5 @@
 
 - Especificação derivada da HU-018, da constituição (Artigo VIII, relação de itens vendidos) e do protótipo validado (`Pedidos.jsx`, `Detalhe.jsx`, `ItensVendidos.jsx` e `utils.js`), com os mesmos textos de tela.
 - A regra de soma, agrupamento e ordem está nos FR-001 a FR-005; a seção da aba `Pedidos` nos FR-007 a FR-011; o detalhe e o CSV nos FR-012 a FR-014, que remetem às specs 010 e 011.
-- As decisões tomadas no modo automático estão nas Clarifications: três "A confirmar" (agrupamento pelo texto exato, momentos de atualização e carregamento e falha) e duas que seguem o protótipo e as specs vizinhas.
+- As decisões tomadas no modo automático estão nas Clarifications: três confirmadas pelo responsável em 02/12/2026 (agrupamento pelo texto exato, momentos de atualização e carregamento e falha) e duas que seguem o protótipo e as specs vizinhas.
 - O pedido é da HU-015, o cancelamento das HU-017 e HU-007, o detalhe da HU-010 e a exportação da HU-011.
