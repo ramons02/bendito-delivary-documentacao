@@ -12,7 +12,7 @@ Não é armazenado, não é editável e não tem identificador próprio. No back
 | `resumo` | `IResumoDiaService` da HU-006 | O mesmo objeto da rota do resumo, sem as movimentações estornadas (HU-007) |
 | `fechamento` | Colunas `troco_inicial`, `valor_esperado`, `valor_contado` e `diferenca` da tabela `dia` (HU-008), lidas pelo `IDetalheDiaRepository` | Todas nulas ou todas preenchidas |
 | `movimentacoes` | `ILancamentoService.listar` da HU-007 | Os `itens` da listagem, com `estornado` e `estornadoEm` |
-| `itensVendidos` e `itensVendidosTotal` | Serviço da relação de itens vendidos da HU-018 | Vazios até a HU-018 |
+| `itensVendidos` e `itensVendidosTotal` | `IItensVendidosService.listarPorDia` da HU-018, que devolve a `RelacaoItensVendidos` | Vazios até a HU-018 |
 | `pedidos` | Tabela de pedidos da HU-015, com a marca de cancelado da HU-017, lida pelo `IDetalheDiaRepository` | Vazia até a HU-015 e a HU-017 |
 
 ## Fechamento

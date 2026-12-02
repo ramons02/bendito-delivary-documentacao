@@ -83,7 +83,7 @@ Como responsável pelo caixa, quero estornar uma movimentação lançada por eng
 - Dia sem nenhuma movimentação: a listagem mostra `Ainda não houve lançamentos neste dia.`, e a resposta traz a lista vazia.
 - Duas movimentações com o mesmo horário de registro: a de maior identificador, que foi gravada depois, aparece antes.
 - Venda em dinheiro recebida com o valor exato (troco zero): a linha não mostra recebido nem troco.
-- Venda de pedido (HU-015): aparece como as demais vendas, com a descrição montada pelo pedido. O cancelamento do pedido ao estornar a venda pela listagem é da HU-017.
+- Venda de pedido (HU-015): aparece como as demais vendas, com a descrição montada pelo pedido. O pedido fica cancelado ao estornar a venda pela listagem, porque a HU-017 deriva o cancelado do estorno da venda ligada, sem mudar o estorno.
 - Movimentação estornada: continua visível, marcada como estornada, com `Estornada em dd/mm/aaaa às hh:mm`, sem `Estornar`, e fora de todos os totais.
 - Dia em que todas as movimentações foram estornadas: a listagem mostra todas marcadas, os totais ficam zerados e o dia ainda pode ser encerrado, porque as movimentações continuam registradas (HU-002).
 - Segundo estorno da mesma movimentação, por outra aba ou por requisição direta: recusado com `Esta movimentação já foi estornada.`, sem mudar a data e a hora do primeiro estorno.
@@ -159,7 +159,7 @@ Como responsável pelo caixa, quero estornar uma movimentação lançada por eng
 - O dia em andamento, a leitura do dia atual e o estado vazio são da HU-001. O encerramento, a guarda `DiaLancamentoGuard`, a interpretação do `diaId` e as mensagens de dia não encontrado e de dia encerrado são da HU-002.
 - O painel e o pedido do resumo são da HU-006. Esta história só chama o pedido do resumo depois do estorno e compartilha com ele a recarga do dia atual.
 - O fechamento é da HU-008, a listagem do dia encerrado no detalhe é da HU-010 e a exportação, com a data e a hora do estorno, é da HU-011. Elas podem pedir a listagem de um dia encerrado, que o servidor já devolve.
-- O pedido (HU-015) lança vendas com origem `PEDIDO`, que aparecem na listagem como as demais. O cancelamento do pedido, e o cancelamento do pedido quando a venda dele é estornada pela listagem (Artigo VIII), são da HU-017, que estende o estorno desta história.
+- O pedido (HU-015) lança vendas com origem `PEDIDO`, que aparecem na listagem como as demais. O cancelamento do pedido, e o cancelamento do pedido quando a venda dele é estornada pela listagem (Artigo VIII), são da HU-017, que deriva o cancelado do estorno da venda ligada e cancela pelo estorno desta história, sem mudá-lo.
 - Existe um único caixa e um único perfil de administrador, por isso não há atualização periódica da listagem. A autenticação é da HU-013.
 - Data e hora usam o fuso do restaurante configurado no servidor, e não o relógio do dispositivo do operador.
 - Os textos fixos da tela são: `Movimentações do dia`, `Venda`, `Saída`, `Saiu`, `Recebido R$ X, troco R$ Y`, `Estornada`, `Estornada em dd/mm/aaaa às hh:mm`, `Estornar`, `Confirmar estorno`, `Cancelar`, `Ainda não houve lançamentos neste dia.`, `Carregando as movimentações do dia.`, `Não foi possível atualizar as movimentações.`, `Tentar de novo` e `Não foi possível estornar a movimentação.`. As mensagens fixas novas do servidor são duas: `Movimentação não encontrada.` e `Esta movimentação já foi estornada.`.

@@ -9,7 +9,7 @@ Guia para provar, de ponta a ponta, que o detalhe de um dia encerrado mostra os 
 - Sessão de administrador válida. A proteção das rotas depende da HU-013.
 - Os lançamentos são criados pelas rotas das HU-003, HU-004 e HU-005, o estorno pela rota da HU-007 e o encerramento com a conferência pela rota da HU-008.
 - Para o ponta a ponta de API, PostgreSQL real via Testcontainers ou uma instância local.
-- Cada pedido de merge executa só os cenários das histórias que entrega. Primeiro pedido, com a Preparação e as Histórias 1 e 2: cenários 1 a 10, e o cenário 18 do guia rápido da spec 009. Segundo pedido, com a História 3, depois da HU-015, da HU-017 e da HU-018: cenários 11 e 12.
+- Cada pedido de merge executa só os cenários das histórias que entrega. Primeiro pedido, com a Preparação e as Histórias 1 e 2: cenários 1 a 10, e o cenário 18 do guia rápido da spec 009. Pedidos de merge da HU-018, que executam a História 3 por referência, depois da HU-015 e da HU-017: cenários 11 e 12.
 
 ## Cenário 1: detalhe de um dia com sobra
 
