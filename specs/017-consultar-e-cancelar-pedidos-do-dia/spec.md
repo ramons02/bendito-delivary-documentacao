@@ -166,7 +166,7 @@ Como responsável pelo caixa, quero abrir a janela de um pedido do dia a partir 
 - O estorno, a coluna `estornado_em`, a regra de formato dos identificadores e a listagem de movimentações são da HU-007; o estorno não muda.
 - A guarda de dia encerrado e as mensagens de dia são da HU-002; o dia atual é da HU-001.
 - O painel (HU-006) e a listagem de movimentações (HU-007) refletem o cancelamento quando a aba de vendas do dia volta a ser exibida.
-- A janela do pedido (`JanelaPedido`), com o cupom (`CupomPedido`), a marca de cancelado e a leitura de um pedido, é da HU-016 (spec 016), que também acrescenta ao `PedidoDTO` os campos `cancelado` e `canceladoEm` usados aqui. As mensagens do WhatsApp são da HU-021, ainda não especificada.
+- A janela do pedido (`JanelaPedido`), com o cupom (`CupomPedido`), a marca de cancelado e a leitura de um pedido, é da HU-016 (spec 016), que também acrescenta ao `PedidoDTO` os campos `cancelado` e `canceladoEm` usados aqui. As mensagens do WhatsApp são da HU-021 (spec 021).
 - A relação de itens vendidos (HU-018) deixa de contar o pedido cancelado e é atualizada na mesma aba depois de um cancelamento, pela propriedade `aoCancelarPedido` da `ListaPedidos` (spec 018).
 - Os pedidos de um dia encerrado aparecem no detalhe do dia (HU-010), que lê a mesma situação cancelado; consultar pedidos de dias encerrados na aba `Pedidos` está fora do escopo.
 - Editar itens de um pedido já registrado está fora do escopo.
