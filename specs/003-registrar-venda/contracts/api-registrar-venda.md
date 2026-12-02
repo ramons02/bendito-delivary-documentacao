@@ -10,7 +10,7 @@ A rota exige sessão de administrador. Sem sessão válida, responde `401`. A au
 
 O `diaId` do caminho é o dia que a tela exibe. O servidor trava a linha desse dia, confere se ele é o dia em andamento e só então grava a venda, tudo na mesma transação. Se o dia já estiver encerrado ou não for mais o dia em andamento, a venda é recusada e nada é gravado. É a guarda `DiaLancamentoGuard` da HU-002.
 
-A rota é a de lançamentos do dia. O corpo traz o tipo, e nesta história só `VENDA` é aceito. A saída entra pela HU-005 na mesma rota, sem mudar o que está aqui.
+A rota é a de lançamentos do dia. O corpo traz o tipo, e nesta história só `VENDA` é aceito. A saída entra pela HU-005 na mesma rota, sem mudar a rota nem os campos da venda. Ver a nota de extensão da HU-005 no fim deste contrato.
 
 ### Corpo da requisição
 
@@ -32,7 +32,9 @@ A rota é a de lançamentos do dia. O corpo traz o tipo, e nesta história só `
 | `formaPagamento` | texto | sim | `DINHEIRO`, `PIX`, `CARTAO_CREDITO`, `CARTAO_DEBITO`, `VOUCHER_VR` ou `PAGO_ONLINE_APP` |
 | `descricao` | texto | não | No máximo 80 caracteres depois de remover os espaços das pontas. Vazia vale como ausente |
 
-A tela não envia data, hora, origem nem identificador da venda. O servidor define o horário, a origem `MANUAL` e o identificador. Campos desconhecidos no corpo são ignorados.
+Os exemplos abaixo são os da HU-003 isolada. Depois da HU-004, a venda com `formaPagamento` `DINHEIRO` passa a exigir também `valorRecebido`. O exemplo acima, que usa `DINHEIRO`, vale para as demais formas de pagamento trocando só o `formaPagamento`. Para `DINHEIRO`, ele ganha `valorRecebido` no corpo e `valorRecebido` e `troco` na resposta. Nas demais formas, a resposta também traz `valorRecebido` e `troco`, como `null`. Ver `specs/004-calculadora-de-troco/contracts/api-calculadora-de-troco.md`.
+
+A tela não envia data, hora, origem nem identificador da venda. O servidor define o horário, a origem `MANUAL` e o identificador. Campos desconhecidos no corpo são ignorados, exceto `valorRecebido`, que a HU-004 passa a recusar nas formas de pagamento que não são `DINHEIRO`, e `categoria` e `origemRecurso`, que a HU-005 passa a recusar na venda.
 
 O valor viaja como texto, e não como número, para que um valor com formato inválido seja recusado com o campo indicado. Se fosse número, um texto no lugar dele falharia na leitura do corpo e cairia na resposta genérica de erro interno.
 
@@ -70,7 +72,7 @@ Código `201`. O corpo é a venda gravada, direto, como o `ItemCardapioControlle
 
 | Código | Código de erro | Situação |
 |---|---|---|
-| `400` | `CAMPO_INVALIDO` | Campo faltando ou inválido: `tipo`, `valor`, `canal`, `formaPagamento` ou `descricao` |
+| `400` | `CAMPO_INVALIDO` | Campo faltando ou inválido: `tipo`, `valor`, `canal`, `formaPagamento` ou `descricao`. A HU-004 acrescenta `valorRecebido`, com as mensagens do contrato dela, e a HU-005 acrescenta `categoria` e `origemRecurso`, com as mensagens do contrato dela |
 | `401` | `NAO_AUTENTICADO` | Sem sessão de administrador válida |
 | `404` | `DIA_NAO_ENCONTRADO` | O `diaId` não corresponde a nenhum dia |
 | `422` | `DIA_ENCERRADO` | O dia informado está encerrado, ou não é mais o dia em andamento, e não aceita escrita |
@@ -95,11 +97,11 @@ Os erros de campo são lançados como `FieldValidationException`, de `core/excep
 }
 ```
 
-O servidor informa o primeiro campo com problema, na ordem `tipo`, `valor`, `canal`, `formaPagamento`, `descricao`. Dentro do campo `valor`, as verificações seguem esta ordem: formato, casas decimais, maior que zero, teto. Assim `100000.00` recebe a mensagem do teto, `10.555` a das casas decimais e `-5.00` a de maior que zero. A tela valida todos os campos antes de enviar e mostra todos os que faltam de uma vez. A tela identifica o campo pelo texto entre colchetes.
+O servidor informa o primeiro campo com problema, na ordem `tipo`, `valor`, `canal`, `formaPagamento`, `descricao`. A HU-004 acrescenta `valorRecebido` entre `formaPagamento` e `descricao`, e a HU-005 acrescenta `categoria` e `origemRecurso` entre `valorRecebido` e `descricao`, sem mudar a ordem dos demais. Dentro do campo `valor`, as verificações seguem esta ordem: formato, casas decimais, maior que zero, teto. Assim `100000.00` recebe a mensagem do teto, `10.555` a das casas decimais e `-5.00` a de maior que zero. A tela valida todos os campos antes de enviar e mostra todos os que faltam de uma vez. A tela identifica o campo pelo texto entre colchetes.
 
 | Campo | Situação | Mensagem fixa |
 |---|---|---|
-| `tipo` | Ausente ou diferente de `VENDA` | `[tipo] Informe o tipo do lançamento.` |
+| `tipo` | Ausente ou diferente de `VENDA`. A HU-005 passa a aceitar também `SAIDA` | `[tipo] Informe o tipo do lançamento.` |
 | `valor` | Ausente ou com formato inválido | `[valor] Informe um valor válido, em reais.` |
 | `valor` | Menor ou igual a zero | `[valor] Informe um valor maior que zero.` |
 | `valor` | Acima de 99999.99 | `[valor] O valor da venda deve ser de no máximo R$ 99.999,99.` |
@@ -136,10 +138,12 @@ Nenhuma alteração no `core/` é necessária. As exceções vêm de `core/excep
 
 - HU-007: entrega a coluna `estornado_em` do lançamento (nula quando não estornado) e o estorno. Esta história não lê nem grava essa coluna, e a resposta não traz `estornado`.
 
-## Extensões previstas, sem mudar este contrato
+## Extensões previstas
 
-- HU-004: pode acrescentar um campo opcional de valor recebido, sem quebrar quem não o envia.
-- HU-005: acrescenta o tipo `SAIDA` com seus campos, na mesma rota.
+As extensões abaixo não mudam a rota nem os campos já definidos aqui. Cada uma cita a nova regra que traz.
+
+- HU-004: extensão compatível quanto aos campos e à rota, que só acrescenta `valorRecebido` ao corpo e `valorRecebido` e `troco` à resposta, sem alterar nenhum campo existente. As mudanças de comportamento são duas: `valorRecebido` passa a ser obrigatório quando `formaPagamento` é `DINHEIRO`, então uma venda em dinheiro sem ele deixa de ser aceita, e passa a ser proibido nas outras formas, onde antes seria ignorado como campo desconhecido. Está em `specs/004-calculadora-de-troco/contracts/api-calculadora-de-troco.md`. A ordem das verificações ganha `valorRecebido` entre `formaPagamento` e `descricao`.
+- HU-005: extensão compatível quanto à rota e aos campos da venda, que acrescenta o tipo `SAIDA` com `categoria` e `origemRecurso`, na mesma rota, e acrescenta `categoria` e `origemRecurso` nulos à resposta da venda. As mudanças de comportamento são duas: o tipo `SAIDA` passa a ser aceito, e a venda que traga `categoria` ou `origemRecurso` passa a ser recusada, quando esses campos seriam ignorados como desconhecidos. A ordem das verificações ganha `categoria` e `origemRecurso` entre `valorRecebido` e `descricao`. Está em `specs/005-registrar-saida/contracts/api-registrar-saida.md`.
 - HU-015: lança a venda de um pedido por dentro do back-end, com `origem` igual a `PEDIDO`, sem usar esta rota. A resposta desta rota já traz `origem`, então a leitura não muda.
 
 ## Contrato do front-end

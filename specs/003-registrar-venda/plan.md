@@ -138,7 +138,7 @@ bendito-delivary-app/
 | HU-003 (esta) | Registro da venda, validação de campos, recusa em dia encerrado, formulário limpo depois do sucesso | Troco, totais, listagem, estorno |
 | HU-001 | Dia em andamento e a tabela de lançamentos | O registro da venda |
 | HU-002 | Guarda de dia encerrado e mensagem fixa de `DIA_ENCERRADO` | Os campos da venda |
-| HU-004 | Calculadora de troco e, se decidir, o valor recebido | O registro da venda, que esta história entrega |
+| HU-004 | Calculadora de troco, valor recebido e troco gravado | O registro da venda, que esta história entrega |
 | HU-005 | Saída, na mesma rota | O tipo `VENDA` |
 | HU-006 | Totais do painel | A gravação da venda |
 | HU-007 | Listagem e estorno | A gravação da venda |

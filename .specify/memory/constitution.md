@@ -2,6 +2,13 @@
 
 <!--
 Relatório de impacto da sincronização
+Mudança de versão: 1.1.0 para 1.2.0 (MINOR)
+Emenda 1.2.0: acrescenta ao Artigo VIII as regras do pagamento em dinheiro (valor recebido, troco e
+  efeito na gaveta), que a HU-004 e a HU-015 já aplicavam. Motivo: regra geral de negócio precisa estar
+  na constituição (Artigo IX). Artefatos dependentes conferidos: HU-004, HU-015, HU-016, spec 003 e
+  spec 004, que já descrevem o mesmo comportamento. Modelos do SpecKit sem mudança necessária.
+
+Histórico da versão 1.1.0
 Mudança de versão: 1.0.0 para 1.1.0 (MINOR)
 Emenda 1.1.0: adiciona o Artigo XIII Repositórios, com o papel de cada um dos quatro repositórios.
   Nenhum artigo existente foi alterado. Modelos do SpecKit sem mudança necessária.
@@ -109,6 +116,7 @@ A arquitetura do back-end segue a skill `java-arquitetura`, o padrão modular `c
 
 * Dinheiro em gaveta é a soma das vendas em dinheiro, menos as saídas cuja origem é a gaveta.
 * No fechamento, o valor esperado em gaveta é o dinheiro em gaveta mais o troco que já estava na gaveta antes das vendas, informado de forma opcional na hora do fechamento. Se não for informado, vale zero.
+* Na venda paga em dinheiro, o valor recebido do cliente não pode ser menor que o valor da venda. O troco é o valor recebido menos o valor da venda, é guardado com a venda e não entra em nenhum total. No dinheiro em gaveta entra só o valor da venda.
 * Recebimentos digitais somam as vendas em PIX, cartão de crédito, cartão de débito, voucher e pago online.
 * Total de entradas é a soma de todas as vendas.
 * Despesas são todas as saídas que não são sangria: pagamento de motoboy, compra de insumos, compra emergencial e outras despesas.
@@ -223,4 +231,4 @@ O projeto é dividido em quatro repositórios, todos na conta `ramons02` do GitH
 * Todo pedido de merge confere a conformidade com os Artigos IV, X, XI, XII e XIII. Complexidade fora do padrão precisa de justificativa escrita no próprio pedido.
 * Orientação para o dia a dia: `docs/RASTREABILIDADE.md` liga cada história ao protótipo, e a skill `java-arquitetura` guia o back-end.
 
-**Versão**: 1.1.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-11-30
+**Versão**: 1.2.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-01

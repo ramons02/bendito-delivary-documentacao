@@ -90,7 +90,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 ## Nomenclatura das classes do módulo
 
 - **Decisão**: seguir o módulo `cardapio` existente, com `DiaModel`, `DiaDTO`, `DiaMapper`, `IDiaRepository`, `DiaRepositoryImpl`, `IDiaService`, `DiaService`, `IDiaValidation`, `DiaValidation` e `DiaController`, no pacote `br.com.beneditofogao.business.dia`.
-- **Justificativa**: é o padrão real do repositório e o que o Artigo XII descreve. O plano inicial da HU-001 usou `br.com.benditofogao` e nomes sem `Model` e sem interface, o que não corresponde ao código.
+- **Justificativa**: é o padrão real do repositório e o que o Artigo XII descreve. O plano inicial da HU-001 usou `br.com.beneditofogao` e nomes sem `Model` e sem interface, o que não corresponde ao código.
 - **Alternativas consideradas**: manter a nomenclatura do plano da HU-001, o que criaria dois padrões no mesmo pacote.
 
 ## Estratégia de testes

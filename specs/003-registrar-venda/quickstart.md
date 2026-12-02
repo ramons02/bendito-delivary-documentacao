@@ -4,7 +4,7 @@ Guia para provar, de ponta a ponta, que a venda é registrada, validada e proteg
 
 ## Pré-requisitos
 
-- Back-end do repositório `bendito-delivary-api` compilado e com PostgreSQL disponível, com as migrations até a V4 aplicadas.
+- Back-end do repositório `bendito-delivary-api` compilado e com PostgreSQL disponível, com as migrations até a V4 aplicadas, ou até a V5 se a HU-004 já foi entregue.
 - Front-end do repositório `bendito-delivary-app` instalado.
 - Sessão de administrador válida para as chamadas de API. A proteção das rotas depende da HU-013 (login do administrador).
 - Um dia em andamento, criado pela HU-001, e o `diaId` dele, um número como `17`.
@@ -13,7 +13,7 @@ Guia para provar, de ponta a ponta, que a venda é registrada, validada e proteg
 
 ## Cenário 1: registrar uma venda completa
 
-1. Chame `POST /api/v1/dias/{diaId}/lancamentos` com `tipo` `VENDA`, `valor` `32.50`, `canal` `WHATSAPP_BALCAO`, `formaPagamento` `DINHEIRO` e `descricao` `Marmita grande`.
+1. Chame `POST /api/v1/dias/{diaId}/lancamentos` com `tipo` `VENDA`, `valor` `32.50`, `canal` `WHATSAPP_BALCAO`, `formaPagamento` `DINHEIRO` e `descricao` `Marmita grande`. Depois da HU-004, envie também `valorRecebido` `50.00`, porque dinheiro passa a exigi-lo (ajuste da T044 da HU-004).
 2. Confira que a resposta é `201` e traz `id` e `diaId` como números, `valor` igual a `32.50`, `origem` igual a `MANUAL` e `registradoEm` com o horário do servidor.
 3. Confira que a venda está gravada no dia e que o horário não veio da requisição.
 4. Abra a tela do dia e confirme que a venda aparece no topo da listagem e que os totais mudaram.
@@ -28,6 +28,8 @@ Resultado esperado: a venda fica no dia em andamento, com horário automático.
 Resultado esperado: a descrição é opcional, e texto só com espaços vale como ausente.
 
 ## Cenário 3: dinheiro e formas digitais
+
+Depois da HU-004, a venda em dinheiro deste cenário leva `valorRecebido` não menor que o valor, e as formas digitais não o levam (ajuste da T044 da HU-004).
 
 1. Registre uma venda com cada uma das seis formas de pagamento.
 2. Confira que cada venda guarda o código da forma de pagamento informado.

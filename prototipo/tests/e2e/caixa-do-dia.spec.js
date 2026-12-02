@@ -149,6 +149,26 @@ test.describe('Calculadora de troco', () => {
     }
   })
 
+  test('trocar a forma de pagamento descarta o valor recebido', async ({ page }) => {
+    await abrirSistema(page, dadosBase())
+    await form(page).getByLabel('Valor da venda').fill('25')
+    await form(page).getByRole('radio', { name: 'Dinheiro', exact: true }).click()
+    await form(page).getByLabel('Valor recebido do cliente').fill('50')
+    await form(page).getByRole('radio', { name: 'Cartão de Débito', exact: true }).click()
+    await expect(page.getByLabel('Valor recebido do cliente')).toHaveCount(0)
+    await form(page).getByRole('radio', { name: 'Dinheiro', exact: true }).click()
+    await expect(form(page).getByLabel('Valor recebido do cliente')).toHaveValue('')
+    await expect(troco(page)).toContainText('Informe o valor da venda e o valor recebido para ver o troco.')
+  })
+
+  test('dinheiro sem valor recebido pede quanto o cliente entregou e não registra', async ({ page }) => {
+    await abrirSistema(page, dadosBase())
+    await form(page).getByRole('radio', { name: 'Dinheiro', exact: true }).click()
+    await form(page).getByRole('button', { name: 'Registrar venda' }).click()
+    await expect(form(page)).toContainText('Informe quanto o cliente entregou, em reais.')
+    await expect(page.getByText('Ainda não houve lançamentos neste dia.')).toBeVisible()
+  })
+
   test('sem o valor da venda não há atalho de valor exato', async ({ page }) => {
     await abrirSistema(page, dadosBase())
     await form(page).getByRole('radio', { name: 'Dinheiro', exact: true }).click()
@@ -241,9 +261,21 @@ test.describe('Painel do dia e fórmulas do Artigo VIII', () => {
     }
   })
 
-  test('o troco que já estava na gaveta entra na conta da gaveta', async ({ page }) => {
+  test('o troco que já estava na gaveta não entra no painel, só no fechamento', async ({ page }) => {
     await abrirSistema(page, dadosBase({ dia: diaDeHoje({ trocoInicial: 150, movs: [venda(40, 'Dinheiro')] }) }))
-    await expect(valorKpi(page, 'Dinheiro em gaveta')).toHaveText(brl(190))
+    await expect(valorKpi(page, 'Dinheiro em gaveta')).toHaveText(brl(40))
+  })
+
+  test('a venda e a saída atualizam o painel sem recarregar a página', async ({ page }) => {
+    await abrirSistema(page, dadosBase({ dia: diaDeHoje() }))
+    await expect(valorKpi(page, 'Dinheiro em gaveta')).toHaveText(brl(0))
+    await lancarVenda(page, { valor: '80', canal: 'WhatsApp/Balcão', pagamento: 'Dinheiro', recebido: '100' })
+    await expect(valorKpi(page, 'Dinheiro em gaveta')).toHaveText(brl(80))
+    await expect(valorKpi(page, 'Total de entradas')).toHaveText(brl(80))
+    await lancarSaida(page, { valor: '30', categoria: 'Sangria', origem: 'Dinheiro da gaveta' })
+    await expect(valorKpi(page, 'Dinheiro em gaveta')).toHaveText(brl(50))
+    await expect(valorKpi(page, 'Sangrias')).toHaveText(brl(30))
+    await expect(valorKpi(page, 'Resultado do dia')).toHaveText(brl(80))
   })
 
   test('dinheiro em gaveta negativo é destacado, sem bloquear o lançamento', async ({ page }) => {
@@ -259,6 +291,7 @@ test.describe('Painel do dia e fórmulas do Artigo VIII', () => {
     await abrirSistema(page, dadosBase({ dia: diaDeHoje({ movs: [venda(10, 'PIX'), saida(40, 'Compra de Insumos', 'Conta/PIX')] }) }))
     await expect(valorKpi(page, 'Resultado do dia')).toHaveText(brl(-30))
     await expect(kpi(page, 'Resultado do dia')).toHaveClass(/kpi-alerta/)
+    await expect(kpi(page, 'Resultado do dia')).toContainText('Atenção: o resultado do dia está negativo.')
   })
 })
 

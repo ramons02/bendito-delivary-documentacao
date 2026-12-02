@@ -62,7 +62,7 @@ O back-end e o front-end vivem em repositórios próprios. O desenho abaixo é o
 
 ```text
 bendito-delivary-api/
-├── src/main/java/br/com/benditofogao/
+├── src/main/java/br/com/beneditofogao/
 │   ├── core/
 │   │   ├── controller/
 │   │   ├── service/
@@ -86,7 +86,7 @@ bendito-delivary-api/
 │           ├── LancamentoModel.java      (criado nesta HU, com a tabela lancamento)
 │           └── (interfaces I e Impl de repositório e serviço, no padrão do módulo cardapio)
 ├── src/main/resources/db/migration/      (V2 cria dia e lancamento)
-└── src/test/java/br/com/benditofogao/business/dia/   (sufixo Test para unitário, IT para ponta a ponta e regressão)
+└── src/test/java/br/com/beneditofogao/business/dia/   (sufixo Test para unitário, IT para ponta a ponta e regressão)
 
 bendito-delivary-app/
 ├── src/

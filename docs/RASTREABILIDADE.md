@@ -23,17 +23,17 @@ HU-003 Registrar venda
 
 HU-004 Calculadora de troco
 * Tela: Vendas do dia, aba Nova venda, pagamento em dinheiro
-* Componentes: `FormVenda.jsx`
+* Componentes: `FormVenda.jsx`, `BlocoTroco.jsx`
 * Validação: Em validação
 
 HU-005 Registrar saída
 * Tela: Vendas do dia, aba Nova saída
-* Componentes: `FormSaida.jsx`
+* Componentes: `Lancar.jsx`, `FormSaida.jsx`, `CampoValor.jsx`, `Opcoes.jsx`
 * Validação: Em validação
 
 HU-006 Painel de resumo do dia
 * Tela: Vendas do dia
-* Componentes: `Painel.jsx`, `utils.js` (função de cálculo)
+* Componentes: `Painel.jsx`, `utils.js` (função de cálculo e valor esperado em gaveta do fechamento)
 * Validação: Em validação
 
 HU-007 Listar e estornar movimentações

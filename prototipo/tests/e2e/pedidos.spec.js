@@ -84,6 +84,24 @@ test.describe('Montar e registrar pedido', () => {
     await expect(cupom(page).locator('.cupom-dados')).toContainText(`Troco${brl(22)}`)
   })
 
+  test('pedido em dinheiro sem valor recebido pede quanto o cliente entregou e trocar a forma descarta o recebido', async ({ page }) => {
+    await abrirSistema(page, dadosBase(), { aba: 'Pedidos' })
+    await adicionar(page, 'Marmita grande')
+    const f = formPedido(page)
+    await f.getByLabel('Nome do cliente').fill('Paulo')
+    await f.getByRole('radio', { name: 'iFood', exact: true }).click()
+    await f.getByRole('radio', { name: 'Dinheiro', exact: true }).click()
+    await f.getByRole('button', { name: 'Registrar pedido' }).click()
+    await expect(f).toContainText('Informe quanto o cliente entregou, em reais.')
+    await expect(cupom(page)).toHaveCount(0)
+    await f.getByLabel('Valor recebido do cliente').fill('50')
+    await f.getByRole('radio', { name: 'PIX', exact: true }).click()
+    await expect(page.getByLabel('Valor recebido do cliente')).toHaveCount(0)
+    await f.getByRole('radio', { name: 'Dinheiro', exact: true }).click()
+    await expect(f.getByLabel('Valor recebido do cliente')).toHaveValue('')
+    await expect(f).not.toContainText('Informe quanto o cliente entregou, em reais.')
+  })
+
   test('registrar lança a venda no dia com número, cliente, canal e pagamento', async ({ page }) => {
     await abrirSistema(page, dadosBase(), { aba: 'Pedidos' })
     await montarEEnviar(page, { cliente: 'Maria', itens: [['Marmita grande', 2]], canal: 'iFood', pagamento: 'Cartão de Crédito' })

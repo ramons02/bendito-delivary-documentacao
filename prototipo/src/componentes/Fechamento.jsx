@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { brl, calcular, arred, parseValor, situacaoDiferenca } from '../utils.js'
+import { brl, esperadoEmGaveta, arred, parseValor, situacaoDiferenca } from '../utils.js'
 import CampoValor from './CampoValor.jsx'
 
 export default function Fechamento({ dia, onCancelar, onEncerrar }) {
@@ -10,7 +10,7 @@ export default function Fechamento({ dia, onCancelar, onEncerrar }) {
   const [erroFundo, setErroFundo] = useState('')
   const [apuracao, setApuracao] = useState({ contado: 0, fundo: 0 })
 
-  const esperado = calcular({ ...dia, trocoInicial: apuracao.fundo }).gaveta
+  const esperado = esperadoEmGaveta(dia, apuracao.fundo)
   const diferenca = arred(apuracao.contado - esperado)
   const sit = situacaoDiferenca(diferenca)
 

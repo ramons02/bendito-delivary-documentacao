@@ -63,8 +63,13 @@ export function calcular(dia) {
     despesas,
     sangrias,
     resultado: arred(entradas - despesas),
-    gaveta: arred(dia.trocoInicial + vendasDinheiro - saidasGaveta),
+    gaveta: arred(vendasDinheiro - saidasGaveta),
   }
+}
+
+// Valor esperado em gaveta no fechamento: o dinheiro em gaveta mais o troco que já estava na gaveta (Art. VIII).
+export function esperadoEmGaveta(dia, trocoInicial = 0) {
+  return arred(calcular(dia).gaveta + trocoInicial)
 }
 
 // Soma os totais de vários dias encerrados.
