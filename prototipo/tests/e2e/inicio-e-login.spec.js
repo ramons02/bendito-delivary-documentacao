@@ -98,6 +98,23 @@ test.describe('Login do administrador', () => {
     await expect(page.getByRole('alert')).toHaveText('Usuário ou senha incorretos.')
   })
 
+  test('a contagem do bloqueio usa o singular com 1 segundo', async ({ page }) => {
+    await page.clock.install()
+    await irParaLogin(page)
+    for (let i = 0; i < 5; i++) {
+      await tentar(page, 'admin', `errada-${i}`)
+      await expect(page.getByRole('alert')).toBeVisible()
+    }
+    await expect(page.getByRole('alert')).toHaveText(
+      'Muitas tentativas erradas. O login está bloqueado por 30 segundos.'
+    )
+    await page.clock.runFor(29_200)
+    await expect(page.getByRole('alert')).toHaveText(
+      'Muitas tentativas erradas. O login está bloqueado por 1 segundo.'
+    )
+    await expect(page.getByRole('alert')).not.toContainText('1 segundos')
+  })
+
   test('na quarta tentativa errada ainda não bloqueia', async ({ page }) => {
     await irParaLogin(page)
     for (let i = 0; i < 4; i++) await tentar(page, 'admin', `errada-${i}`)

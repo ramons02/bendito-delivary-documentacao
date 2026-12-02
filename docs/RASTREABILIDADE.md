@@ -63,22 +63,22 @@ HU-011 Exportar relatórios
 
 HU-012 Página inicial
 * Tela: Apresentação
-* Componentes: `Inicio.jsx`
+* Componentes: `Inicio.jsx`, `App.jsx` (escolha entre início, login e sistema), regras `ini-` em `estilos.css`
 * Validação: Em validação
 
 HU-013 Login do administrador
 * Tela: Login
-* Componentes: `Login.jsx`, `App.jsx` (sessão), `Cabecalho.jsx` (botão Sair)
+* Componentes: `Login.jsx` (contagem do bloqueio no singular e no plural), `App.jsx` (sessão), `Cabecalho.jsx` (botão Sair)
 * Validação: Em validação
 
 HU-014 Cardápio de itens
 * Tela: Cardápio
-* Componentes: `Cardapio.jsx`
+* Componentes: `Cardapio.jsx`, `App.jsx` (itens do cardápio), `Cabecalho.jsx` (aba Cardápio)
 * Validação: Em validação
 
 HU-015 Montar e registrar pedido
 * Tela: Pedidos
-* Componentes: `Pedidos.jsx` (inclui o telefone opcional), `BlocoTroco.jsx`, `App.jsx` (registro do pedido e da venda)
+* Componentes: `Pedidos.jsx` (inclui o telefone opcional), `BlocoTroco.jsx`, `App.jsx` (registro do pedido e da venda), `utils.js` (telefone só com dígitos), `Cabecalho.jsx` (aba Pedidos)
 * Validação: Em validação
 
 HU-016 Imprimir e reimprimir pedido
