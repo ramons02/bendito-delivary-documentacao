@@ -78,7 +78,7 @@ Resultado esperado: a falha não apaga nem inventa linhas, e a resposta antiga n
 3. Na segunda aba, tente registrar uma venda.
 4. Confira a recusa com a mensagem de dia encerrado, que a tela passa a exibir o dia em andamento atual, que as linhas do dia antigo somem enquanto a listagem do dia novo carrega e que a listagem do dia novo mostra `Ainda não houve lançamentos neste dia.`.
 5. Confira na rede uma única recarga do dia atual, compartilhada entre o painel e a listagem.
-6. Repita os passos 1 e 2 e, na segunda aba, volte à aba de vendas do dia sem lançar. Confira que a listagem do dia antigo chega com as linhas e sem `Estornar`.
+6. Repita os passos 1 e 2 e, na segunda aba, volte à aba de vendas do dia sem lançar. Confira que a tela passa ao dia em andamento atual, com a listagem dele, porque a volta abre a tela de novo e lê o dia atual. A listagem do dia antigo com `estado` `ENCERRADO` e sem `Estornar` é conferida pela API no cenário 6 e, na tela, pelo teste Vitest da atualização da listagem.
 
 Resultado esperado: a listagem nunca mostra linhas de um dia no lugar de outro.
 
@@ -165,3 +165,14 @@ Os comandos exatos de execução são os dos repositórios de código, conforme 
 - Tela: Playwright em computador e em largura de celular, para cada fluxo afetado.
 
 Este guia não substitui a suíte do repositório. A suíte é a prova exigida pelo Artigo XI.
+
+## Resultado da execução
+
+Executado em 02/12/2026 sobre a `main` com a HU-007, com a API e o app rodando localmente sobre um PostgreSQL novo, com as migrations até a V8. A tela foi conferida no navegador em largura de computador (1280) e de celular (390).
+
+- Cenários de API (1, 2, 4, 5, 6, 9, 10, 11, 12, 13, 14 e 16): 37 verificações, todas aprovadas. No cenário 14, o encerramento entrou antes do estorno, que foi recusado como dia encerrado sem gravar `estornado_em`, um dos dois desfechos aceitos.
+- Cenários de tela (1, 2, 3, 4, 7, 8, 9, 10, 11, 12 e 15): 27 verificações em cada largura, todas aprovadas depois do ajuste do passo 6 do cenário 8. A primeira execução desse passo esperava a listagem do dia antigo; a tela passou ao dia em andamento atual, que é o comportamento da abertura da tela desde a HU-001, e o passo e o caso de borda da spec foram alinhados a ele.
+- Cenário 13 do guia rápido da HU-006, estorno recalcula o painel: aprovado na tela e pela API.
+- Passos condicionados à HU-007 do guia rápido da HU-002 (cenários 3, 7 e 9): aprovados pelos cenários 12 e 16 deste guia.
+- Passo 6 do cenário 9, estorno depois da meia-noite: não executado à mão, porque depende do relógio; coberto pelo `LancamentoEstornoIT`, que estorna com o relógio depois da meia-noite.
+
