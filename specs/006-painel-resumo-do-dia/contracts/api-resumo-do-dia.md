@@ -113,7 +113,7 @@ Nenhuma alteração no `core/` é necessária. As exceções vêm de `core/excep
 ## Contrato do front-end
 
 - `resumoDiaService.obterResumo(diaId)` chama `GET /api/v1/dias/{diaId}/resumo` e devolve o resumo.
-- A tela chama o serviço ao abrir o dia exibido, sempre que a aba de vendas do dia volta a ser exibida e depois de registrar uma venda, de registrar uma saída e de estornar uma movimentação, sem recarregar a página e sem atualização periódica. Quando as HU-015 e HU-017 existirem, também depois de registrar e de cancelar um pedido.
+- A tela chama o serviço ao abrir o dia exibido, sempre que a aba de vendas do dia volta a ser exibida e depois de registrar uma venda, de registrar uma saída e de estornar uma movimentação, sem recarregar a página e sem atualização periódica. Registrar e cancelar um pedido (HU-015 e HU-017) acontecem na aba de pedidos, que não mostra o painel: ele os reflete porque pede o resumo quando a aba de vendas do dia volta a ser exibida, sem chamada a partir da aba de pedidos (spec 015).
 - Cada pedido leva uma numeração crescente. A tela só aplica a resposta do pedido mais recente e descarta as respostas de pedidos mais antigos que cheguem depois.
 - Enquanto o primeiro resumo do dia exibido não chegou, inclusive depois de uma troca do dia exibido, a tela mostra `Carregando os totais do dia.`, anunciado a leitor de tela como estado (`role="status"`), e não mostra zeros nem valores de outro dia.
 - Os valores são mostrados em reais, no formato `R$ 55,00`, e os negativos como `-R$ 50,00`, como no protótipo. A tela só formata o texto decimal recebido, sem somar nem arredondar.
