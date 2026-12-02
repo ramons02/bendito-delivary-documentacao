@@ -45,3 +45,11 @@ Lista dos tipos de achado que as rodadas do `analyze` já encontraram. A skill `
 - Tela que mostra dados do servidor: defina o que acontece na troca de dia, no primeiro carregamento com falha, no carregamento em andamento, com respostas fora de ordem e ao voltar para a aba depois de pedidos, e os papéis de acessibilidade (`status`, `alert`).
 - Tarefa que só roda quando outra HU entregar (coluna do estorno): dê dono único, marque `[condicionado HU-00X]` em todas as tarefas afetadas e diga em que pedido de merge cada uma entra.
 - Texto de moeda do `Intl.NumberFormat` traz espaço não separável: o teste normaliza.
+
+## Aprendido na HU-007
+
+- Leitura do dia exibido depois que outra aba o encerrou responde `200` com `estado` `ENCERRADO`, não `404`: diga o que a tela faz com essa resposta (esconder ações, quando trocar de dia).
+- Estado de tela exclusivo (uma confirmação aberta por vez): diga o que acontece ao abrir outra.
+- Comportamento definido só no contrato e nas tarefas (como a falha da recarga do dia atual) também precisa estar no FR da spec.
+- Antes de mandar ajustar uma spec vizinha, confira se o texto dela fica de fato errado: guia rápido que não lista todos os campos da resposta não muda quando o DTO ganha campos.
+- Tarefas `[condicionado HU-00X]` de várias specs: a HU dona as executa por referência, numa tarefa própria por spec de origem, e as specs de origem passam a citar o número dessas tarefas.

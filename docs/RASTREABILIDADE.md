@@ -38,7 +38,7 @@ HU-006 Painel de resumo do dia
 
 HU-007 Listar e estornar movimentações
 * Tela: Vendas do dia
-* Componentes: `ListaMovimentos.jsx`
+* Componentes: `ListaMovimentos.jsx`, `App.jsx` (função de estornar)
 * Validação: Em validação
 
 HU-008 Fechar o caixa do dia com conferência cega
