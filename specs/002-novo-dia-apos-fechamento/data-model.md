@@ -41,7 +41,7 @@ Representa uma venda ou uma saída que pertence a um dia de caixa. Os atributos 
 | `valor` | Valor do lançamento | Obrigatório, tratado pelas histórias de venda e de saída |
 | `registradoEm` | Data e hora do registro | Obrigatório; é o `data_hora_criacao` do `BaseModel` |
 | `ativo` | Campo do `BaseModel` | Sempre verdadeiro; nenhum lançamento é removido |
-| `estornadoEm` | Momento do estorno | Nulo quando não estornado. Coluna entregue pela HU-007, que ainda não tem spec; dependência explícita desta história |
+| `estornadoEm` | Momento do estorno | Nulo quando não estornado. Coluna entregue pela HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8); dependência explícita desta história |
 
 O `LancamentoModel` estende o `BaseModel` do `core/` e vive em `business/lancamento`, no padrão do módulo `cardapio`. A migration V2 cria as tabelas `dia` e `lancamento` (HU-001), a V3 adiciona `encerrado_em` (esta história) e a V4 traz os campos de venda (HU-003).
 

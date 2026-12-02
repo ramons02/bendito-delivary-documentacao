@@ -36,9 +36,9 @@ Conferido contra `.specify/memory/constitution.md`.
 - [x] Migration versionada e revisada no pedido de merge (Artigo XII)
 - [x] Impacto de versão avaliado e entrada prevista no `CHANGELOG.md` (Artigo X): proposta de MINOR, porque a rota de conferência é nova e o corpo do encerramento ganha campos obrigatórios numa rota que ainda não foi publicada em produção. A decisão da versão é do responsável
 
-Observação sobre a base: o ramo parte da `dev`, que traz as especificações 001 a 006. A especificação da HU-007 foi escrita em paralelo. A implementação da HU-008 depende das HU-001 a HU-007 implementadas, porque as histórias são implementadas em ordem.
+Observação sobre a base: o ramo parte da `dev`, que traz as especificações 001 a 006. A especificação da HU-007 está em `specs/007-listar-e-estornar-movimentacoes`. A implementação da HU-008 depende das HU-001 a HU-007 implementadas, porque as histórias são implementadas em ordem.
 
-Observação sobre a migration: a V7 é da HU-006 e a V8 da HU-007 (coluna `estornado_em`). Esta história usa a V9, `V9__adiciona_conferencia_de_fechamento_em_dia.sql`, número reservado para ela entre as especificações escritas em paralelo (a V10 é da HU-009, a V11 da HU-010 e a V12 da HU-011).
+Observação sobre a migration: a V7 é da HU-006 e a V8 da HU-007 (coluna `estornado_em`). Esta história usa a V9, `V9__adiciona_conferencia_de_fechamento_em_dia.sql`, número reservado para ela entre as especificações escritas em paralelo. As HU-009, HU-010 e HU-011 não criam migration.
 
 Observação sobre a extensão da HU-002: o corpo do encerramento ganha `valorContado`, `trocoInicial` e `valorEsperado`, como a HU-002 previu ("A HU-008 estende este corpo"). A ordem de verificações dela ganha os campos novos logo depois do `diaId` e antes da existência do dia, como a HU-003 já faz ao verificar os campos antes de travar o dia, e ganha a conferência atualizada no fim. Nenhuma mensagem fixa da HU-002 muda. A HU-002 foi ajustada nesta entrega em quatro passagens, citando esta história: o contrato (corpo e ordem), o contrato do front-end (assinatura de `encerrarDia`), o FR-017 e a regra de ordem do modelo de dados.
 

@@ -63,7 +63,7 @@ Esta história garante que cada venda guarda a forma de pagamento sem ambiguidad
 
 ## Campos derivados expostos pelo contrato
 
-- `estornado`: indicador de que a venda foi estornada, derivado da coluna `estornado_em` (nula quando não estornado). A coluna e o estorno são entregues pela HU-007, que ainda não tem spec, e esta história depende dela para esse campo. Não aparece na resposta desta história, e antes da HU-007 nenhuma venda está estornada.
+- `estornado`: indicador de que a venda foi estornada, derivado da coluna `estornado_em` (nula quando não estornado). A coluna e o estorno são entregues pela HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8), e esta história depende dela para esse campo. Não aparece na resposta desta história; a HU-007 o acrescenta, com `estornadoEm`, ao `LancamentoDTO`, e a resposta de registro passa a trazê-lo como `false`. Antes da HU-007 nenhuma venda está estornada.
 - `valor`: devolvido como texto decimal com duas casas, como `"32.50"`, igual ao tratamento dos valores financeiros do contrato da HU-002.
 
 ## Relação entre as entidades

@@ -23,7 +23,7 @@ O back-end e o front-end vivem em repositórios próprios, conforme o Artigo XII
 
 O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`, `DiaMapper`, `IDiaRepository`, `DiaRepositoryImpl`, `IDiaService`, `DiaService`, `IDiaValidation`, `DiaValidation` e `DiaController`, mais a guarda `DiaLancamentoGuard`. `LancamentoModel` e as suas interfaces e implementações vivem em `business/lancamento`, no mesmo padrão. O `DiaModel` e o `LancamentoModel` estendem o `BaseModel` do `core/` (id `Long`, `dataHoraCriacao`), com `ativo` sempre verdadeiro. As exceções ficam em `core/exceptions`. Testes unitários terminam em `Test` (JUnit e Mockito, sem Spring); ponta a ponta e regressão terminam em `IT` (PostgreSQL real). Migrations: V2 cria `dia` e `lancamento` (HU-001), V3 adiciona `encerrado_em` (esta história), V4 traz os campos de venda (HU-003).
 
-**Dependência da HU-007**: a coluna `estornado_em` do lançamento é entregue pela HU-007, que ainda não tem spec. As tarefas marcadas com `[condicionado HU-007]` só rodam depois dela.
+**Dependência da HU-007**: a coluna `estornado_em` do lançamento é entregue pela HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8). As tarefas marcadas com `[condicionado HU-007]` só rodam depois dela.
 
 ---
 
@@ -163,7 +163,7 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 ### Dependências externas
 
 - As tarefas T033 e T034 só entram quando as rotas das HU-003, HU-005, HU-007 e HU-017 existirem. Até lá, a guarda é validada pelos testes T027 a T029 com lançamentos de teste do próprio módulo.
-- A HU-007, que ainda não tem spec, entrega a coluna `estornado_em` do lançamento e a rota de estorno. Os testes marcados `[condicionado HU-007]` (T014, T015, T027, T029 e T037) e o cálculo dos totais sem estornados só rodam depois dela; antes disso nenhum lançamento está estornado.
+- A HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8), entrega a coluna `estornado_em` do lançamento e a rota de estorno. Os testes marcados `[condicionado HU-007]` (T014, T015, T027, T029 e T037) e o cálculo dos totais sem estornados só rodam depois dela; antes disso nenhum lançamento está estornado. Dono único: as partes condicionadas de T006, T014, T015, T027, T029, T034 e T037 e os passos condicionados dos cenários 3, 7 e 9 do guia rápido são executados no segundo pedido de merge da HU-007, por referência (tarefas T027, T035, T038 e T045 da spec 007).
 - A resposta `401` do contrato é testada na HU-013 e fica fora desta entrega.
 
 - HU-001 entrega o módulo `dia`, a tabela `dia`, a leitura do dia atual e a restrição de um único dia em andamento.
