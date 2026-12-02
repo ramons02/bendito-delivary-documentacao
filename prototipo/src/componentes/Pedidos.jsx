@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { CANAIS, PAGAMENTOS } from '../dados.js'
-import { arred, brl, hora, itensVendidos, parseValor, soDigitos, telefoneValido } from '../utils.js'
+import { arred, brl, contagem, hora, itensVendidos, parseValor, soDigitos, telefoneValido } from '../utils.js'
 import BlocoTroco from './BlocoTroco.jsx'
 import CupomPedido from './CupomPedido.jsx'
 import ItensVendidos from './ItensVendidos.jsx'
@@ -272,7 +272,7 @@ export default function Pedidos({ dia, cardapio, onRegistrar, onCancelar }) {
                 <div className="pedido-corpo">
                   <strong>{p.cliente}</strong>
                   <span className="texto-suave pedido-meta">
-                    {hora(p.criadoEm)} · {p.itens.reduce((s, i) => s + i.qtd, 0)} itens · {p.pagamento}
+                    {hora(p.criadoEm)} · {contagem(p.itens.reduce((s, i) => s + i.qtd, 0), 'item', 'itens')} · {p.pagamento}
                   </span>
                 </div>
                 <div className="pedido-valor">

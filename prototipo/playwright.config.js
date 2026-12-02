@@ -1,5 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
 
+// Os testes montam datas no Node e o navegador as mostra no fuso de Belém. Sem fixar o fuso do
+// Node também, a esteira (em UTC) vê outra data perto da meia-noite e o teste do fechamento falha.
+process.env.TZ = 'America/Belem'
+
 const PORTA = 5199
 const ENDERECO = `http://localhost:${PORTA}`
 
