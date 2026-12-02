@@ -11,7 +11,7 @@ Esta funcionalidade entrega a consulta detalhada de um dia encerrado. O servidor
 
 - **Linguagem e versão**: Java 25 no back-end, JavaScript com React 19 no front-end.
 - **Dependências principais**: Spring Boot 4.1 com `JdbcTemplate` e SQL explícito no back-end, sem Spring Data JPA. React com Vite no front-end.
-- **Armazenamento**: PostgreSQL na aplicação final. Esta história não cria tabela, coluna, índice nem migration; o número V11, reservado para ela na sequência das HUs 008 a 011, fica sem uso.
+- **Armazenamento**: PostgreSQL na aplicação final. Esta história não cria tabela, coluna, índice nem migration; a V8 é da HU-007 e a V9 da HU-008, e as HU-009 a HU-011 não criam migration.
 - **Testes**: JUnit 5 com Mockito para o serviço, Testcontainers com PostgreSQL real para a rota e a coerência, Vitest para o serviço de API e a janela, Playwright em computador e em largura de celular.
 - **Plataforma alvo**: aplicação web responsiva, usada no balcão em computador, tablet e celular.
 - **Tipo de projeto**: aplicação web com back-end e front-end separados, nos repositórios `bendito-delivary-api` e `bendito-delivary-app`.
@@ -35,13 +35,13 @@ Conferido contra `.specify/memory/constitution.md`.
 - [x] Sem exclusão física e sem escrita: a rota só lê (Artigo XII)
 - [x] Impacto de versão avaliado e entrada prevista no `CHANGELOG.md` (Artigo X): proposta de MINOR, porque a rota é nova e aditiva. A decisão da versão é do responsável
 
-Observação sobre a base: o ramo parte da `dev`, que traz as specs 001 a 006. As specs 007, 008, 009 e 011 foram escritas em paralelo com esta. A implementação depende das HU-001 a HU-009 implementadas, e a História 3 depende também da HU-015, da HU-017 e da HU-018.
+Observação sobre a base: o ramo parte da `dev`, que traz as specs 001 a 006. As specs 007, 008 e 009 já estão na `dev`; a 011 foi escrita em paralelo com esta. A implementação depende das HU-001 a HU-009 implementadas, e a História 3 depende também da HU-015, da HU-017 e da HU-018.
 
 Observação sobre os identificadores e o `core/`: o `diaId` do caminho chega como `String` e é conferido pelo `IdRotaFormato` da HU-007 (extraído do `ResumoDiaService` da HU-006), e o dia é lido pelo `buscarPorId` sem bloqueio da HU-002. Nenhuma alteração no `core/`. Há uma mensagem fixa nova, `Este dia ainda não foi encerrado.`, na guarda `DiaLancamentoGuard` da HU-002, que concentra as mensagens fixas do dia como constantes únicas, ao lado de `Dia não encontrado.`, lançada como `BusinessException` (`422`, formato `ApiResponse`).
 
 Observação sobre a transação: o `DetalheDiaService.obterDetalhe` é o ponto de entrada chamado pelo controlador e abre a transação somente de leitura com `REPEATABLE_READ`. O `IResumoDiaService.obterResumo` (HU-006), o `ILancamentoService.listar` (HU-007) e o serviço da relação de itens vendidos (HU-018) são chamados por ele e entram na mesma transação (propagation padrão, nunca `REQUIRES_NEW`). O isolamento declarado nesses métodos é o mesmo, então não há conflito ao participar da transação aberta.
 
-Observação sobre o fechamento: a HU-008, especificada em paralelo, grava no encerramento quatro colunas `NUMERIC(14,2)` da tabela `dia`: `troco_inicial`, `valor_esperado`, `valor_contado` e `diferenca`, nulas no dia em andamento e no dia encerrado antes dela, e não grava a situação. O `DetalheDiaRepositoryImpl.buscarFechamento` lê as quatro, e o serviço só deriva a `situacao` pelo sinal de `diferenca`, como a spec 008 define. O `DetalheDiaCoerenciaIT` confere que `valor_esperado` é o dinheiro em gaveta do resumo mais o troco e que `diferenca` é contado menos esperado.
+Observação sobre o fechamento: a HU-008, especificada em `specs/008-fechar-caixa-do-dia`, grava na V9 no encerramento quatro colunas `NUMERIC(14,2)` da tabela `dia`: `troco_inicial`, `valor_esperado`, `valor_contado` e `diferenca`, nulas no dia em andamento e no dia encerrado antes dela, e não grava a situação. O `DetalheDiaRepositoryImpl.buscarFechamento` lê as quatro, e o serviço só deriva a `situacao` pelo sinal de `diferenca`, como a spec 008 define. O `DetalheDiaCoerenciaIT` confere que `valor_esperado` é o dinheiro em gaveta do resumo mais o troco e que `diferenca` é contado menos esperado.
 
 Observação sobre pedidos e itens vendidos: no primeiro pedido de merge, `listarPedidos` devolve lista vazia sem ler tabela, e o serviço devolve `itensVendidos` vazio e `itensVendidosTotal` zerado, porque as tabelas de pedido ainda não existem e nenhum pedido existe. As tarefas condicionadas à HU-015, à HU-017 e à HU-018 trocam isso pela leitura real e entram no segundo pedido.
 
@@ -131,7 +131,7 @@ No repositório de documentação, os testes do protótipo conferidos no acabame
 
 **Controlador sem endpoints de escrita**: o `DiaController` continua sem herdar do `GenericController`. O detalhe é só um `GET` a mais, com o `diaId` recebido como `String`.
 
-**Ordem no serviço**: conferir o formato do `diaId`, ler o dia (`404` se não existir), conferir o estado (`422` se em andamento), ler o resumo, o fechamento, as movimentações, a relação de itens vendidos e os pedidos, calcular a situação e, se preciso, o esperado e a diferença, e montar o DTO pelo mapper. Tudo na transação aberta no `obterDetalhe`.
+**Ordem no serviço**: conferir o formato do `diaId`, ler o dia (`404` se não existir), conferir o estado (`422` se em andamento), ler o resumo, o fechamento, as movimentações, a relação de itens vendidos e os pedidos, calcular a situação pelo sinal de `diferenca`, sem recalcular o esperado nem a diferença gravados pela HU-008, e montar o DTO pelo mapper. Tudo na transação aberta no `obterDetalhe`.
 
 ## Fronteiras com outras histórias
 
