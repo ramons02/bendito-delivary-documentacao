@@ -9,6 +9,7 @@ Os fluxos de todas as histórias têm testes de tela com Playwright em `prototip
 HU-001 Vendas do dia sem abertura de caixa
 * Tela: Vendas do dia
 * Componentes: `App.jsx`, `CaixaDoDia.jsx`, `Painel.jsx`
+* Back-end: módulos `business/dia` e `business/lancamento` em `bendito-delivary-api`, com a leitura `GET /api/v1/dias/atual` e a migration `V2__cria_dia_e_lancamento.sql`
 * Validação: Em validação
 
 HU-002 Novo dia começa limpo após o fechamento
