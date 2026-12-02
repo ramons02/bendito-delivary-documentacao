@@ -11,9 +11,9 @@ Esta história não cria nem muda rota da API. O contrato é o da tela, na `bend
 - `Imprimir` chama `imprimir('pedido')` (spec 016) e imprime o modelo escolhido. Na mídia de impressão, com a comanda escolhida: só a comanda, fundo branco, texto e bordas pretos, largura de 80 mm, sem o seletor, sem botões, sem a janela em volta, sem cabeçalho, abas, formulário nem lista. Com o cupom escolhido, como na spec 016.
 - `Imprimir cupom e comanda` desenha o cupom e a comanda na área do modelo (por `flushSync`), registra uma escuta única de `afterprint` e chama `imprimir('ambos')`. Na mídia de impressão do modo `ambos`: o cupom, uma quebra de página e a comanda, nas mesmas condições do modo `pedido`. No `afterprint`, a área volta a mostrar só o modelo escolhido; a janela do pedido continua aberta.
 - Trocar o modelo, `Imprimir` e `Imprimir cupom e comanda` não chamam a API.
-- Foco: ao abrir, em `Imprimir` (spec 016). Depois de `Imprimir` ou de `Imprimir cupom e comanda`, no botão tocado. O Tab circula só dentro da janela, passando pela aba escolhida e pelos três botões. Esc e `Fechar` seguem a spec 016.
+- Foco: ao abrir, em `Imprimir` (spec 016). Depois de `Imprimir` ou de `Imprimir cupom e comanda`, no botão tocado. O Tab circula só dentro da janela, passando pela aba escolhida, pelos controles da seção `WhatsApp` da spec 021 (quando ela aparece) e pelos três botões. Esc e `Fechar` seguem a spec 016.
 - Estados carregando, falha e não encontrado (spec 016): sem seletor, sem comanda e sem `Imprimir cupom e comanda`.
-- As seções que as HU-021 e HU-022 acrescentam à janela ficam fora da área do modelo e não mudam com o modelo escolhido.
+- A seção `WhatsApp` da spec 021, com `Copiar comanda em texto` da spec 022, fica fora da área do modelo, depois dela e antes dos botões, e não muda com o modelo escolhido.
 
 ## Folha de impressão
 
@@ -33,5 +33,5 @@ Esta história não cria nem muda rota da API. O contrato é o da tela, na `bend
 - HU-015 (spec 015): o `PedidoDTO`.
 - HU-011 (spec 011): `imprimir(modo)` e a folha `impressao.css`.
 - HU-017 (spec 017): a `ListaPedidos` com `Reimprimir`.
-- HU-022 (spec 022, escrita em paralelo): usa `montarComanda` para o texto. O nome segue esta spec; o integrador alinha no merge se a spec 022 usar outro.
+- HU-022 (spec 022): `textoComanda(pedido)` formata em texto o resultado de `montarComanda(pedido)`.
 - HU-003: `constants/venda.js`.

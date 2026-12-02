@@ -149,7 +149,7 @@ Como responsável pelo caixa, quero reimprimir a comanda de um pedido do dia, pa
 
 ## Assumptions
 
-- A janela do pedido (`JanelaPedido`), o cupom (`CupomPedido`), a leitura de um pedido, o indicador de cancelado, a reimpressão e o modo de impressão `pedido` são da HU-016 (spec 016). Esta história acrescenta à janela o seletor, a comanda e `Imprimir cupom e comanda`, e à folha de impressão o modo dos dois juntos. Não cria rota, tabela nem migration; a migration V18 reservada para esta história no lote fica sem uso.
+- A janela do pedido (`JanelaPedido`), o cupom (`CupomPedido`), a leitura de um pedido, o indicador de cancelado, a reimpressão e o modo de impressão `pedido` são da HU-016 (spec 016). Esta história acrescenta à janela o seletor, a comanda e `Imprimir cupom e comanda`, e à folha de impressão o modo dos dois juntos. Não cria rota, tabela nem migration.
 - O registro, o `PedidoDTO` com `numero`, `registradoEm`, `cliente`, `canal`, `observacao` e `itens` (com `nome` e `quantidade`) e a venda ligada são da HU-015. O cancelado é o estorno da venda ligada (HU-007 e HU-017).
 - A lista dos pedidos do dia, com `Reimprimir`, é da HU-017.
 - A função de imprimir da tela e a folha de impressão são da HU-011.
