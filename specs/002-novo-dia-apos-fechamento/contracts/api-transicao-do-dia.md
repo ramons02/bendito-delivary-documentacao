@@ -126,7 +126,7 @@ Comportamento definido no contrato da HU-001, reutilizado aqui. Depois do encerr
 
 `GET /api/v1/dias/encerrados`
 
-Comportamento: devolve os dias com estado `ENCERRADO`, do encerramento mais recente para o mais antigo, sem as movimentações, que pertencem ao detalhe da HU-010. É a leitura mínima que comprova a disponibilidade imediata no histórico. Filtros de período, paginação e a listagem completa pertencem à HU-009.
+Comportamento: devolve os dias com estado `ENCERRADO`, do encerramento mais recente para o mais antigo, sem as movimentações, que pertencem ao detalhe da HU-010. É a leitura mínima que comprova a disponibilidade imediata no histórico. Filtros de período, paginação e a listagem completa pertencem à HU-009, que estende esta rota com `dataInicial` e `dataFinal` opcionais, `hoje`, `historicoVazio`, `totais` e, em cada item, `diferenca` e `situacaoDiferenca`, sem tirar nenhum campo daqui (ver `specs/009-historico-de-dias-encerrados/contracts/api-historico.md`).
 
 ### Resposta de sucesso
 
