@@ -29,14 +29,14 @@ Nenhum módulo novo: a regra entra em `business/lancamento`.
 
 **Meta**: estender o modelo, o banco e o contrato de erro com o valor recebido e o troco, sem alterar o `core/`.
 
-- [ ] T001 Criar a migration `V5__adiciona_recebimento_em_dinheiro_em_lancamento.sql` que acrescenta `valor_recebido` e `troco` anuláveis à tabela `lancamento`, preenche as vendas em dinheiro já gravadas com `valor_recebido` igual a `valor` e `troco` zero e só então cria as restrições: venda em dinheiro com os dois preenchidos, `valor_recebido` maior ou igual a `valor` e `troco` igual à diferença, demais vendas e saídas com os dois nulos, e `valor_recebido` de no máximo 99999.99, em `bendito-delivary-api/src/main/resources/db/migration/V5__adiciona_recebimento_em_dinheiro_em_lancamento.sql`
-- [ ] T002 [P] Acrescentar `valorRecebido` e `troco` ao `LancamentoModel`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoModel.java`
-- [ ] T003 [P] Acrescentar `valorRecebido` à entrada e `valorRecebido` e `troco` à resposta do `LancamentoDTO`, como texto decimal, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoDTO.java`
-- [ ] T004 Ajustar o `LancamentoMapper` para os campos novos, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoMapper.java`, dependente de T002 e T003
-- [ ] T005 [P] Acrescentar à constante `MensagensLancamento` as seis mensagens fixas de `valorRecebido` do contrato, sem o prefixo entre colchetes, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/MensagensLancamento.java`
-- [ ] T006 Ajustar `LancamentoRepositoryImpl` para gravar e ler `valor_recebido` e `troco` com SQL explícito, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoRepositoryImpl.java`, dependente de T001 e T002
-- [ ] T007 [P] Acrescentar as notas dos atalhos (10, 20, 50, 100 e 200) às constantes do front-end, em `bendito-delivary-app/src/constants/venda.js`
-- [ ] T008 [P] Criar a função pura `calcularTroco(valor, valorRecebido)` em centavos inteiros, que devolve o troco, o quanto falta ou a ausência de cálculo, em `bendito-delivary-app/src/utils/troco.js`
+- [x] T001 Criar a migration `V5__adiciona_recebimento_em_dinheiro_em_lancamento.sql` que acrescenta `valor_recebido` e `troco` anuláveis à tabela `lancamento`, preenche as vendas em dinheiro já gravadas com `valor_recebido` igual a `valor` e `troco` zero e só então cria as restrições: venda em dinheiro com os dois preenchidos, `valor_recebido` maior ou igual a `valor` e `troco` igual à diferença, demais vendas e saídas com os dois nulos, e `valor_recebido` de no máximo 99999.99, em `bendito-delivary-api/src/main/resources/db/migration/V5__adiciona_recebimento_em_dinheiro_em_lancamento.sql`
+- [x] T002 [P] Acrescentar `valorRecebido` e `troco` ao `LancamentoModel`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoModel.java`
+- [x] T003 [P] Acrescentar `valorRecebido` à entrada e `valorRecebido` e `troco` à resposta do `LancamentoDTO`, como texto decimal, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoDTO.java`
+- [x] T004 Ajustar o `LancamentoMapper` para os campos novos, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoMapper.java`, dependente de T002 e T003
+- [x] T005 [P] Acrescentar à constante `MensagensLancamento` as seis mensagens fixas de `valorRecebido` do contrato, sem o prefixo entre colchetes, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/MensagensLancamento.java`
+- [x] T006 Ajustar `LancamentoRepositoryImpl` para gravar e ler `valor_recebido` e `troco` com SQL explícito, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoRepositoryImpl.java`, dependente de T001 e T002
+- [x] T007 [P] Acrescentar as notas dos atalhos (10, 20, 50, 100 e 200) às constantes do front-end, em `bendito-delivary-app/src/constants/venda.js`
+- [x] T008 [P] Criar a função pura `calcularTroco(valor, valorRecebido)` em centavos inteiros, que devolve o troco, o quanto falta ou a ausência de cálculo, em `bendito-delivary-app/src/utils/troco.js`
 
 **Checkpoint**: o modelo, o banco e as constantes estão prontos. A rota ainda não usa os campos novos.
 
@@ -54,16 +54,16 @@ Nenhum módulo novo: a regra entra em `business/lancamento`.
 
 > **Nota: escrever estes testes primeiro e conferir que falham antes da implementação.**
 
-- [ ] T009 [P] [US1] Teste Vitest de `calcularTroco`, cobrindo troco positivo, zero, insuficiente, valor ou recebido vazio ou inválido, recebido com mais de duas casas, que não calcula nem arredonda em silêncio, centavos como 100,00 menos 32,50 e vírgula ou ponto, em `bendito-delivary-app/tests/unit/troco.test.js`
-- [ ] T010 [P] [US1] Teste Vitest de `BlocoTroco`, conferindo o troco em destaque, `Sem troco para devolver.`, o quanto falta, a orientação quando falta valor e o aviso para leitor de tela, em `bendito-delivary-app/tests/unit/BlocoTroco.test.jsx`
-- [ ] T011 [P] [US1] Teste Vitest do `FormVenda`, conferindo que a calculadora só aparece em Dinheiro, que trocar a forma descarta o valor recebido e que o recebido é limpo depois de uma venda registrada, em `bendito-delivary-app/tests/unit/FormVendaTroco.test.jsx`
-- [ ] T012 [P] [US1] Teste Playwright em computador do troco na hora e da calculadora só em Dinheiro, em `bendito-delivary-app/tests/e2e/troco-desktop.spec.js`
-- [ ] T013 [P] [US1] Teste Playwright em largura de celular do troco na hora e da calculadora só em Dinheiro, em `bendito-delivary-app/tests/e2e/troco-mobile.spec.js`
+- [x] T009 [P] [US1] Teste Vitest de `calcularTroco`, cobrindo troco positivo, zero, insuficiente, valor ou recebido vazio ou inválido, recebido com mais de duas casas, que não calcula nem arredonda em silêncio, centavos como 100,00 menos 32,50 e vírgula ou ponto, em `bendito-delivary-app/tests/unit/troco.test.js`
+- [x] T010 [P] [US1] Teste Vitest de `BlocoTroco`, conferindo o troco em destaque, `Sem troco para devolver.`, o quanto falta, a orientação quando falta valor e o aviso para leitor de tela, em `bendito-delivary-app/tests/unit/BlocoTroco.test.jsx`
+- [x] T011 [P] [US1] Teste Vitest do `FormVenda`, conferindo que a calculadora só aparece em Dinheiro, que trocar a forma descarta o valor recebido e que o recebido é limpo depois de uma venda registrada, em `bendito-delivary-app/tests/unit/FormVendaTroco.test.jsx`
+- [x] T012 [P] [US1] Teste Playwright em computador do troco na hora e da calculadora só em Dinheiro, em `bendito-delivary-app/tests/e2e/troco-desktop.spec.js`
+- [x] T013 [P] [US1] Teste Playwright em largura de celular do troco na hora e da calculadora só em Dinheiro, em `bendito-delivary-app/tests/e2e/troco-mobile.spec.js`
 
 ### Implementação da História 1
 
-- [ ] T014 [US1] Criar o componente `BlocoTroco` com o campo de valor recebido, o resultado em destaque, a mensagem de troco zero, o quanto falta e a orientação, com região de aviso para leitor de tela, alvos de toque grandes e teclado numérico no campo, e que recebe por propriedade a mensagem de erro do campo para mostrá-la junto dele, em `bendito-delivary-app/src/components/BlocoTroco.jsx`, dependente de T007 e T008
-- [ ] T015 [US1] Ligar o `BlocoTroco` ao `FormVenda`, exibindo só quando a forma é Dinheiro e descartando o valor recebido ao trocar a forma e limpando-o junto do formulário depois de uma venda registrada, para a calculadora não carregar o recebido de uma venda para outra já nas entregas das Histórias 1 e 2, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T014
+- [x] T014 [US1] Criar o componente `BlocoTroco` com o campo de valor recebido, o resultado em destaque, a mensagem de troco zero, o quanto falta e a orientação, com região de aviso para leitor de tela, alvos de toque grandes e teclado numérico no campo, e que recebe por propriedade a mensagem de erro do campo para mostrá-la junto dele, em `bendito-delivary-app/src/components/BlocoTroco.jsx`, dependente de T007 e T008
+- [x] T015 [US1] Ligar o `BlocoTroco` ao `FormVenda`, exibindo só quando a forma é Dinheiro e descartando o valor recebido ao trocar a forma e limpando-o junto do formulário depois de uma venda registrada, para a calculadora não carregar o recebido de uma venda para outra já nas entregas das Histórias 1 e 2, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T014
 
 **Checkpoint**: a História 1 funciona de forma independente, só na tela.
 
@@ -77,13 +77,13 @@ Nenhum módulo novo: a regra entra em `business/lancamento`.
 
 ### Testes da História 2 (obrigatórios)
 
-- [ ] T016 [P] [US2] Teste Vitest dos atalhos do `BlocoTroco`, conferindo valor exato só com o valor da venda válido, as cinco notas, o preenchimento e o recálculo, e o troco insuficiente de nota menor que a venda, em `bendito-delivary-app/tests/unit/BlocoTrocoAtalhos.test.jsx`
-- [ ] T017 [P] [US2] Teste Playwright em computador dos atalhos, em `bendito-delivary-app/tests/e2e/troco-atalhos-desktop.spec.js`
-- [ ] T018 [P] [US2] Teste Playwright em largura de celular dos atalhos, em `bendito-delivary-app/tests/e2e/troco-atalhos-mobile.spec.js`
+- [x] T016 [P] [US2] Teste Vitest dos atalhos do `BlocoTroco`, conferindo valor exato só com o valor da venda válido, as cinco notas, o preenchimento e o recálculo, e o troco insuficiente de nota menor que a venda, em `bendito-delivary-app/tests/unit/BlocoTrocoAtalhos.test.jsx`
+- [x] T017 [P] [US2] Teste Playwright em computador dos atalhos, em `bendito-delivary-app/tests/e2e/troco-atalhos-desktop.spec.js`
+- [x] T018 [P] [US2] Teste Playwright em largura de celular dos atalhos, em `bendito-delivary-app/tests/e2e/troco-atalhos-mobile.spec.js`
 
 ### Implementação da História 2
 
-- [ ] T019 [US2] Implementar os atalhos de valor exato e de notas no `BlocoTroco`, em `bendito-delivary-app/src/components/BlocoTroco.jsx`, dependente de T014
+- [x] T019 [US2] Implementar os atalhos de valor exato e de notas no `BlocoTroco`, em `bendito-delivary-app/src/components/BlocoTroco.jsx`, dependente de T014
 
 **Checkpoint**: as Histórias 1 e 2 funcionam de forma independente.
 
@@ -97,18 +97,18 @@ Nenhum módulo novo: a regra entra em `business/lancamento`.
 
 ### Testes da História 3 (obrigatórios)
 
-- [ ] T020 [P] [US3] Teste unitário de `LancamentoValidation` para `valorRecebido`, cobrindo cada mensagem fixa do contrato, a ordem `tipo`, `valor`, `canal`, `formaPagamento`, `valorRecebido`, `descricao`, o campo ausente, nulo, vazio e só com espaços (recusado em dinheiro e aceito como ausente nas outras formas), `valorRecebido` com espaços nas pontas aceito em dinheiro, os valores `0`, `-5.00`, `abc`, `1e3`, `+5`, `50.555`, `100000.00`, `99999.99`, recebido igual e um centavo abaixo do valor, e recebido informado em forma diferente de dinheiro, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoValidationTest.java`
-- [ ] T021 [P] [US3] Teste que confere que as mensagens de `valorRecebido` da constante `MensagensLancamento`, com o prefixo `[campo]` acrescentado, coincidem texto a texto com o contrato, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/MensagensLancamentoTrocoTest.java`
-- [ ] T022 [P] [US3] Teste de ponta a ponta de API das recusas de `valorRecebido`, conferindo `400`, o formato `ErrorResponse` com `[valorRecebido] mensagem` e que nada é gravado, e que corpo inválido com dia inexistente responde `400`, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoRecusasIT.java`
-- [ ] T023 [P] [US3] Teste de ponta a ponta de API da compatibilidade, conferindo que as vendas fora de dinheiro sem `valorRecebido` continuam aceitas e que `troco` enviado no corpo é ignorado, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoControllerIT.java`
-- [ ] T024 [P] [US3] Teste Vitest do `FormVenda`, conferindo que o recebido ausente, menor, com formato inválido, com mais de duas casas ou acima de R$ 99.999,99 aparece, com a mensagem do contrato, junto dos demais campos, que a API não é chamada com formulário inválido, que um `400` da API com `[valorRecebido]` mostra a mensagem junto do campo do `BlocoTroco`, que o recebido permanece depois de uma recusa e depois de uma recusa por dia encerrado, em `bendito-delivary-app/tests/unit/FormVendaTrocoValidacao.test.jsx`
-- [ ] T025 [P] [US3] Teste Playwright em computador do recebido insuficiente e da aba aberta antes do fechamento com recebido preenchido, em `bendito-delivary-app/tests/e2e/troco-validacao-desktop.spec.js`
-- [ ] T026 [P] [US3] Teste Playwright em largura de celular do recebido insuficiente e da aba aberta antes do fechamento com recebido preenchido, em `bendito-delivary-app/tests/e2e/troco-validacao-mobile.spec.js`
+- [x] T020 [P] [US3] Teste unitário de `LancamentoValidation` para `valorRecebido`, cobrindo cada mensagem fixa do contrato, a ordem `tipo`, `valor`, `canal`, `formaPagamento`, `valorRecebido`, `descricao`, o campo ausente, nulo, vazio e só com espaços (recusado em dinheiro e aceito como ausente nas outras formas), `valorRecebido` com espaços nas pontas aceito em dinheiro, os valores `0`, `-5.00`, `abc`, `1e3`, `+5`, `50.555`, `100000.00`, `99999.99`, recebido igual e um centavo abaixo do valor, e recebido informado em forma diferente de dinheiro, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoValidationTest.java`
+- [x] T021 [P] [US3] Teste que confere que as mensagens de `valorRecebido` da constante `MensagensLancamento`, com o prefixo `[campo]` acrescentado, coincidem texto a texto com o contrato, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/MensagensLancamentoTrocoTest.java`
+- [x] T022 [P] [US3] Teste de ponta a ponta de API das recusas de `valorRecebido`, conferindo `400`, o formato `ErrorResponse` com `[valorRecebido] mensagem` e que nada é gravado, e que corpo inválido com dia inexistente responde `400`, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoRecusasIT.java`
+- [x] T023 [P] [US3] Teste de ponta a ponta de API da compatibilidade, conferindo que as vendas fora de dinheiro sem `valorRecebido` continuam aceitas e que `troco` enviado no corpo é ignorado, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoControllerIT.java`
+- [x] T024 [P] [US3] Teste Vitest do `FormVenda`, conferindo que o recebido ausente, menor, com formato inválido, com mais de duas casas ou acima de R$ 99.999,99 aparece, com a mensagem do contrato, junto dos demais campos, que a API não é chamada com formulário inválido, que um `400` da API com `[valorRecebido]` mostra a mensagem junto do campo do `BlocoTroco`, que o recebido permanece depois de uma recusa e depois de uma recusa por dia encerrado, em `bendito-delivary-app/tests/unit/FormVendaTrocoValidacao.test.jsx`
+- [x] T025 [P] [US3] Teste Playwright em computador do recebido insuficiente e da aba aberta antes do fechamento com recebido preenchido, em `bendito-delivary-app/tests/e2e/troco-validacao-desktop.spec.js`
+- [x] T026 [P] [US3] Teste Playwright em largura de celular do recebido insuficiente e da aba aberta antes do fechamento com recebido preenchido, em `bendito-delivary-app/tests/e2e/troco-validacao-mobile.spec.js`
 
 ### Implementação da História 3
 
-- [ ] T027 [US3] Implementar as regras de `valorRecebido` em `LancamentoValidation`, lançando `FieldValidationException`, com presença ou proibição conforme a forma, removendo os espaços das pontas do valor recebido antes de conferi-lo, formato, casas decimais, teto e menor que o valor, depois de `formaPagamento` e antes de `descricao`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoValidation.java`, dependente de T003 e T005
-- [ ] T028 [US3] Validar o valor recebido no `FormVenda` antes de enviar, com as mesmas mensagens do contrato, e tratar o `400` com `[valorRecebido]` mostrando a mensagem junto do campo e mantendo o digitado, em `bendito-delivary-app/src/components/FormVenda.jsx` e `bendito-delivary-app/src/services/lancamentoService.js`, dependente de T015
+- [x] T027 [US3] Implementar as regras de `valorRecebido` em `LancamentoValidation`, lançando `FieldValidationException`, com presença ou proibição conforme a forma, removendo os espaços das pontas do valor recebido antes de conferi-lo, formato, casas decimais, teto e menor que o valor, depois de `formaPagamento` e antes de `descricao`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoValidation.java`, dependente de T003 e T005
+- [x] T028 [US3] Validar o valor recebido no `FormVenda` antes de enviar, com as mesmas mensagens do contrato, e tratar o `400` com `[valorRecebido]` mostrando a mensagem junto do campo e mantendo o digitado, em `bendito-delivary-app/src/components/FormVenda.jsx` e `bendito-delivary-app/src/services/lancamentoService.js`, dependente de T015
 
 **Checkpoint**: nenhuma venda em dinheiro entra com recebido ausente ou menor que o valor.
 
@@ -122,18 +122,18 @@ Nenhum módulo novo: a regra entra em `business/lancamento`.
 
 ### Testes da História 4 (obrigatórios)
 
-- [ ] T029 [P] [US4] Teste unitário de `LancamentoService.registrarVenda` cobrindo o cálculo do troco em decimal exato (100,00 menos 32,50 igual a 67,50), `valorRecebido` com espaços nas pontas aparado antes do cálculo, troco zero, recebido e troco nulos fora de dinheiro, e nenhuma gravação quando a validação ou a guarda recusa, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoServiceTest.java`
-- [ ] T030 [P] [US4] Teste de ponta a ponta de API da gravação, conferindo `201` com `valorRecebido` e `troco` em dinheiro, nulos nas cinco outras formas, e persistência depois de reiniciar a aplicação, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoGravacaoIT.java`
-- [ ] T031 [P] [US4] Teste de ponta a ponta de API das restrições do banco, tentando inserir direto venda em dinheiro sem recebido, com recebido menor, com troco errado, venda fora de dinheiro com recebido ou troco, e recebido acima do limite, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoRestricoesBancoIT.java`
-- [ ] T032 [P] [US4] Teste de ponta a ponta de API de que o dinheiro em gaveta soma só o valor da venda e nunca o recebido nem o troco, e de que dinheiro e as demais formas continuam grupos disjuntos, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoTotaisIT.java`
-- [ ] T033 [P] [US4] Teste de regressão da migration V5 sobre vendas em dinheiro anteriores, conferindo recebido igual ao valor, troco zero e totais inalterados, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoRegressaoIT.java`
-- [ ] T034 [P] [US4] Teste Vitest de `lancamentoService.registrarVenda`, conferindo que `valorRecebido` vai como texto com ponto só em dinheiro e que o troco nunca é enviado, em `bendito-delivary-app/tests/unit/lancamentoServiceTroco.test.js`
-- [ ] T035 [P] [US4] Teste Playwright em computador e em largura de celular de duas vendas em dinheiro seguidas, conferindo que o recebido da anterior não é carregado, em `bendito-delivary-app/tests/e2e/troco-sequencia-desktop.spec.js` e `bendito-delivary-app/tests/e2e/troco-sequencia-mobile.spec.js`
+- [x] T029 [P] [US4] Teste unitário de `LancamentoService.registrarVenda` cobrindo o cálculo do troco em decimal exato (100,00 menos 32,50 igual a 67,50), `valorRecebido` com espaços nas pontas aparado antes do cálculo, troco zero, recebido e troco nulos fora de dinheiro, e nenhuma gravação quando a validação ou a guarda recusa, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoServiceTest.java`
+- [x] T030 [P] [US4] Teste de ponta a ponta de API da gravação, conferindo `201` com `valorRecebido` e `troco` em dinheiro, nulos nas cinco outras formas, e persistência depois de reiniciar a aplicação, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoGravacaoIT.java`
+- [x] T031 [P] [US4] Teste de ponta a ponta de API das restrições do banco, tentando inserir direto venda em dinheiro sem recebido, com recebido menor, com troco errado, venda fora de dinheiro com recebido ou troco, e recebido acima do limite, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoRestricoesBancoIT.java`
+- [x] T032 [P] [US4] Teste de ponta a ponta de API de que o dinheiro em gaveta soma só o valor da venda e nunca o recebido nem o troco, e de que dinheiro e as demais formas continuam grupos disjuntos, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoTotaisIT.java`
+- [x] T033 [P] [US4] Teste de regressão da migration V5 sobre vendas em dinheiro anteriores, conferindo recebido igual ao valor, troco zero e totais inalterados, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoTrocoRegressaoIT.java`
+- [x] T034 [P] [US4] Teste Vitest de `lancamentoService.registrarVenda`, conferindo que `valorRecebido` vai como texto com ponto só em dinheiro e que o troco nunca é enviado, em `bendito-delivary-app/tests/unit/lancamentoServiceTroco.test.js`
+- [x] T035 [P] [US4] Teste Playwright em computador e em largura de celular de duas vendas em dinheiro seguidas, conferindo que o recebido da anterior não é carregado, em `bendito-delivary-app/tests/e2e/troco-sequencia-desktop.spec.js` e `bendito-delivary-app/tests/e2e/troco-sequencia-mobile.spec.js`
 
 ### Implementação da História 4
 
-- [ ] T036 [US4] Calcular o troco em `BigDecimal`, aparando o `valorRecebido` antes de interpretá-lo como decimal, porque o contrato aceita espaços nas pontas, e gravar `valorRecebido` e `troco` em `LancamentoService.registrarVenda`, depois de validar e travar o dia, na mesma transação, e deixar os dois nulos fora de dinheiro, de modo que a resposta do `LancamentoController`, que não muda, já traga `valorRecebido` e `troco` pelo DTO, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoService.java`, dependente de T004, T006 e T027
-- [ ] T037 [US4] Enviar `valorRecebido`, convertido para texto com ponto, só quando a forma é Dinheiro, em `bendito-delivary-app/src/services/lancamentoService.js` e `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T028
+- [x] T036 [US4] Calcular o troco em `BigDecimal`, aparando o `valorRecebido` antes de interpretá-lo como decimal, porque o contrato aceita espaços nas pontas, e gravar `valorRecebido` e `troco` em `LancamentoService.registrarVenda`, depois de validar e travar o dia, na mesma transação, e deixar os dois nulos fora de dinheiro, de modo que a resposta do `LancamentoController`, que não muda, já traga `valorRecebido` e `troco` pelo DTO, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoService.java`, dependente de T004, T006 e T027
+- [x] T037 [US4] Enviar `valorRecebido`, convertido para texto com ponto, só quando a forma é Dinheiro, em `bendito-delivary-app/src/services/lancamentoService.js` e `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T028
 
 **Checkpoint**: as quatro histórias funcionam de forma independente.
 
@@ -143,13 +143,13 @@ Nenhum módulo novo: a regra entra em `business/lancamento`.
 
 **Meta**: fechar a entrega com a suíte completa, a documentação de versão e a validação do guia rápido.
 
-- [ ] T038 [P] Registrar a funcionalidade no `CHANGELOG.md` do back-end, em `bendito-delivary-api/CHANGELOG.md`
-- [ ] T039 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
-- [ ] T040 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
+- [x] T038 [P] Registrar a funcionalidade no `CHANGELOG.md` do back-end, em `bendito-delivary-api/CHANGELOG.md`
+- [x] T039 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
+- [x] T040 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
 - [ ] T041 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
-- [ ] T042 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
-- [ ] T043 [P] Ao especificar a HU-015, partir da regra de `LancamentoService` e do `BlocoTroco` desta história para o pedido em dinheiro, e ao especificar a HU-007 e a HU-016, partir de `valorRecebido` e `troco` do contrato
-- [ ] T044 Atualizar o que a HU-003 escreveu e que registra venda em `DINHEIRO` sem `valorRecebido`, que passa a ser recusada: os testes e fixtures de back-end e de front-end (como a classificação das seis formas de pagamento) e o `quickstart.md` da HU-003. Passa a enviar `valorRecebido` em toda venda em dinheiro, nos testes da HU-003 que registram `DINHEIRO` (os de ponta a ponta de API e de regressão, o de serviço, o de validação, o de restrições do banco, os Vitest do formulário e do serviço e os Playwright de venda) e nos cenários 1 e 3 do guia rápido e em qualquer outro cenário dele que registre venda em dinheiro. Entra no mesmo pedido de merge das Histórias 3 e 4, dependente de T036 no back-end (que já traz T027 e a gravação, sem a qual a restrição da V5 recusa o teste) e de T037 no front-end (que já traz T028 e o envio de `valorRecebido`), em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/`, `bendito-delivary-app/tests/` e `specs/003-registrar-venda/quickstart.md`
+- [x] T042 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
+- [x] T043 [P] Ao especificar a HU-015, partir da regra de `LancamentoService` e do `BlocoTroco` desta história para o pedido em dinheiro, e ao especificar a HU-007 e a HU-016, partir de `valorRecebido` e `troco` do contrato
+- [x] T044 Atualizar o que a HU-003 escreveu e que registra venda em `DINHEIRO` sem `valorRecebido`, que passa a ser recusada: os testes e fixtures de back-end e de front-end (como a classificação das seis formas de pagamento) e o `quickstart.md` da HU-003. Passa a enviar `valorRecebido` em toda venda em dinheiro, nos testes da HU-003 que registram `DINHEIRO` (os de ponta a ponta de API e de regressão, o de serviço, o de validação, o de restrições do banco, os Vitest do formulário e do serviço e os Playwright de venda) e nos cenários 1 e 3 do guia rápido e em qualquer outro cenário dele que registre venda em dinheiro. Entra no mesmo pedido de merge das Histórias 3 e 4, dependente de T036 no back-end (que já traz T027 e a gravação, sem a qual a restrição da V5 recusa o teste) e de T037 no front-end (que já traz T028 e o envio de `valorRecebido`), em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/`, `bendito-delivary-app/tests/` e `specs/003-registrar-venda/quickstart.md`
 
 ---
 

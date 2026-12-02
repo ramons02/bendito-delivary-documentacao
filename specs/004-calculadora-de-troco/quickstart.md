@@ -60,7 +60,7 @@ Resultado esperado: a venda não é registrada e o que foi digitado permanece.
 ## Cenário 6: venda em dinheiro gravada pela API
 
 1. Chame `POST /api/v1/dias/{diaId}/lancamentos` com `VENDA`, `valor` `32.50`, `formaPagamento` `DINHEIRO` e `valorRecebido` `50.00`.
-2. Confira `201` com `valorRecebido` igual a `50.00` e `troco` igual a `17.50`.
+2. Confira `201` com `valorRecebido` igual a `50.00` e `troco` igual a `17.50`. Depois da HU-005, a resposta também traz `categoria` e `origemRecurso` nulos (ajuste da T025 da HU-005).
 3. Repita com `valorRecebido` `32.50` e confira `troco` igual a `0.00`.
 4. Confira que o troco enviado no corpo, se houver, é ignorado.
 
