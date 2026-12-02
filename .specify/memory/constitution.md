@@ -2,6 +2,17 @@
 
 <!--
 Relatório de impacto da sincronização
+Mudança de versão: 1.2.0 para 1.3.0 (MINOR)
+Emenda 1.3.0: o Artigo VI passa a registrar a forma de autenticação decidida pelo responsável em
+  02/12/2026 na spec 013 (sessão no servidor com cookie protegido, credencial única do administrador em
+  variável de ambiente guardada como resumo BCrypt, bloqueio após cinco tentativas erradas, sessão de oito
+  horas, tela e API no mesmo domínio). A hospedagem continua a decidir. O Artigo VII passa a dizer que a
+  credencial do protótipo é de demonstração e não é segredo, decisão do responsável em 02/12/2026, sem
+  contradizer a regra de segredos do Artigo XIII. Artefatos dependentes conferidos: spec 013 (spec, plan,
+  research), que já descreve as duas decisões, e README do protótipo. Modelos do SpecKit sem mudança
+  necessária.
+
+Histórico da versão 1.2.0
 Mudança de versão: 1.1.0 para 1.2.0 (MINOR)
 Emenda 1.2.0: acrescenta ao Artigo VIII as regras do pagamento em dinheiro (valor recebido, troco e
   efeito na gaveta), que a HU-004 e a HU-015 já aplicavam. Motivo: regra geral de negócio precisa estar
@@ -100,7 +111,15 @@ A aplicação final usa:
 * Front-end em React.
 * Banco de dados PostgreSQL.
 
-A arquitetura do back-end segue a skill `java-arquitetura`, o padrão modular `core/` mais `business/`, descrito no Artigo XII. A forma de autenticação e a hospedagem ainda não foram decididas e entram como decisão do responsável do projeto antes da fase de código de produção. Requisitos não funcionais de produção, como acessibilidade, desempenho, retenção e cópia de segurança dos dados, serão definidos junto com a escolha da hospedagem. As histórias de usuário descrevem comportamento e não dependem dessas escolhas.
+A arquitetura do back-end segue a skill `java-arquitetura`, o padrão modular `core/` mais `business/`, descrito no Artigo XII. A autenticação foi decidida pelo responsável em 02/12/2026 e está detalhada na spec 013:
+
+* Um único administrador, com usuário e senha definidos por variável de ambiente em cada ambiente. A senha é guardada só como resumo BCrypt, nunca em texto aberto.
+* Sessão guardada no servidor e identificada por um cookie `HttpOnly`, `Secure` e `SameSite=Strict`. O banco guarda só o resumo do código da sessão. A sessão vale oito horas a partir da entrada e não se renova com o uso.
+* Toda rota da API exige sessão, exceto as da própria sessão, e a falta de sessão é recusada antes de qualquer outra verificação.
+* Depois de cinco tentativas erradas seguidas, o login fica bloqueado por 30 segundos para o sistema todo.
+* A tela e a API ficam no mesmo domínio.
+
+A hospedagem ainda não foi decidida e entra como decisão do responsável do projeto antes da publicação em produção, respeitando a condição de mesmo domínio acima. Requisitos não funcionais de produção, como acessibilidade, desempenho, retenção e cópia de segurança dos dados, serão definidos junto com a escolha da hospedagem. As histórias de usuário descrevem comportamento e não dependem dessas escolhas.
 
 ### Artigo VII. Protótipo
 
@@ -108,7 +127,7 @@ A arquitetura do back-end segue a skill `java-arquitetura`, o padrão modular `c
 * Estado com `useState` e `useReducer` do próprio React. Sem bibliotecas de estado global.
 * Como o protótipo ainda não tem back-end Java nem banco, os dados ficam no `localStorage` do navegador para sobreviver ao fechamento da aba. Isso vale só para o protótipo e será trocado por chamadas à API Java com PostgreSQL.
 * Aplicação de página única com apresentação, login e o sistema, que tem quatro abas: vendas do dia, pedidos, cardápio e histórico. Responsiva, pensada para uso rápido no balcão em computador, tablet e celular. O conteúdo usa a largura disponível, sem faixas vazias nas laterais em monitores largos. Alvos de toque grandes e campos de valor com teclado numérico.
-* No protótipo, a credencial do administrador é fixa e validada no próprio navegador. Na aplicação final, a autenticação é feita no back-end.
+* No protótipo, a credencial do administrador é fixa, de demonstração, e validada no próprio navegador. Ela não é segredo, porque o protótipo não guarda dados reais, e por isso pode ficar no repositório (decisão do responsável em 02/12/2026). Ela nunca é usada na aplicação final, onde a autenticação é feita no back-end, como descreve o Artigo VI.
 * O cardápio e os pedidos do protótipo também ficam no armazenamento do navegador, inclusive o telefone opcional do cliente. O cardápio vem com itens de exemplo, com preços fictícios, para o responsável ajustar.
 * O protótipo traz alguns dias encerrados de exemplo, para que o histórico possa ser explorado desde a primeira abertura.
 
@@ -231,4 +250,4 @@ O projeto é dividido em quatro repositórios, todos na conta `ramons02` do GitH
 * Todo pedido de merge confere a conformidade com os Artigos IV, X, XI, XII e XIII. Complexidade fora do padrão precisa de justificativa escrita no próprio pedido.
 * Orientação para o dia a dia: `docs/RASTREABILIDADE.md` liga cada história ao protótipo, e a skill `java-arquitetura` guia o back-end.
 
-**Versão**: 1.2.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-01
+**Versão**: 1.3.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-02
