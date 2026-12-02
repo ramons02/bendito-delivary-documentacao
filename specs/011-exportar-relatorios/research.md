@@ -16,13 +16,13 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## Formato do arquivo
 
-- **Decisão**: UTF-8 com marca de ordem de bytes (`EF BB BF`), ponto e vírgula, fim de linha `CRLF`, valores com duas casas e vírgula decimal, sem separador de milhar, datas `dd/mm/aaaa`, horas `hh:mm`. Igual ao protótipo validado, salvo o estorno, que sai `dd/mm/aaaa às hh:mm`, como a listagem da spec 007.
+- **Decisão**: UTF-8 com marca de ordem de bytes (`EF BB BF`), ponto e vírgula, fim de linha `CRLF`, valores com duas casas e vírgula decimal, sem separador de milhar, datas `dd/mm/aaaa`, horas `hh:mm`. Igual ao protótipo, inclusive o estorno, que sai `dd/mm/aaaa às hh:mm`, como a listagem da spec 007 (o protótipo foi alinhado por decisão do responsável em 01/12/2026).
 - **Justificativa**: a marca de ordem de bytes faz a planilha em português do Brasil reconhecer a acentuação, o ponto e vírgula é o separador que ela espera quando a vírgula é decimal, e o número sem separador de milhar é lido como número.
 - **Alternativas consideradas**: vírgula como separador, que conflita com a vírgula decimal. UTF-8 sem marca, que mostra a acentuação errada ao abrir direto.
 
 ## Texto livre e fórmulas
 
-- **Decisão**: descrição e nome do item saem sempre entre aspas, com aspas internas dobradas. Quando começam com `=`, `+`, `-`, `@`, tabulação ou retorno de linha, recebem um apóstrofo antes. A confirmar.
+- **Decisão**: descrição e nome do item saem sempre entre aspas, com aspas internas dobradas. Quando começam com `=`, `+`, `-`, `@`, tabulação ou retorno de linha, recebem um apóstrofo antes. Decidido (confirmado pelo responsável em 01/12/2026); o CSV do protótipo aplica a mesma proteção.
 - **Justificativa**: as aspas mantêm o ponto e vírgula e a quebra de linha dentro da célula. O apóstrofo impede a planilha de executar um texto como fórmula, prática recomendada para exportação de CSV.
 - **Alternativas consideradas**: exportar o texto como digitado, como o protótipo. Remover os caracteres perigosos, que altera o texto do lançamento.
 
@@ -46,6 +46,6 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## Ordem das movimentações e fechamento depois da meia-noite
 
-- **Decisão**: movimentações da mais recente para a mais antiga, pela ordem da HU-007. Fechamento só com a hora. A confirmar.
+- **Decisão**: movimentações da mais recente para a mais antiga, pela ordem da HU-007 (A confirmar). Fechamento só com a hora: decidido (confirmado pelo responsável em 01/12/2026).
 - **Justificativa**: o arquivo repete o que o operador vê na listagem e no histórico, como o protótipo.
 - **Alternativas consideradas**: ordem crescente e fechamento com data e hora, descritas nas Clarifications.

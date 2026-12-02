@@ -222,6 +222,18 @@ test.describe('Histórico de dias encerrados', () => {
     await expect(linhas.nth(2)).toContainText('Exato')
   })
 
+  test('a coluna Lançamentos traz a quantidade de lançamentos do dia, estornados inclusive', async ({ page }) => {
+    await abrirSistema(page, dadosBase({ historico: historicoFixo() }), { aba: 'Histórico' })
+    const cabecalho = page.locator('table.tabela thead th')
+    await expect(cabecalho.nth(2)).toHaveText('Fechamento')
+    await expect(cabecalho.nth(3)).toHaveText('Lançamentos')
+    const celula = (linha) => page.locator('table.tabela tbody tr').nth(linha).locator('td').nth(3)
+    await expect(celula(0)).toHaveText('1')
+    // o dia 11 tem uma venda válida e uma estornada
+    await expect(celula(1)).toHaveText('2')
+    await expect(celula(2)).toHaveText('4')
+  })
+
   test('totais de todo o histórico seguem as fórmulas do Artigo VIII', async ({ page }) => {
     await abrirSistema(page, dadosBase({ historico: historicoFixo() }), { aba: 'Histórico' })
     const resumo = page.locator('.resumo-periodo')
@@ -301,8 +313,33 @@ test.describe('Consulta detalhada de um dia', () => {
     const d = await abrirDetalhe(page, 1)
     await expect(d.getByRole('heading', { name: 'Itens vendidos' })).toHaveCount(0)
     await expect(d.locator('ul.movs li.estornada')).toHaveCount(1)
-    await expect(d.locator('ul.movs li.estornada')).toContainText(/Estornada às \d{2}:\d{2}/)
+    await expect(d.locator('ul.movs li.estornada')).toContainText('Estornada em 11/03/2026 às 12:05')
     await expect(d.getByText('Sobra de')).toBeVisible()
+  })
+
+  test('a linha do pedido usa o singular para um item e o plural para vários', async ({ page }) => {
+    const historico = historicoFixo()
+    historico[0].pedidos = [
+      {
+        id: 'pc1',
+        numero: 1,
+        criadoEm: historico[0].inicio,
+        cliente: 'Bia',
+        itens: [{ itemId: 'it-refri', nome: 'Refrigerante lata', preco: 6, qtd: 1 }],
+        observacao: '',
+        canal: 'WhatsApp/Balcão',
+        pagamento: 'PIX',
+        total: 6,
+        cancelado: false,
+      },
+    ]
+    await abrirSistema(page, dadosBase({ historico }), { aba: 'Histórico' })
+    const umItem = await abrirDetalhe(page, 0)
+    await expect(umItem.locator('.lista-pedidos')).toContainText(/· 1 item ·/)
+    await expect(umItem.locator('.lista-pedidos')).not.toContainText('1 itens')
+    await umItem.getByRole('button', { name: 'Voltar ao histórico' }).click()
+    const tresItens = await abrirDetalhe(page, 2)
+    await expect(tresItens.locator('.lista-pedidos')).toContainText(/· 3 itens ·/)
   })
 
   test('Voltar ao histórico fecha a janela', async ({ page }) => {
@@ -351,6 +388,44 @@ test.describe('Exportação e impressão', () => {
     expect(texto).toContain('Estornada em')
   })
 
+  test('o total do CSV de um único dia fica no singular', async ({ page }) => {
+    await abrirSistema(page, dadosBase({ historico: historicoFixo() }), { aba: 'Histórico' })
+    await page.getByLabel('De', { exact: true }).fill('2026-03-11')
+    await page.getByLabel('Até', { exact: true }).fill('2026-03-11')
+    await expect(page.locator('table.tabela tbody tr')).toHaveCount(1)
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'Exportar CSV' }).click(),
+    ])
+    const linhas = (await lerDownload(download)).slice(1).split('\r\n')
+    expect(linhas).toHaveLength(3)
+    expect(linhas[2].startsWith('Total do período (1 dia);')).toBe(true)
+  })
+
+  test('o CSV protege contra fórmula o texto livre que começa com =, +, -, @, tabulação ou retorno', async ({ page }) => {
+    const historico = historicoFixo()
+    const dia = historico[2]
+    const textos = ['=SOMA(A1:A9)', '+5', '-2', '@hoje', '\tcom tabulação', '\rcom retorno']
+    dia.movs = [
+      ...dia.movs,
+      ...textos.map((descricao, i) => saida(1, 'Compra de Insumos', 'Dinheiro da gaveta', { criadaEm: dia.inicio, descricao, id: `f${i}`, estornada: true, estornadaEm: dia.inicio })),
+    ]
+    dia.pedidos[0].itens = [...dia.pedidos[0].itens, { itemId: 'it-x', nome: '=HIPERLINK("x")', preco: 1, qtd: 1 }]
+    await abrirSistema(page, dadosBase({ historico }), { aba: 'Histórico' })
+    await page.locator('table.tabela tbody tr').nth(2).getByRole('button', { name: 'Ver detalhes' }).click()
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('dialog', { name: 'Detalhe do caixa' }).getByRole('button', { name: 'Exportar CSV' }).click(),
+    ])
+    const texto = await lerDownload(download)
+    for (const t of textos) expect(texto).toContain(`;"'${t}";`)
+    expect(texto).toContain(`"'=HIPERLINK(""x"")";1;1,00`)
+    // texto comum, valores e datas não ganham apóstrofo
+    expect(texto).toContain(';"Pedido 1, Ana";')
+    expect(texto).toContain('Resultado do dia;94,00')
+    expect(texto).not.toMatch(/;'\d/)
+  })
+
   test('o CSV do detalhe traz a data e a hora do estorno', async ({ page }) => {
     await abrirSistema(page, dadosBase({ historico: historicoFixo() }), { aba: 'Histórico' })
     await page.locator('table.tabela tbody tr').nth(1).getByRole('button', { name: 'Ver detalhes' }).click()
@@ -359,7 +434,7 @@ test.describe('Exportação e impressão', () => {
       page.getByRole('dialog', { name: 'Detalhe do caixa' }).getByRole('button', { name: 'Exportar CSV' }).click(),
     ])
     const texto = await lerDownload(download)
-    expect(texto).toMatch(/Estornada;11\/03\/2026,? \d{2}:\d{2}/)
+    expect(texto).toContain('Estornada;11/03/2026 às 12:05')
   })
 
   test('imprimir aciona a impressão no modo da lista e do detalhe', async ({ page }) => {

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { brl, hora } from '../utils.js'
+import { brl, dataEHora, hora } from '../utils.js'
 
 export default function ListaMovimentos({ movs, onEstornar }) {
   const [pendente, setPendente] = useState(null)
@@ -23,7 +23,7 @@ export default function ListaMovimentos({ movs, onEstornar }) {
               </div>
               <div className="mov-detalhe">{detalhe}</div>
               {m.descricao && <div className="mov-desc">{m.descricao}</div>}
-              {m.estornada && m.estornadaEm && <div className="mov-desc">Estornada às {hora(m.estornadaEm)}</div>}
+              {m.estornada && m.estornadaEm && <div className="mov-desc">Estornada em {dataEHora(m.estornadaEm)}</div>}
               {m.tipo === 'venda' && m.pagamento === 'Dinheiro' && m.troco > 0 && (
                 <div className="mov-desc">
                   Recebido {brl(m.recebido)}, troco {brl(m.troco)}

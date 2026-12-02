@@ -12,6 +12,12 @@ export const dataCurta = (iso) => new Date(iso).toLocaleDateString('pt-BR')
 export const hora = (iso) =>
   new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
 
+// Data e hora no formato da tela e do CSV: "dd/mm/aaaa às hh:mm" (specs 007 e 011).
+export const dataEHora = (iso) => `${dataCurta(iso)} às ${hora(iso)}`
+
+// Singular ou plural pela quantidade: "1 dia", "3 dias" (Artigo IV).
+export const contagem = (n, singular, plural) => `${n} ${n === 1 ? singular : plural}`
+
 export const dataIso = (iso) => {
   const d = new Date(iso)
   const p = (x) => String(x).padStart(2, '0')
@@ -112,7 +118,13 @@ export function situacaoDiferenca(diferenca) {
 }
 
 const csvNum = (n) => arred(n).toFixed(2).replace('.', ',')
-const csvTxt = (t) => `"${String(t ?? '').replace(/"/g, '""')}"`
+// Texto livre sai entre aspas; se começar com =, +, -, @, tabulação ou retorno de linha,
+// ganha um apóstrofo antes, para a planilha não ler como fórmula (spec 011, FR-013).
+const csvTxt = (t) => {
+  const texto = String(t ?? '')
+  const seguro = /^[=+\-@\t\r]/.test(texto) ? `'${texto}` : texto
+  return `"${seguro.replace(/"/g, '""')}"`
+}
 
 export function baixarCsv(nome, linhas) {
   const texto = '﻿' + linhas.map((l) => l.join(';')).join('\r\n')
@@ -161,7 +173,7 @@ export function csvHistorico(dias) {
   })
   const t = totaisPeriodo(dias)
   const total = [
-    `Total do período (${t.dias} dias)`,
+    `Total do período (${contagem(t.dias, 'dia', 'dias')})`,
     '',
     '',
     '',
@@ -217,7 +229,7 @@ export function csvDetalhe(dia) {
     m.tipo === 'venda' ? m.pagamento : m.origem,
     csvNum(m.valor),
     m.estornada ? 'Estornada' : 'Válida',
-    m.estornada && m.estornadaEm ? dataHora(m.estornadaEm) : '',
+    m.estornada && m.estornadaEm ? dataEHora(m.estornadaEm) : '',
   ])
   return [...resumo, ...blocoItens, cab, ...linhas]
 }
