@@ -17,7 +17,7 @@ const id = (p) => `${p}-${++seq}`
 
 export const hoje = () => new Date().toISOString()
 
-export const dataBr = (iso = hoje()) => new Date(iso).toLocaleDateString('pt-BR')
+export const dataBr = (iso = hoje()) => new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Belem' })
 
 export function venda(valor, pagamento, extra = {}) {
   return {

@@ -1,4 +1,4 @@
-import { baixarCsv, brl, calcular, csvDetalhe, dataCurta, hora, imprimir, itensVendidos } from '../utils.js'
+import { baixarCsv, brl, calcular, contagem, csvDetalhe, dataCurta, hora, imprimir, itensVendidos } from '../utils.js'
 import ItensVendidos from './ItensVendidos.jsx'
 import ListaMovimentos from './ListaMovimentos.jsx'
 import { EtiquetaDiferenca } from './Historico.jsx'
@@ -52,7 +52,7 @@ export default function Detalhe({ caixa, onFechar }) {
                   <div className="pedido-corpo">
                     <strong>{p.cliente}</strong>
                     <span className="texto-suave pedido-meta">
-                      {hora(p.criadoEm)} · {p.itens.reduce((s, i) => s + i.qtd, 0)} itens · {p.pagamento}
+                      {hora(p.criadoEm)} · {contagem(p.itens.reduce((s, i) => s + i.qtd, 0), 'item', 'itens')} · {p.pagamento}
                     </span>
                   </div>
                   <div className="pedido-valor">
