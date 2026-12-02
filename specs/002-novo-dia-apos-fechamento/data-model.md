@@ -27,7 +27,7 @@ Regras de integridade:
 - O novo dia recebe `dataInicio` e `horaInicio` iguais ao momento local do restaurante em que o fechamento foi concluído.
 - O dia encerrado não é editável e não aceita lançamentos.
 - O dia sem nenhuma movimentação registrada não pode ser fechado, conforme a constituição e a HU-008. A movimentação estornada conta como registrada, porque continua visível na listagem.
-- O fechamento informa o `id` do dia exibido, como texto decimal. Ordem das verificações: campo informado (`DIA_ID_OBRIGATORIO`), existência do dia (`DIA_NAO_ENCONTRADO`, `404`, mensagem fixa `Dia não encontrado.`, inclusive para formato inválido), se é o dia em andamento (`DIA_JA_ENCERRADO`) e dia sem movimentações (`DIA_SEM_MOVIMENTACOES`).
+- O fechamento informa o `id` do dia exibido, como texto decimal. Ordem das verificações: campo informado (`DIA_ID_OBRIGATORIO`), existência do dia (`DIA_NAO_ENCONTRADO`, `404`, mensagem fixa `Dia não encontrado.`, inclusive para formato inválido), se é o dia em andamento (`DIA_JA_ENCERRADO`) e dia sem movimentações (`DIA_SEM_MOVIMENTACOES`). A HU-008 acrescenta os campos da conferência logo depois do `diaId` e grava no dia encerrado o troco, o esperado, o contado e a diferença (`specs/008-fechar-caixa-do-dia/data-model.md`).
 
 ## Lançamento
 
