@@ -2,7 +2,7 @@
 
 Sistema de controle de caixa para a marmitaria delivery Bendito Fogão. Acompanha as vendas do dia, os pedidos, as saídas e o fechamento do caixa, sem a complexidade de um ERP.
 
-Este repositório reúne a documentação do projeto e o protótipo navegável do front-end. O back-end ainda não foi iniciado.
+Este repositório reúne a documentação do projeto e o protótipo navegável do front-end. O back-end está em implementação no repositório `bendito-delivary-api`.
 
 ## O que o sistema faz
 
@@ -85,4 +85,6 @@ O acesso ao sistema pede login. O usuário é `admin` e a senha de demonstraçã
 * Histórias de usuário: 23, todas em validação.
 * Protótipo: navegável e responsivo para computador, tablet e celular.
 * Testes automáticos: testes de tela com Playwright em `prototipo/tests/e2e/`, em computador e em largura de celular, cobrindo os fluxos das histórias. A disposição transitória do Artigo XI está cumprida. A esteira do GitHub Actions roda a suíte inteira a cada pedido de merge, sem segredo cadastrado.
-* Back-end, autenticação real e hospedagem: ainda não definidos.
+* Back-end: em implementação em `bendito-delivary-api`, história por história, com o andamento de cada uma em `docs/RASTREABILIDADE.md`.
+* Autenticação: decidida na emenda 1.3.0 da constituição (Artigo VI) e detalhada na spec 013. Ainda não implementada.
+* Hospedagem: ainda não decidida.
