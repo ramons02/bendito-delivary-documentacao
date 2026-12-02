@@ -94,6 +94,6 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As t
 
 ## Credencial de teste
 
-- **Decisão**: os testes de API usam uma senha de teste fixa no código de teste e o resumo BCrypt dela nas propriedades do `AbstractIntegrationTest`. Essa credencial só existe no banco descartável do Testcontainers e nunca é a de homologação ou produção. Os testes Playwright usam `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA`, vindas do ambiente e do segredo da esteira, como o `PROTOTIPO_SENHA` do protótipo.
+- **Decisão**: os testes de API usam uma senha de teste fixa no código de teste e o resumo BCrypt dela nas propriedades do `AbstractIntegrationTest`. Essa credencial só existe no banco descartável do Testcontainers e nunca é a de homologação ou produção. Os testes Playwright usam `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA`, vindas do ambiente e do segredo da esteira do app (a credencial do protótipo, ao contrário, é de demonstração e não usa segredo).
 - **Justificativa**: o teste de API precisa entrar sem segredo externo para rodar em qualquer máquina. O teste de tela roda contra uma API configurada no ambiente, que pode ser a de homologação.
 - **Alternativas consideradas**: senha de teste em variável também na API, que tornaria a suíte da API dependente de configuração local.

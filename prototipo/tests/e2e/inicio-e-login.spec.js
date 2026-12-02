@@ -123,7 +123,6 @@ test.describe('Login do administrador', () => {
   })
 
   test('credencial correta entra no sistema e Sair volta ao início', async ({ page }) => {
-    test.skip(!SENHA, 'defina VITE_PROTOTIPO_SENHA para testar o login com a credencial correta')
     await irParaLogin(page)
     await tentar(page, USUARIO, SENHA)
     await expect(page.getByRole('navigation', { name: 'Seções', exact: true })).toBeVisible()
@@ -135,18 +134,9 @@ test.describe('Login do administrador', () => {
   })
 
   test('o nome de usuário não diferencia maiúsculas de minúsculas', async ({ page }) => {
-    test.skip(!SENHA, 'defina VITE_PROTOTIPO_SENHA')
     await irParaLogin(page)
     await tentar(page, `  ${USUARIO.toUpperCase()} `, SENHA)
     await expect(page.getByRole('navigation', { name: 'Seções', exact: true })).toBeVisible()
-  })
-
-  test('sem VITE_PROTOTIPO_SENHA, o login recusa toda tentativa', async ({ page }) => {
-    test.skip(Boolean(SENHA), 'só vale quando a senha de demonstração não está definida')
-    await irParaLogin(page)
-    await tentar(page, USUARIO, 'qualquer-senha-de-teste')
-    await expect(page.getByRole('alert')).toHaveText('Usuário ou senha incorretos.')
-    await expect(page.getByRole('navigation', { name: 'Seções', exact: true })).toHaveCount(0)
   })
 
   test('sessão válida abre direto o sistema', async ({ page }) => {
