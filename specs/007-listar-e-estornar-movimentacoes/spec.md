@@ -92,7 +92,7 @@ Como responsável pelo caixa, quero estornar uma movimentação lançada por eng
 - Estorno de movimentação de outro dia, inexistente ou com identificador inválido: `404` com `Movimentação não encontrada.`, sem alterar nada.
 - Dia inexistente ou com identificador inválido na listagem ou no estorno: `404` com `Dia não encontrado.`.
 - Identificador com sinal (`+17`, `-1`), espaços, dígitos de outro alfabeto ou fora do alcance do número: tratado como não encontrado. Zeros à esquerda são aceitos, e `017` é o mesmo que `17`.
-- Dia exibido encerrado por outra aba: a listagem pedida com o `diaId` antigo responde normalmente com `estado` `ENCERRADO`, e a tela mostra as linhas sem `Estornar`. A tela passa ao dia em andamento atual na próxima recusa de lançamento ou de estorno, como o painel da HU-006.
+- Dia exibido encerrado por outra aba: a listagem pedida com o `diaId` antigo responde normalmente com `estado` `ENCERRADO`, e a tela mostra as linhas sem `Estornar`. A tela passa ao dia em andamento atual na próxima recusa de lançamento ou de estorno, como o painel da HU-006, ou quando a aba de vendas do dia volta a ser exibida, porque a volta abre a tela de novo e lê o dia em andamento atual, como na abertura da HU-001.
 - Dia encerrado: a listagem é devolvida normalmente, somente leitura, e a tela do dia não oferece estorno. A listagem do dia encerrado na tela é da HU-010.
 - Estorno que passa da meia-noite: a data e a hora gravadas são as do momento do estorno, no fuso do restaurante, e podem ser de data posterior à de início do dia.
 - Toque duplo em `Confirmar estorno`: um único pedido é enviado.
