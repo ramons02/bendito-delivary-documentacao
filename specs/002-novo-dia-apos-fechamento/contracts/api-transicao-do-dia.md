@@ -23,7 +23,7 @@ Ordem das verificações do fechamento, cada uma só roda se a anterior passou:
 3. Dia em andamento: se não existe dia em andamento, `404` `SEM_DIA_EM_ANDAMENTO`; se o dia informado existe mas não é o dia em andamento, `422` `DIA_JA_ENCERRADO`.
 4. Dia sem movimentações: `422` `DIA_SEM_MOVIMENTACOES`.
 
-A HU-008 estende este corpo com o troco inicial, a conferência cega e o cálculo da quebra, sem duplicar a transição.
+A HU-008 estende este corpo com `valorContado`, `trocoInicial` e `valorEsperado`, verificados logo depois do `diaId` e antes da existência do dia, e acrescenta no fim a recusa `CONFERENCIA_DESATUALIZADA`, sem duplicar a transição. Com a HU-008, o corpo só com `diaId` passa a ser recusado com `400` do valor contado. O contrato completo está em `specs/008-fechar-caixa-do-dia/contracts/api-fechamento-do-caixa.md`.
 
 Um dia só com movimentações estornadas pode ser encerrado, porque as movimentações continuam registradas. `DIA_SEM_MOVIMENTACOES` vale só para o dia sem nenhuma movimentação registrada.
 
@@ -126,7 +126,7 @@ Comportamento definido no contrato da HU-001, reutilizado aqui. Depois do encerr
 
 `GET /api/v1/dias/encerrados`
 
-Comportamento: devolve os dias com estado `ENCERRADO`, do encerramento mais recente para o mais antigo, sem as movimentações, que pertencem ao detalhe da HU-010. É a leitura mínima que comprova a disponibilidade imediata no histórico. Filtros de período, paginação e a listagem completa pertencem à HU-009.
+Comportamento: devolve os dias com estado `ENCERRADO`, do encerramento mais recente para o mais antigo, sem as movimentações, que pertencem ao detalhe da HU-010. É a leitura mínima que comprova a disponibilidade imediata no histórico. Filtros de período, paginação e a listagem completa pertencem à HU-009, que estende esta rota com `dataInicial` e `dataFinal` opcionais, `hoje`, `historicoVazio`, `totais` e, em cada item, `diferenca` e `situacaoDiferenca`, sem tirar nenhum campo daqui (ver `specs/009-historico-de-dias-encerrados/contracts/api-historico.md`).
 
 ### Resposta de sucesso
 
@@ -173,7 +173,7 @@ Os totais excluem os lançamentos estornados quando a coluna `estornado_em` da H
 
 ## Contrato do front-end
 
-- `diaService.encerrarDia(diaId)` chama `POST /api/v1/dias/atual/encerrar` com o `diaId` exibido, enviado como texto decimal, e devolve `diaEncerrado` e `diaEmAndamento`.
+- `diaService.encerrarDia(diaId)` chama `POST /api/v1/dias/atual/encerrar` com o `diaId` exibido, enviado como texto decimal, e devolve `diaEncerrado` e `diaEmAndamento`. A HU-008 troca a assinatura para `encerrarDia(diaId, { valorContado, trocoInicial, valorEsperado })` e a confirmação simples pela janela de conferência.
 - Depois do encerramento, a tela do dia descarta o estado local e chama `GET /api/v1/dias/atual`, sem montar o novo dia por conta própria. O `diaEmAndamento` da resposta serve de conferência e não é usado para montar a tela.
 - `diaService.listarEncerrados()` chama `GET /api/v1/dias/encerrados` para a listagem mínima do histórico.
 - Ao receber `422` com a mensagem fixa de `DIA_ENCERRADO` ou de `DIA_JA_ENCERRADO` em uma escrita, ou `404` com a mensagem fixa de `DIA_NAO_ENCONTRADO`, a tela mostra a mensagem e chama `GET /api/v1/dias/atual` para exibir o dia em andamento atual.

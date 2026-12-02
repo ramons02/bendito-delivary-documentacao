@@ -27,7 +27,7 @@ Regras de integridade:
 - O novo dia recebe `dataInicio` e `horaInicio` iguais ao momento local do restaurante em que o fechamento foi concluído.
 - O dia encerrado não é editável e não aceita lançamentos.
 - O dia sem nenhuma movimentação registrada não pode ser fechado, conforme a constituição e a HU-008. A movimentação estornada conta como registrada, porque continua visível na listagem.
-- O fechamento informa o `id` do dia exibido, como texto decimal. Ordem das verificações: campo informado (`DIA_ID_OBRIGATORIO`), existência do dia (`DIA_NAO_ENCONTRADO`, `404`, mensagem fixa `Dia não encontrado.`, inclusive para formato inválido), se é o dia em andamento (`DIA_JA_ENCERRADO`) e dia sem movimentações (`DIA_SEM_MOVIMENTACOES`).
+- O fechamento informa o `id` do dia exibido, como texto decimal. Ordem das verificações: campo informado (`DIA_ID_OBRIGATORIO`), existência do dia (`DIA_NAO_ENCONTRADO`, `404`, mensagem fixa `Dia não encontrado.`, inclusive para formato inválido), se é o dia em andamento (`DIA_JA_ENCERRADO`) e dia sem movimentações (`DIA_SEM_MOVIMENTACOES`). A HU-008 acrescenta os campos da conferência logo depois do `diaId` e grava no dia encerrado o troco, o esperado, o contado e a diferença (`specs/008-fechar-caixa-do-dia/data-model.md`).
 
 ## Lançamento
 
@@ -41,7 +41,7 @@ Representa uma venda ou uma saída que pertence a um dia de caixa. Os atributos 
 | `valor` | Valor do lançamento | Obrigatório, tratado pelas histórias de venda e de saída |
 | `registradoEm` | Data e hora do registro | Obrigatório; é o `data_hora_criacao` do `BaseModel` |
 | `ativo` | Campo do `BaseModel` | Sempre verdadeiro; nenhum lançamento é removido |
-| `estornadoEm` | Momento do estorno | Nulo quando não estornado. Coluna entregue pela HU-007, que ainda não tem spec; dependência explícita desta história |
+| `estornadoEm` | Momento do estorno | Nulo quando não estornado. Coluna entregue pela HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8); dependência explícita desta história |
 
 O `LancamentoModel` estende o `BaseModel` do `core/` e vive em `business/lancamento`, no padrão do módulo `cardapio`. A migration V2 cria as tabelas `dia` e `lancamento` (HU-001), a V3 adiciona `encerrado_em` (esta história) e a V4 traz os campos de venda (HU-003).
 
