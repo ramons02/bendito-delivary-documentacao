@@ -1,14 +1,15 @@
 import { expect } from '@playwright/test'
+import { USUARIO_DEMONSTRACAO, SENHA_DEMONSTRACAO } from '../../src/credencialDemonstracao.js'
 
 // Chaves de armazenamento que o protótipo usa no localStorage.
 export const CHAVE = 'bendito-fogao-caixa'
 export const CHAVE_SESSAO = 'bendito-fogao-sessao'
 export const CHAVE_BLOQUEIO = 'bendito-fogao-bloqueio'
 
-// A credencial do administrador vem do ambiente, pelas mesmas variáveis que o protótipo lê
-// (o servidor do Vite herda o ambiente do Playwright). A senha nunca é escrita nos testes.
-export const SENHA = process.env.VITE_PROTOTIPO_SENHA
-export const USUARIO = (process.env.VITE_PROTOTIPO_USUARIO || 'admin').trim().toLowerCase()
+// A credencial do administrador é a de demonstração do protótipo; as mesmas variáveis opcionais que o
+// protótipo lê podem trocá-la (o servidor do Vite herda o ambiente do Playwright).
+export const SENHA = process.env.VITE_PROTOTIPO_SENHA || SENHA_DEMONSTRACAO
+export const USUARIO = (process.env.VITE_PROTOTIPO_USUARIO || USUARIO_DEMONSTRACAO).trim().toLowerCase()
 
 const NBSP = ' '
 export const brl = (n) =>

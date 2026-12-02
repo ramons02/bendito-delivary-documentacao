@@ -1,9 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 import { loadEnv } from 'vite'
 
-// A credencial de demonstração vem de VITE_PROTOTIPO_SENHA (e, se houver, VITE_PROTOTIPO_USUARIO),
-// as mesmas variáveis que o protótipo lê. Vale o ambiente do terminal ou da esteira; na falta dele,
-// os arquivos .env.local ou .env do protótipo, como faz o Vite. O servidor do Vite herda o ambiente.
+// A credencial de demonstração é fixa (src/credencialDemonstracao.js). Se VITE_PROTOTIPO_SENHA ou
+// VITE_PROTOTIPO_USUARIO estiverem no terminal ou em .env.local/.env, valem no lugar dela, como faz o Vite.
 for (const [nome, valor] of Object.entries(loadEnv('development', process.cwd(), 'VITE_PROTOTIPO_'))) {
   if (process.env[nome] === undefined) process.env[nome] = valor
 }
