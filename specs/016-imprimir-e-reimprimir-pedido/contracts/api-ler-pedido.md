@@ -17,7 +17,7 @@ Só leitura: não cria, não altera e não exclui nada. Funciona para pedido de 
 
 ### Resposta de sucesso
 
-Código `200`. O corpo é o pedido, direto, com os campos da resposta do registro da spec 015 e o campo `cancelado`.
+Código `200`. O corpo é o pedido, direto, com os campos da resposta do registro da spec 015 e os campos `cancelado` e `canceladoEm`.
 
 ```json
 {
@@ -35,6 +35,7 @@ Código `200`. O corpo é o pedido, direto, com os campos da resposta do registr
   "troco": "36.00",
   "lancamentoId": 4821,
   "cancelado": false,
+  "canceladoEm": null,
   "itens": [
     { "itemCardapioId": 3, "nome": "Marmita grande", "precoUnitario": "28.00", "quantidade": 2, "subtotal": "56.00" },
     { "itemCardapioId": 7, "nome": "Suco natural", "precoUnitario": "8.00", "quantidade": 1, "subtotal": "8.00" }
@@ -45,11 +46,12 @@ Código `200`. O corpo é o pedido, direto, com os campos da resposta do registr
 | Campo | Tipo | Descrição |
 |---|---|---|
 | `cancelado` | booleano | `true` quando a venda ligada está estornada (`estornado_em` não nulo), pela HU-007 ou pelo cancelamento da HU-017 |
+| `canceladoEm` | data e hora com fuso, ou nulo | O `estornado_em` da venda ligada, no fuso do restaurante; nulo quando não cancelado. O cupom não o mostra |
 | Demais campos | | Como na resposta do registro da spec 015: nome e preço gravados de cada item, na ordem do pedido, e valores da venda ligada |
 
 ### Extensão da resposta do registro
 
-A resposta `201` de `POST /api/v1/dias/{diaId}/pedidos` (spec 015) passa a trazer `"cancelado": false`, porque usa o mesmo `PedidoDTO`. Nenhum outro campo, mensagem ou regra do registro muda.
+A resposta `201` de `POST /api/v1/dias/{diaId}/pedidos` (spec 015) passa a trazer `"cancelado": false` e `"canceladoEm": null`, porque usa o mesmo `PedidoDTO`. A lista e o cancelamento da spec 017 devolvem o mesmo `PedidoDTO`, com os dois campos. Nenhum outro campo, mensagem ou regra do registro muda.
 
 ### Respostas de erro
 
@@ -74,7 +76,7 @@ Com a constante nova, `MensagensPedido` passa de 13 para 14 constantes. Nenhuma 
 - A leitura não grava nada.
 - O cupom lido traz o nome e o preço gravados no pedido, mesmo depois de mudanças no cardápio.
 - `POST`, `PUT`, `PATCH` e `DELETE` em `/api/v1/dias/{diaId}/pedidos/{pedidoId}` são recusados com resposta de erro (nunca `2xx`), sem efeito.
-- A rota de registro `POST /api/v1/dias/{diaId}/pedidos` e a recusa de `GET` nesse caminho da coleção (spec 015, T020) não mudam.
+- A rota de registro `POST /api/v1/dias/{diaId}/pedidos` não muda. O `GET` nesse caminho da coleção lista os pedidos do dia (spec 017).
 
 ## Dependências
 
@@ -84,7 +86,7 @@ Com a constante nova, `MensagensPedido` passa de 13 para 14 constantes. Nenhuma 
 - HU-013: a autenticação, o `RotasProtegidasIT` e o `http.js` da tela.
 - HU-011: `imprimir(modo)` em `src/utils/impressao.js` e a folha `src/styles/impressao.css`.
 - HU-003: `constants/venda.js`, com os nomes mostrados de canal e de forma.
-- HU-017 (em paralelo): o botão `Reimprimir` da lista do dia, que abre a janela no modo de leitura. Usa `cancelado` com este nome, salvo alinhamento no merge.
+- HU-017 (spec 017): o botão `Reimprimir` da lista do dia (`ListaPedidos`), que abre a janela no modo de leitura com `diaId`, `pedidoId` e `numero`. Usa os mesmos `cancelado` e `canceladoEm`.
 
 ## Contrato do front-end
 

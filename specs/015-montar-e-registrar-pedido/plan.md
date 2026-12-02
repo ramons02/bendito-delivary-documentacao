@@ -172,7 +172,7 @@ bendito-delivary-app/
 | HU-003, HU-004 e HU-005 | Venda, valor recebido, troco, códigos, mensagens e `registrarVenda` | A rota de venda manual, que não muda |
 | HU-006 e HU-007 | Painel e listagem, que mostram a venda do pedido | Pedir o resumo e a listagem a partir da aba de pedidos |
 | HU-014 | Cardápio e listagem dos itens ativos | A tela do cardápio |
-| HU-016 | Pré-visualização e impressão do cupom, a partir do `PedidoDTO`, no lugar do aviso, e o campo `cancelado` | O aviso `Pedido N registrado.` provisório, que ela retira |
+| HU-016 | Pré-visualização e impressão do cupom, a partir do `PedidoDTO`, no lugar do aviso, e os campos `cancelado` e `canceladoEm` | O aviso `Pedido N registrado.` provisório, que ela retira |
 | HU-017 | Lista dos pedidos do dia, cancelado e cancelamento | A numeração, que já conta os cancelados |
 | HU-018 | Itens vendidos, a partir de `item_pedido` | A gravação do nome e do preço |
 | HU-010 | Pedidos no detalhe do dia encerrado, a partir de `pedido` e `item_pedido` | A leitura de dias encerrados |

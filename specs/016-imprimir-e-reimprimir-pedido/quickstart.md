@@ -43,7 +43,7 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 
 ## Cenário 6: ler um pedido pela API (História 3)
 
-1. `API`: `GET /api/v1/dias/{diaId}/pedidos/{pedidoId}` do pedido do cenário 1 responde `200` com todos os campos da resposta do registro, iguais aos dela, e `cancelado` `false`; a resposta `201` do registro também trouxe `cancelado` `false`.
+1. `API`: `GET /api/v1/dias/{diaId}/pedidos/{pedidoId}` do pedido do cenário 1 responde `200` com todos os campos da resposta do registro, iguais aos dela, `cancelado` `false` e `canceladoEm` `null`; a resposta `201` do registro também trouxe `cancelado` `false` e `canceladoEm` `null`.
 2. `API`: mude o preço de `Marmita grande` para R$ 30,00 e o nome para `Marmita G` no cardápio; a leitura continua com `Marmita grande` e `28.00`.
 3. `API`: feche o caixa; a leitura do mesmo pedido continua `200`.
 4. `API`: `diaId` com zeros à esquerda é aceito.
@@ -58,7 +58,7 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 ## Cenário 8: pedido cancelado pela API (História 3)
 
 1. `API`: estorne a venda ligada do pedido pela rota de estorno da HU-007.
-2. `API`: a leitura do pedido traz `cancelado` `true` e os demais campos iguais.
+2. `API`: a leitura do pedido traz `cancelado` `true`, `canceladoEm` igual ao horário do estorno e os demais campos iguais.
 
 ## Cenário 9: reimprimir pela lista do dia (História 3) [condicionado HU-017]
 

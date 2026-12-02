@@ -86,7 +86,7 @@ Código `201`. O corpo é o pedido gravado, direto.
 | `lancamentoId` | número (Long) | A venda ligada, que aparece na listagem da HU-007 com `origem` `PEDIDO` e `descricao` `Pedido N, <cliente>` |
 | `itens` | lista | Na ordem do corpo, cada um com `itemCardapioId`, `nome` e `precoUnitario` gravados, `quantidade` e `subtotal` |
 
-A HU-016 acrescenta a este DTO o campo `cancelado`, que nesta resposta é sempre `false`, e a leitura de um pedido (spec 016); a HU-017 o reaproveita na lista dos pedidos do dia.
+A HU-016 acrescenta a este DTO os campos `cancelado` e `canceladoEm`, que nesta resposta são sempre `false` e `null`, e a leitura de um pedido (spec 016); a HU-017 os reaproveita na lista dos pedidos do dia e no cancelamento (spec 017).
 
 ### Ordem das verificações
 

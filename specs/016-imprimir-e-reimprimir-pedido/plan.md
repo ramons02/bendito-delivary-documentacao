@@ -5,13 +5,13 @@
 
 ## Resumo
 
-Esta funcionalidade entrega a janela do pedido com o cupom, `Imprimir` e `Fechar`, e a leitura de um pedido `GET /api/v1/dias/{diaId}/pedidos/{pedidoId}`. Na tela, o sucesso do registro da HU-015 passa a abrir a `JanelaPedido` com o `PedidoDTO` da resposta, no lugar do aviso `Pedido N registrado.`; a reimpressão abre a mesma janela pela lista da HU-017 e lê o pedido no servidor. `Imprimir` usa o `imprimir(modo)` da spec 011 com o modo novo `pedido`, que mostra só o cupom em 80 mm e fundo branco. No servidor, o `PedidoDTO` ganha `cancelado`, lido do `estornado_em` da venda ligada, e o `PedidoService` ganha a leitura somente de leitura. Não há tabela nem migration nova.
+Esta funcionalidade entrega a janela do pedido com o cupom, `Imprimir` e `Fechar`, e a leitura de um pedido `GET /api/v1/dias/{diaId}/pedidos/{pedidoId}`. Na tela, o sucesso do registro da HU-015 passa a abrir a `JanelaPedido` com o `PedidoDTO` da resposta, no lugar do aviso `Pedido N registrado.`; a reimpressão abre a mesma janela pela lista da HU-017 e lê o pedido no servidor. `Imprimir` usa o `imprimir(modo)` da spec 011 com o modo novo `pedido`, que mostra só o cupom em 80 mm e fundo branco. No servidor, o `PedidoDTO` ganha `cancelado` e `canceladoEm`, lidos do `estornado_em` da venda ligada, e o `PedidoService` ganha a leitura somente de leitura. Não há tabela nem migration nova.
 
 ## Contexto Técnico
 
 - **Linguagem e versão**: Java 25 no back-end, JavaScript com React 19 no front-end.
 - **Dependências principais**: Spring Boot 4.1 com `JdbcTemplate` e SQL explícito, sem Spring Data JPA. React com Vite.
-- **Armazenamento**: PostgreSQL. Sem migration: a V14 reservada para esta HU não é usada.
+- **Armazenamento**: PostgreSQL. Sem migration.
 - **Testes**: JUnit 5 com Mockito, Testcontainers com PostgreSQL real, Vitest e Playwright em computador e em largura de celular, com `window.print` substituído por registro e `page.emulateMedia({ media: 'print' })`.
 - **Plataforma alvo**: aplicação web responsiva, no balcão em computador, tablet e celular, com impressora de cupom de 80 mm ou impressora comum.
 - **Tipo de projeto**: aplicação web com `bendito-delivary-api` e `bendito-delivary-app`.
@@ -41,11 +41,11 @@ Observação sobre a base: o ramo parte da `dev`, com as specs 001 a 015. A impl
 
 Observação sobre os nomes das specs vizinhas: `PedidoController`, `PedidoService`, `IPedidoService`, `IPedidoRepository`, `PedidoRepositoryImpl`, `PedidoMapper`, `PedidoDTO`, `MensagensPedido`, `PedidosPage`, `FormPedido` e `pedidoService` seguem a spec 015; `IdRotaFormato`, `ILancamentoRepository.buscarPorIdNoDia` e `estornado_em` seguem a spec 007; `IDiaRepository.buscarPorId` e a constante `Dia não encontrado.` seguem a spec 002; `imprimir(modo)` em `src/utils/impressao.js`, a folha `src/styles/impressao.css` e o teste `tests/unit/impressao.test.js` seguem a spec 011; `constants/venda.js` segue a spec 003; o `http.js`, o `AbstractIntegrationTest` e o `RotasProtegidasIT` seguem a spec 013.
 
-Observação sobre a HU-017, escrita em paralelo: ela entrega a lista dos pedidos do dia, com o botão `Reimprimir` de cada linha, e o cancelamento. Esta história entrega a `JanelaPedido` com o modo de leitura (`diaId`, `pedidoId`, `numero`) e o campo `cancelado`. Os nomes `JanelaPedido`, `cancelado` e `buscarPedido` são os desta spec; se a HU-017 for mesclada antes com outros, o integrador alinha no merge. As tarefas T033 e T034 são desta história, marcadas `[condicionado HU-017]`, e a HU-017 as executa por referência no pedido de merge do app dela, junto com o cenário 9 e o passo 3 do cenário 10 do guia rápido. O modo de leitura da janela (T032 e T035) não depende da lista e entra no segundo pedido desta história.
+Observação sobre a HU-017 (spec 017): ela entrega a lista dos pedidos do dia (`ListaPedidos` na `PedidosPage`), com o botão `Reimprimir` de cada linha, e o cancelamento. Esta história entrega a `JanelaPedido` com o modo de leitura (`diaId`, `pedidoId`, `numero`), o `CupomPedido`, o `pedidoService.buscarPedido`, o `IPedidoRepository.buscarPorIdNoDia` e os campos `cancelado` e `canceladoEm`, que a spec 017 usa com estes nomes. As tarefas T033 e T034 são desta história, marcadas `[condicionado HU-017]`, e a HU-017 as executa por referência no pedido de merge do app dela, junto com o cenário 9 e o passo 3 do cenário 10 do guia rápido. O modo de leitura da janela (T032 e T035) não depende da lista e entra no segundo pedido desta história.
 
-Observação sobre a leitura: `PedidoService.buscar(diaId, pedidoId)` é o ponto de entrada chamado pelo controlador, com `@Transactional(readOnly = true, isolation = REPEATABLE_READ)` nele. Ordem: `IdRotaFormato` e `IDiaRepository.buscarPorId` sem trava, senão a `EntidadeNaoEncontradaException` com a constante da HU-002; `IdRotaFormato` e `IPedidoRepository.buscarPorIdNoDia(pedidoId, diaId)`, com os itens na ordem de `posicao`, senão `PedidoNaoEncontradoException`; `ILancamentoRepository.buscarPorIdNoDia(lancamentoId, diaId)` da HU-007; `PedidoMapper` com `cancelado` igual a `estornadoEm != null`. A rota nova não usa a `DiaLancamentoGuard`, então responde também em dia encerrado.
+Observação sobre a leitura: `PedidoService.buscar(diaId, pedidoId)` é o ponto de entrada chamado pelo controlador, com `@Transactional(readOnly = true, isolation = REPEATABLE_READ)` nele. Ordem: `IdRotaFormato` e `IDiaRepository.buscarPorId` sem trava, senão a `EntidadeNaoEncontradaException` com a constante da HU-002; `IdRotaFormato` e `IPedidoRepository.buscarPorIdNoDia(pedidoId, diaId)`, com os itens na ordem de `posicao`, senão `PedidoNaoEncontradoException`; `ILancamentoRepository.buscarPorIdNoDia(lancamentoId, diaId)` da HU-007; `PedidoMapper` com `cancelado` igual a `estornadoEm != null` e `canceladoEm` igual a `estornadoEm`. A rota nova não usa a `DiaLancamentoGuard`, então responde também em dia encerrado.
 
-Observação sobre o `PedidoDTO`: ganha `cancelado` (booleano). Aparece na leitura de um pedido e na resposta `201` do registro, sempre `false` nesta. Testes da spec 015 que conferem o conjunto de campos da resposta (`PedidoControllerIT.java`, da T016 dela) e o mapeamento (`PedidoServiceTest.java`, da T015 dela) são ajustados na T008. O teste `MensagensPedidoTest.java` (T010 dela) passa a contar 14 constantes, na T001.
+Observação sobre o `PedidoDTO`: ganha `cancelado` (booleano) e `canceladoEm` (data e hora com fuso, ou nulo). Aparecem na leitura de um pedido, na resposta `201` do registro (sempre `false` e nulo) e na lista e no cancelamento da spec 017. Testes da spec 015 que conferem o conjunto de campos da resposta (`PedidoControllerIT.java`, da T016 dela) e o mapeamento (`PedidoServiceTest.java`, da T015 dela) são ajustados na T008. O teste `MensagensPedidoTest.java` (T010 dela) passa a contar 14 constantes, na T001.
 
 Observação sobre o aviso da spec 015: o FR-022 da spec 015 dizia que o aviso `Pedido N registrado.` ficava até a HU-016. Esta história o retira e abre a janela no lugar (T026). Os testes da spec 015 que conferem o aviso ou que registram pela tela e seguem trabalhando na mesma aba passam a conferir a janela `Pedido N` e a fechá-la antes de seguir, sem mudar o que verificam (T027): `FormPedidoRegistro.test.jsx`, `FormPedidoEnvio.test.jsx`, `pedido-registrar-desktop.spec.js`, `pedido-registrar-mobile.spec.js`, `pedido-recusas-desktop.spec.js` e `pedido-recusas-mobile.spec.js` (passo 2 do cenário 12 dela, que registra no dia novo), `pedido-numeracao-desktop.spec.js` e `pedido-numeracao-mobile.spec.js`, e os executados por referência pela spec 015: `fechar-caixa-sem-lancamentos-desktop.spec.js`, `fechar-caixa-sem-lancamentos-mobile.spec.js` (spec 008), `cardapio-pedido-desktop.spec.js` e `cardapio-pedido-mobile.spec.js` (spec 014). Os textos das specs 015 afetados (FR-022, Clarifications, Assumptions, pesquisa, plano, contrato do front-end, guia rápido e tarefas T043, T046, T051 e T054) são ajustados nesta entrega da documentação (T036).
 
@@ -80,8 +80,8 @@ bendito-delivary-api/
 ├── src/main/java/br/com/beneditofogao/business/pedido/
 │   ├── MensagensPedido.java (acrescenta PEDIDO_NAO_ENCONTRADO)
 │   ├── PedidoNaoEncontradoException.java (novo)
-│   ├── PedidoDTO.java (acrescenta cancelado)
-│   ├── PedidoMapper.java (preenche cancelado)
+│   ├── PedidoDTO.java (acrescenta cancelado e canceladoEm)
+│   ├── PedidoMapper.java (preenche cancelado e canceladoEm)
 │   ├── IPedidoRepository.java (acrescenta buscarPorIdNoDia)
 │   ├── PedidoRepositoryImpl.java
 │   ├── IPedidoService.java (acrescenta buscar)
@@ -150,7 +150,7 @@ bendito-delivary-app/
 
 | História | O que entrega | O que fica de fora desta |
 |---|---|---|
-| HU-016 (esta) | `JanelaPedido`, `CupomPedido`, modo de impressão `pedido`, leitura de um pedido, `cancelado` no `PedidoDTO` | A lista dos pedidos, o cancelamento, a comanda, o WhatsApp |
+| HU-016 (esta) | `JanelaPedido`, `CupomPedido`, modo de impressão `pedido`, leitura de um pedido, `cancelado` e `canceladoEm` no `PedidoDTO` | A lista dos pedidos, o cancelamento, a comanda, o WhatsApp |
 | HU-015 | Registro, `PedidoDTO`, tabelas | O aviso `Pedido N registrado.`, retirado por esta |
 | HU-007 | Estorno da venda e `estornado_em` | Nenhuma escrita |
 | HU-011 | `imprimir(modo)` e a folha de impressão | Os modos `lista` e `detalhe`, que não mudam |

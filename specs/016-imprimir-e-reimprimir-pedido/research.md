@@ -10,16 +10,16 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Leitura de um pedido para a reimpressão
 
-- **Decisão**: rota nova `GET /api/v1/dias/{diaId}/pedidos/{pedidoId}`, no `PedidoController` da spec 015, com o `PedidoDTO` acrescido de `cancelado`. A janela lê o pedido ao abrir pela reimpressão. A confirmar.
+- **Decisão**: rota nova `GET /api/v1/dias/{diaId}/pedidos/{pedidoId}`, no `PedidoController` da spec 015, com o `PedidoDTO` acrescido de `cancelado` e `canceladoEm`. A janela lê o pedido ao abrir pela reimpressão. A confirmar.
 - **Justificativa**: o cupom precisa dos itens, dos valores da venda ligada e do estado atual. A lista da HU-017 não precisa carregar os itens de todos os pedidos só para a reimpressão, e a janela não depende do formato da lista. O caminho é um sub-recurso do caminho de registro e não colide com uma leitura da coleção que a HU-017 venha a criar.
 - **Alternativas consideradas**: `GET /api/v1/pedidos/{id}`, sem o dia, que foge do padrão das rotas do dia (`/dias/{diaId}/lancamentos/{lancamentoId}` da HU-007). Usar os dados da lista da HU-017, que prende o cupom ao formato dela.
 
 ## Cancelado
 
-- **Decisão**: `cancelado` é `true` quando o `estornado_em` da venda ligada (HU-007, V8) não é nulo. Não há coluna nova nem migration; a V14 reservada para esta HU não é usada. `cancelado` entra no `PedidoDTO` e aparece em duas respostas: na leitura de um pedido, com o valor real, e na resposta `201` do registro, sempre `false`.
+- **Decisão**: `cancelado` é `true` quando o `estornado_em` da venda ligada (HU-007, V8) não é nulo. Não há coluna nova nem migration. `cancelado` entra no `PedidoDTO` e aparece em duas respostas: na leitura de um pedido, com o valor real, e na resposta `201` do registro, sempre `false`.
 - **Justificativa**: Artigo VIII e spec 015: cancelar o pedido é estornar a venda ligada, e o estorno pela listagem (HU-007) já cancela. Um único lugar para o estado.
 - **Alternativas consideradas**: coluna `cancelado_em` no pedido, que criaria dois lugares para o mesmo fato. Um DTO só para a leitura, que duplicaria o mapeamento sem ganho.
-- **Dependência**: a HU-017 é escrita em paralelo e também precisa do cancelado. O nome `cancelado` (booleano) segue o protótipo. Se a HU-017 for mesclada antes com outro nome, esta spec se alinha a ela no merge.
+- **Dependência**: a HU-017 também precisa do cancelado e do momento dele. O nome `cancelado` (booleano) segue o protótipo; `canceladoEm` é o `estornado_em` da venda ligada, nulo quando não cancelado. Os dois entram aqui e a spec 017 os usa com estes nomes.
 
 ## Ordem das verificações e transação da leitura
 

@@ -1,14 +1,15 @@
 # Modelo de Dados: Imprimir e reimprimir pedido
 
-Fase 1 do plano. Esta história não cria tabela, coluna nem migration (a V14 reservada para ela não é usada). Ela lê o pedido e os itens da spec 015 (tabelas `pedido` e `item_pedido`, migration V13) e a venda ligada (tabela `lancamento`, com `estornado_em` da spec 007, migration V8).
+Fase 1 do plano. Esta história não cria tabela, coluna nem migration. Ela lê o pedido e os itens da spec 015 (tabelas `pedido` e `item_pedido`, migration V13) e a venda ligada (tabela `lancamento`, com `estornado_em` da spec 007, migration V8).
 
 ## Pedido lido
 
-O `PedidoDTO` da spec 015 ganha um campo:
+O `PedidoDTO` da spec 015 ganha dois campos, os mesmos em todas as respostas que o trazem (registro da spec 015, leitura desta spec, lista e cancelamento da spec 017):
 
 | Campo | Origem | Regra |
 |---|---|---|
 | `cancelado` | `lancamento.estornado_em` da venda ligada | `true` quando não é nulo, `false` quando é nulo. Na resposta `201` do registro é sempre `false` |
+| `canceladoEm` | `lancamento.estornado_em` da venda ligada | Data e hora com fuso do restaurante, ou nulo quando não cancelado. Na resposta `201` do registro é sempre nulo. Usado pela lista da HU-017; o cupom não o mostra |
 
 Os demais campos seguem a spec 015: `id`, `diaId`, `numero`, `registradoEm`, `cliente`, `telefone`, `observacao`, `canal`, `formaPagamento`, `total`, `valorRecebido`, `troco`, `lancamentoId` e `itens` (com `itemCardapioId`, `nome`, `precoUnitario`, `quantidade` e `subtotal`, na ordem de `posicao`).
 

@@ -200,7 +200,7 @@ Como responsável pelo caixa, quero digitar parte do nome de um item, para achá
 - O cardápio, a listagem dos itens ativos e a inativação são da HU-014, sobre a tabela `item_cardapio` (migration V1). A tela lê os itens ativos por `GET /api/v1/itens-cardapio`, com os nomes técnicos da spec 014.
 - O dia em andamento e a leitura do dia atual são da HU-001, a guarda de dia encerrado da HU-002, o registro de venda da HU-003 e o valor recebido e o troco da HU-004. Esta história os reaproveita por dentro do servidor, sem passar pela rota de venda manual.
 - A pré-visualização do cupom é da HU-016, a lista de pedidos do dia e o cancelamento da HU-017, a relação de itens vendidos da HU-018, a comanda das HU-020 e HU-022 e as mensagens do WhatsApp da HU-021. Elas leem o que esta história grava. O protótipo já mostra essas partes na mesma aba, e cada uma entra na aplicação com a sua história.
-- Cancelado é um estado do pedido que vem do estorno da venda ligada, definido pela HU-017 e exposto como `cancelado` no `PedidoDTO` pela HU-016. Nesta história nenhum pedido está cancelado, mas a numeração já conta os pedidos de qualquer estado.
+- Cancelado é um estado do pedido que vem do estorno da venda ligada, definido pela HU-017 e exposto como `cancelado` e `canceladoEm` no `PedidoDTO` pela HU-016. Nesta história nenhum pedido está cancelado, mas a numeração já conta os pedidos de qualquer estado.
 - O detalhe do dia encerrado (HU-010) lê os pedidos gravados aqui, com os campos que o contrato dele já define.
 - Data e hora usam o fuso do restaurante configurado no servidor.
 - Existe um único caixa, um único restaurante e um único perfil, o de administrador.
