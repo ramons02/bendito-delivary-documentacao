@@ -122,7 +122,7 @@ Nenhum módulo novo: a listagem e o estorno entram em `business/lancamento`, e a
 - [ ] T045 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
 - [ ] T046 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
 - [ ] T047 [P] Conferir que os testes Playwright do protótipo `prototipo/tests/e2e/caixa-do-dia.spec.js`, `pedidos.spec.js`, `fechamento-e-historico.spec.js` e `redacao.spec.js` continuam passando, inclusive o teste da ordem da listagem acrescentado por esta especificação, no repositório de documentação
-- [ ] T048 [P] Ao especificar a HU-008, a HU-010, a HU-011, a HU-015 e a HU-017, partir do contrato desta história: a HU-008 usa o resumo que já exclui os estornados; a HU-010 pede a listagem do dia encerrado e mostra a data e a hora do estorno sem oferecer estorno; a HU-011 exporta `estornadoEm`; a HU-015 lança a venda com origem `PEDIDO`, que aparece na listagem; e a HU-017 estende `LancamentoService.estornar` para cancelar o pedido quando a venda estornada tem origem `PEDIDO`, e pede a listagem e o resumo de novo depois de cancelar um pedido
+- [ ] T048 [P] Ao especificar a HU-008, a HU-010, a HU-011, a HU-015 e a HU-017, partir do contrato desta história: a HU-008 usa o resumo que já exclui os estornados; a HU-010 pede a listagem do dia encerrado e mostra a data e a hora do estorno sem oferecer estorno; a HU-011 exporta `estornadoEm`; a HU-015 lança a venda com origem `PEDIDO`, que aparece na listagem; e a HU-017 deriva o cancelado do `estornado_em` da venda ligada e cancela chamando `LancamentoService.estornar`, sem estendê-lo; a listagem e o resumo são pedidos de novo ao voltar à aba de vendas do dia (spec 017)
 
 ---
 
@@ -142,7 +142,7 @@ Nenhum módulo novo: a listagem e o estorno entram em `business/lancamento`, e a
 - HU-003, HU-004 e HU-005 entregam o lançamento, o `LancamentoDTO`, `MensagensLancamento` e as constantes de nomes. A parte de listagem de HU-003 T024 e HU-005 T023 é executada em T021, e os testes HU-003 T021 e HU-005 T020 ficam executáveis com ela.
 - HU-006 entrega o resumo, o painel e a V7. T016, T030 e as partes de estorno de T023, T024 e T025 dela, e o cenário 13 do guia rápido dela, são executados por esta história no segundo pedido, por referência (T028, T041 e T045).
 - HU-013 entrega a autenticação do administrador. A resposta `401` do contrato é testada nela.
-- HU-017 estende o estorno para cancelar o pedido ligado à venda (T048).
+- HU-017 cancela o pedido pelo estorno da venda ligada, sem estender o estorno (T048).
 
 ### Dentro de cada história
 

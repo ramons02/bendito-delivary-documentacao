@@ -31,7 +31,7 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 ## Cenário 4: registrar em PIX (História 2)
 
 1. Monte 2 `Marmita grande`, cliente `Maria`, `iFood`, `Cartão de Crédito`, e toque em `Registrar pedido`.
-2. Confira `Pedido 1 registrado.` e o formulário limpo.
+2. Confira `Pedido 1 registrado.` e o formulário limpo. Com a HU-016, confira a janela `Pedido 1` aberta e feche-a (spec 016).
 3. Vá à aba de vendas do dia: a primeira movimentação tem `Pedido 1, Maria`, `iFood · Cartão de Crédito` e `R$ 56,00`; `Total de entradas` e `Recebimentos digitais` subiram R$ 56,00.
 4. `API`: a resposta `201` traz `numero` 1, os itens com `precoUnitario` `"28.00"` e `subtotal` `"56.00"`, `total` `"56.00"`, `valorRecebido` e `troco` nulos; a venda `lancamentoId` tem `origem` `PEDIDO` e `descricao` `Pedido 1, Maria`.
 
@@ -73,7 +73,7 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 1. `API`: confira cada mensagem da tabela do contrato com `400`, no formato `[campo] mensagem`, e que nada é gravado em `pedido`, `item_pedido` e `lancamento`.
 2. `API`: `itemCardapioId` `"abc"`, `-1`, `+3`, `true` e `99999999999999999999` dão `[itens] Item do cardápio inválido.`; `quantidade` `0`, `1000`, `2.5` e `"x"` dão a mensagem de quantidade; `total` `"0"`, `"10.555"` e `"1e3"` dão `[total] Informe o total do pedido.`, e `"100000.00"` a do teto.
 3. `API`: corpo com dois problemas recebe só o primeiro, na ordem do contrato; corpo inválido com `diaId` inexistente responde `400`; `diaId` `abc` com corpo válido responde `404`.
-4. `API`: `GET`, `PUT`, `PATCH` e `DELETE` na rota respondem erro, nunca `2xx`, sem gravar nada.
+4. `API`: `PUT`, `PATCH` e `DELETE` na rota respondem erro, nunca `2xx`, sem gravar nada. O `GET` na mesma rota lista os pedidos do dia, entregue pela HU-017 (spec 017); antes dela, também responde erro.
 
 ## Cenário 11: cardápio mudou durante a montagem (História 3)
 
@@ -91,7 +91,8 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 
 1. Registre pedidos para `Ana`, `Bia` e `Caio`: `Pedido 1 registrado.`, `Pedido 2 registrado.` e `Pedido 3 registrado.`.
 2. Feche o caixa, registre um pedido para `Duda`: `Pedido 1 registrado.`.
-3. `API`: um dia iniciado ontem e ainda em andamento continua a numeração dele.
+3. Com a HU-016, os números destes passos aparecem na janela `Pedido N`, fechada antes do registro seguinte (spec 016).
+4. `API`: um dia iniciado ontem e ainda em andamento continua a numeração dele.
 
 ## Cenário 14: duplo toque e limpar (História 4)
 
