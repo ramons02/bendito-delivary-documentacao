@@ -83,22 +83,26 @@ HU-015 Montar e registrar pedido
 
 HU-016 Imprimir e reimprimir pedido
 * Tela: Pedidos, janela do pedido
-* Componentes: `CupomPedido.jsx`, regras de impressão em `estilos.css`
+* Componentes: `CupomPedido.jsx` (cupom com data e hora completas e preço unitário em toda linha), `Pedidos.jsx` (janela aberta no registro e pelo botão Reimprimir), `utils.js` (impressão e data e hora), regras de impressão em `estilos.css`
+* Spec: `specs/016-imprimir-e-reimprimir-pedido/`
 * Validação: Em validação
 
 HU-017 Consultar e cancelar pedidos do dia
 * Tela: Pedidos
-* Componentes: `Pedidos.jsx`, `ListaMovimentos.jsx`, `App.jsx` (cancelamento)
+* Componentes: `Pedidos.jsx` (lista Pedidos de hoje e confirmação do cancelamento), `ListaMovimentos.jsx` (estorno que cancela o pedido), `App.jsx` (cancelamento), `utils.js` (contagem de itens no singular e no plural)
+* Spec: `specs/017-consultar-e-cancelar-pedidos-do-dia/`
 * Validação: Em validação
 
 HU-018 Itens vendidos
 * Tela: Pedidos, janela de detalhe do dia no Histórico
-* Componentes: `Pedidos.jsx`, `Detalhe.jsx`, `utils.js` (relação de itens e CSV)
+* Componentes: `ItensVendidos.jsx`, `Pedidos.jsx`, `Detalhe.jsx`, `utils.js` (relação de itens e CSV)
+* Spec: `specs/018-itens-vendidos/`
 * Validação: Em validação
 
 HU-019 Resultado do dia e totais por período
 * Tela: Vendas do dia e Histórico
-* Componentes: `Painel.jsx`, `Historico.jsx`, `utils.js` (função de cálculo)
+* Componentes: `Painel.jsx`, `Historico.jsx` (totais do período), `utils.js` (função de cálculo e totais do período)
+* Spec: `specs/019-resultado-e-totais-por-periodo/`
 * Validação: Em validação
 
 HU-020 Comanda da cozinha
