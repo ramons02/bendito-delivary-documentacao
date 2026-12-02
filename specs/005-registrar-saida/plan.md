@@ -45,7 +45,7 @@ Observação sobre o nome do campo: a origem do recurso se chama `origemRecurso`
 
 Observação sobre a HU-015: `LancamentoService.registrarVenda` continua reaproveitável pela venda automática do pedido. O novo ponto de entrada `registrar` valida todos os campos conforme o tipo, na ordem do contrato, e despacha, e não muda a assinatura nem as regras desse método, que mantém a própria validação. A HU-015 chama `registrarVenda` direto, com entrada sem `categoria` nem `origemRecurso`.
 
-Observação sobre o estorno: a coluna `estornado_em` do lançamento é entregue pela HU-007, que ainda não tem spec. Esta história não a lê nem a grava.
+Observação sobre o estorno: a coluna `estornado_em` do lançamento é entregue pela HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8). Esta história não a lê nem a grava.
 
 Observação sobre o Artigo XI: a disposição transitória, que traz as verificações do protótipo para o repositório como testes Playwright antes de funcionalidades novas, é tarefa da HU-001 e precede esta implementação.
 
