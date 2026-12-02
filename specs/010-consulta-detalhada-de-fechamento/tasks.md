@@ -12,7 +12,7 @@
 
 - **[P]**: pode rodar em paralelo, em arquivos diferentes e sem dependência de tarefa incompleta.
 - **[Story]**: história de usuário à qual a tarefa pertence, US1, US2 ou US3.
-- **[condicionado HU-015, HU-017 e HU-018]**: a tarefa só pode ser executada depois que essas histórias entregarem o pedido, o cancelamento e a relação de itens vendidos. Dono único: esta história, no segundo pedido de merge.
+- **[condicionado HU-015, HU-017 e HU-018]**: a tarefa só pode ser executada depois que essas histórias entregarem o pedido, o cancelamento e a relação de itens vendidos. Dono único: esta história. Executadas por referência nos pedidos de merge da HU-018, como diz o plano.
 - Cada tarefa cita o caminho de arquivo exato.
 
 ## Convenções de caminho
@@ -35,7 +35,7 @@ Nenhum módulo novo: o detalhe entra em `business/dia`. Nenhuma migration.
 - [ ] T005 Criar `IDetalheDiaService` e `DetalheDiaService` com `obterDetalhe(diaId)` em transação somente de leitura com isolamento `REPEATABLE_READ`, aberta nesse método de entrada, na ordem: conferir o formato do `diaId` pelo `IdRotaFormato` da HU-007 e ler o dia pelo `buscarPorId` sem bloqueio da HU-002, lançando `EntidadeNaoEncontradaException` com `Dia não encontrado.` para formato inválido ou dia inexistente; lançar `BusinessException` com `Este dia ainda não foi encerrado.` se o estado for `EM_ANDAMENTO`; chamar `IResumoDiaService.obterResumo`, `IDetalheDiaRepository.buscarFechamento` e `ILancamentoService.listar` dentro da mesma transação (propagation padrão, nunca `REQUIRES_NEW`); calcular a `situacao` (`SOBRA`, `FALTA` ou `EXATO`) pelo sinal da diferença, ou nula sem conferência; chamar `listarPedidos`; e devolver o DTO pelo mapper. Não grava nada, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/IDetalheDiaService.java` e `DetalheDiaService.java`, dependente de T002, T003 e T004
 - [ ] T006 Acrescentar ao `DiaController` o `GET /api/v1/dias/{diaId}/detalhe`, com o `diaId` recebido como `String`, resposta `200` e o corpo do detalhe direto, sem rota de escrita no mesmo caminho, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaController.java`, dependente de T005
 - [ ] T007 [P] Implementar `detalheDiaService.obterDetalhe(diaId)` no front-end, que chama `GET /api/v1/dias/{diaId}/detalhe` e devolve o detalhe, preservando o status e a mensagem da falha, em `bendito-delivary-app/src/services/detalheDiaService.js`
-- [ ] T008 [P] Criar as constantes da janela: `Detalhe do caixa`, `Vendas de`, `Dia iniciado às`, `e fechado às`, os nove rótulos na ordem do FR-001, `Sobra de`, `Falta de`, `Exato`, `Sem conferência`, `Não registrado`, `Itens vendidos`, `Item`, `Quantidade`, `Valor`, `Total de itens`, `Ainda não há itens vendidos.`, `Pedidos do dia`, `Pedido`, `item`, `itens`, `Cancelado`, `Voltar ao histórico`, `Carregando o detalhe do dia.`, `Não foi possível carregar o detalhe do dia.` e `Tentar de novo`, em `bendito-delivary-app/src/constants/detalhe.js`
+- [ ] T008 [P] Criar as constantes da janela: `Detalhe do caixa`, `Vendas de`, `Dia iniciado às`, `e fechado às`, os nove rótulos na ordem do FR-001, `Sobra de`, `Falta de`, `Exato`, `Sem conferência`, `Não registrado`, `Itens vendidos`, `Pedidos do dia`, `Pedido`, `item`, `itens`, `Cancelado`, `Voltar ao histórico`, `Carregando o detalhe do dia.`, `Não foi possível carregar o detalhe do dia.` e `Tentar de novo` (os textos da tabela de itens vendidos, `Item`, `Quantidade`, `Valor`, `Total de itens` e `Ainda não há itens vendidos.`, vêm do `TabelaItensVendidos` da HU-018), em `bendito-delivary-app/src/constants/detalhe.js`
 
 **Checkpoint**: o back-end devolve o detalhe de qualquer dia encerrado, e o front-end tem o serviço de API e as constantes prontos.
 
@@ -107,8 +107,8 @@ Nenhum módulo novo: o detalhe entra em `business/dia`. Nenhuma migration.
 
 ### Implementação da História 3
 
-- [ ] T030 [US3] [condicionado HU-015, HU-017 e HU-018] Trocar a lista vazia de `listarPedidos` pela leitura dos pedidos do dia nas tabelas da HU-015, com a marca de cancelado da HU-017, a quantidade de itens somada e a ordem do mais recente para o mais antigo, e chamar no `obterDetalhe`, dentro da mesma transação, o serviço da relação de itens vendidos da HU-018 para `itensVendidos` e `itensVendidosTotal`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DetalheDiaRepositoryImpl.java` e `DetalheDiaService.java`, dependente de T005
-- [ ] T031 [US3] [condicionado HU-015, HU-017 e HU-018] Mostrar na janela, antes de `Movimentações do dia` e só quando `pedidos` não é vazia, a seção `Itens vendidos` (tabela `Item`, `Quantidade` e `Valor` com a linha `Total de itens` vinda de `itensVendidosTotal`, sem somar na tela, reaproveitando o componente de itens vendidos da HU-018 só se ele aceitar o total pronto, e `Ainda não há itens vendidos.` para a relação vazia) e a seção `Pedidos do dia`, com `1 item` ou `N itens` e a etiqueta `Cancelado` também em texto, sem nenhum botão de ação, em `bendito-delivary-app/src/components/DetalheFechamento.jsx`, dependente de T025
+- [ ] T030 [US3] [condicionado HU-015, HU-017 e HU-018] Trocar a lista vazia de `listarPedidos` pela leitura dos pedidos do dia nas tabelas da HU-015, com a marca de cancelado da HU-017, a quantidade de itens somada e a ordem do mais recente para o mais antigo, e chamar no `obterDetalhe`, dentro da mesma transação, o `IItensVendidosService.listarPorDia` da HU-018, passando a `RelacaoItensVendidos` ao `DetalheDiaMapper` para `itensVendidos` e `itensVendidosTotal`, e ajustar o `DetalheDiaServiceTest.java` à dependência nova do construtor, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DetalheDiaRepositoryImpl.java` e `DetalheDiaService.java`, dependente de T005
+- [ ] T031 [US3] [condicionado HU-015, HU-017 e HU-018] Mostrar na janela, antes de `Movimentações do dia` e só quando `pedidos` não é vazia, a seção `Itens vendidos` (tabela `Item`, `Quantidade` e `Valor` com a linha `Total de itens` vinda de `itensVendidosTotal`, sem somar na tela, com o `TabelaItensVendidos` da HU-018, que recebe `itens` e `total` prontos e mostra `Ainda não há itens vendidos.` para a relação vazia) e a seção `Pedidos do dia`, com `1 item` ou `N itens` e a etiqueta `Cancelado` também em texto, sem nenhum botão de ação, em `bendito-delivary-app/src/components/DetalheFechamento.jsx`, dependente de T025
 
 **Checkpoint**: as três histórias funcionam.
 
@@ -116,7 +116,7 @@ Nenhum módulo novo: o detalhe entra em `business/dia`. Nenhuma migration.
 
 ## Fase 5: Acabamento e pontos transversais
 
-> **Nota**: T032 e T033 entram no primeiro pedido de merge e são completadas no segundo; T034, T035 e T036 são executadas em cada pedido, só sobre o que ele entrega; T037 é do repositório de documentação.
+> **Nota**: T032 e T033 entram no primeiro pedido de merge e são completadas nos pedidos de merge da HU-018; T034, T035 e T036 são executadas em cada pedido, só sobre o que ele entrega; T037 é do repositório de documentação.
 
 - [ ] T032 [P] Registrar a funcionalidade no `CHANGELOG.md` do back-end, em `bendito-delivary-api/CHANGELOG.md`
 - [ ] T033 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
@@ -134,7 +134,7 @@ Nenhum módulo novo: o detalhe entra em `business/dia`. Nenhuma migration.
 - **Preparação (Fase 1)**: depende das HU-001 a HU-009 implementadas.
 - **História 1 (Fase 2)**: depende da Preparação. Os testes de back-end (T009 a T012) só dependem de T001 a T006.
 - **História 2 (Fase 3)**: depende da História 1 (T025 depois de T020) e entra junto dela no primeiro pedido de merge.
-- **História 3 (Fase 4)**: depende da História 2 e da HU-015, da HU-017 e da HU-018 entregues. Entra no segundo pedido de merge.
+- **História 3 (Fase 4)**: depende da História 2 e da HU-015 e da HU-017 entregues. Executada por referência nos pedidos de merge da HU-018.
 - **Acabamento (Fase 5)**: depende das histórias escolhidas para a entrega.
 
 ### Dependências externas
@@ -166,7 +166,7 @@ Nenhum módulo novo: o detalhe entra em `business/dia`. Nenhuma migration.
 ### Entrega incremental
 
 1. Primeiro pedido de merge: Preparação mais Histórias 1 e 2 (T001 a T025), com T032 a T036. Executa os cenários 1 a 10 do guia rápido e o cenário 18 do guia rápido da spec 009. Os pedidos e os itens vendidos vêm vazios e as seções não aparecem.
-2. Segundo pedido de merge, depois da HU-015, da HU-017 e da HU-018: História 3 (T026 a T031), com T032 a T036 completadas. Executa os cenários 11 e 12.
+2. História 3 (T026 a T031), executada por referência nos pedidos de merge da HU-018: T026 e T030 no da API, T027, T028, T029 e T031 no do app, com T032 a T036 completadas neles. Executa os cenários 11 e 12.
 3. Cada pedido de merge funciona sozinho. O primeiro não muda nenhum teste das HU-001 a HU-009: os testes da HU-009 que tocam `Ver detalhes` nascem nas tarefas condicionadas dela, executadas em T019 no mesmo pedido.
 
 ---

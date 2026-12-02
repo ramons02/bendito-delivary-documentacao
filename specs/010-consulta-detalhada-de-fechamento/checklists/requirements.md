@@ -35,4 +35,4 @@
 - Como nas specs anteriores, os requisitos citam a rota, os códigos de resposta e os papéis de acessibilidade, porque o projeto usa a spec como contrato entre o back-end e o front-end.
 - As decisões do modo automático estão em Clarifications; as marcadas "A confirmar" vão para o pedido de merge.
 - A fronteira com a HU-009 é o botão `Ver detalhes` da linha; a exportação e a impressão do detalhe são da HU-011.
-- Pedidos e itens vendidos dependem da HU-015, da HU-017 e da HU-018, e entram no segundo pedido de merge.
+- Pedidos e itens vendidos dependem da HU-015, da HU-017 e da HU-018, e entram, por referência, nos pedidos de merge da HU-018.

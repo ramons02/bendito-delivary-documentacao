@@ -13,7 +13,7 @@
 - **[P]**: pode rodar em paralelo, em arquivos diferentes e sem dependência de tarefa incompleta.
 - **[Story]**: história de usuário à qual a tarefa pertence: US1, US2 ou US3.
 - **[condicionado HU-018]**: a tarefa só é executada quando a HU-018 entregar a relação de itens vendidos, no pedido de merge dela.
-- Os nomes das specs irmãs mescladas (`IDetalheDiaRepository.buscarFechamento`, `IHistoricoValidation`, `HistoricoPage.jsx`, `DetalheFechamento.jsx`) e o nome provisório da leitura dos itens vendidos (HU-018) seguem a observação do plano.
+- Os nomes das specs irmãs mescladas (`IDetalheDiaRepository.buscarFechamento`, `IHistoricoValidation`, `HistoricoPage.jsx`, `DetalheFechamento.jsx`) e a leitura dos itens vendidos (`IItensVendidosService.listarPorDia`, da HU-018) seguem a observação do plano.
 
 ## Convenções de caminho
 
@@ -89,7 +89,7 @@
 
 - [ ] T030 [US2] Acrescentar ao `ExportacaoCsvMapper` o `montarDetalhe(dia, totais, fechamento, itens, movimentacoes)` com o bloco do resumo, o bloco de itens só quando a lista não está vazia e o bloco das movimentações, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/ExportacaoCsvMapper.java`, dependente de T018
 - [ ] T031 [US2] Acrescentar ao `ExportacaoDiaService` o `exportarDetalhe(diaId)` em transação somente de leitura `REPEATABLE_READ` aberta neste método de entrada: conferir o `diaId` pelo `IdRotaFormato` da HU-007, ler o dia pela busca sem bloqueio da HU-002, recusar o dia em andamento com `BusinessException` e a mensagem de T001, ler os totais pelo `IResumoDiaRepository`, o fechamento pelo `IDetalheDiaRepository.buscarFechamento` da HU-010, que lê as colunas da HU-008 e as movimentações pelo `ILancamentoRepository.listarPorDia(diaId)` da HU-007, passar a lista de itens vazia até a T032, montar pelo mapper e devolver o `ArquivoCsv` com `caixa-dd-mm-aaaa.csv`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/ExportacaoDiaService.java`, dependente de T019 e T030
-- [ ] T032 [US2] [condicionado HU-018] Ler no `exportarDetalhe` a relação de itens vendidos da HU-018, na mesma transação, e passá-la ao mapper, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/ExportacaoDiaService.java`, dependente de T031
+- [ ] T032 [US2] [condicionado HU-018] Ler no `exportarDetalhe` a relação de itens vendidos por `IItensVendidosService.listarPorDia(diaId)` da HU-018, na mesma transação, passar os itens dela ao mapper e ajustar o `ExportacaoDiaServiceTest.java` à dependência nova do construtor, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/ExportacaoDiaService.java`, dependente de T031
 - [ ] T033 [US2] Acrescentar ao `DiaController` o `GET /api/v1/dias/{diaId}/exportacao` com o `diaId` como `String`, com os mesmos cabeçalhos de T020 e sem rota de escrita, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaController.java`, dependente de T031
 - [ ] T034 [US2] Integrar `BotaoExportarCsv` ao detalhe da HU-010, com `aoExportar` chamando `baixarCsvDetalhe` com o `diaId` exibido, e ajustar os testes Vitest e Playwright da HU-010 que contam os botões ou conferem a ordem dos elementos, em `bendito-delivary-app/src/components/DetalheFechamento.jsx` e nesses testes, dependente de T021
 
@@ -122,7 +122,7 @@
 ## Fase 5: Polimento
 
 - [ ] T041 Rodar a suíte completa da API e do app em cada pedido de merge, executar os cenários do guia rápido daquele pedido e conferir por busca que os textos novos da tela e do arquivo não têm emoji, travessão nem código de história (Artigo IV), em `bendito-delivary-api/` e `bendito-delivary-app/`. No primeiro pedido, rodar também `npm run test:e2e` do protótipo, que esta história não altera, e confirmar o bloco `Exportação e impressão` de `prototipo/tests/e2e/fechamento-e-historico.spec.js` passando, como referência do formato validado
-- [ ] T042 Registrar na spec da HU-018, quando for escrita, que T027 e T032 desta spec são executadas no pedido de merge dela, por referência e sem duplicá-las, em `specs/018-itens-vendidos/tasks.md`
+- [x] T042 Registrar na spec da HU-018, quando for escrita, que T027 e T032 desta spec são executadas no pedido de merge dela, por referência e sem duplicá-las, em `specs/018-itens-vendidos/tasks.md` (cumprida: a spec 018 as executa no pedido de merge da API dela, como diz o plano)
 
 ---
 

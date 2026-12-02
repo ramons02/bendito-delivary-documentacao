@@ -88,7 +88,7 @@ Como responsável pelo caixa, quero ver no detalhe de um dia encerrado a relaç�
 4. **Dado** que o dia não teve pedidos, **quando** abro o detalhe, **então** as seções de itens vendidos e de pedidos não aparecem.
 5. **Dado** que todos os pedidos do dia foram cancelados, **quando** abro o detalhe, **então** a lista de pedidos aparece com todos marcados e a relação de itens vendidos informa que não há itens vendidos.
 
-**Entrega**: no segundo pedido de merge, depois que a HU-015, a HU-017 e a HU-018 estiverem entregues.
+**Entrega**: nos pedidos de merge da HU-018, por referência, depois que a HU-015 e a HU-017 estiverem entregues.
 
 ---
 
