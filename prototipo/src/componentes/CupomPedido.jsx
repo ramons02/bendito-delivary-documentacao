@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { brl, dataEHora, dataHora, imprimir } from '../utils.js'
+import { brl, dataEHora, imprimir } from '../utils.js'
 import AvisoWhatsApp from './AvisoWhatsApp.jsx'
 
 function Cupom({ pedido }) {
@@ -73,7 +73,7 @@ function Comanda({ pedido }) {
       </header>
       {pedido.cancelado && <p className="cupom-cancelado">Pedido cancelado</p>}
       <div className="comanda-meta">
-        <span>{dataHora(pedido.criadoEm)}</span>
+        <span>{dataEHora(pedido.criadoEm)}</span>
         <span>{pedido.canal}</span>
       </div>
       <p className="comanda-cliente">
