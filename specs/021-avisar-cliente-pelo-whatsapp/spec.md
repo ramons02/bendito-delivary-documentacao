@@ -174,8 +174,8 @@ Como responsável pelo caixa, quero tocar em `WhatsApp` na linha de um pedido do
 - O pedido, o telefone opcional com DDD guardado só com dígitos e o `PedidoDTO` com `telefone` são da HU-015 (spec 015).
 - A janela do pedido (`JanelaPedido`), os modos aberto pelo registro e de leitura, o indicador `cancelado`, o formato de moeda e os nomes de forma de pagamento do cupom são da HU-016 (spec 016). Esta história acrescenta a seção à janela, sem mudar o cupom.
 - O botão `WhatsApp` da lista é da HU-017 (spec 017), em tarefas condicionadas a esta história, executadas por referência no pedido de merge do app desta história.
-- O seletor entre cupom e comanda, a comanda e `Imprimir cupom e comanda` são da HU-020; `Copiar comanda em texto` é da HU-022, que decide onde fica o botão dela na janela; o cardápio para enviar, que também usa `wa.me` e o botão de copiar, é da HU-023. As specs 020, 022 e 023 foram escritas em paralelo; os nomes técnicos compartilhados estão no plano.
-- Nenhuma rota, tabela nem migration nova. A migration reservada para esta história no lote (V19) não é usada.
+- O seletor entre cupom e comanda, a comanda e `Imprimir cupom e comanda` são da HU-020; `Copiar comanda em texto` é da HU-022, que põe o botão dela nesta seção, depois de `Copiar mensagem`; o cardápio para enviar, que também usa `wa.me` e o botão de copiar, é da HU-023. Os nomes técnicos compartilhados com as specs 020, 022 e 023 estão no plano.
+- Nenhuma rota, tabela nem migration nova.
 - O envio é sempre do atendente. Envio automático, resposta automática, recebimento de mensagens, confirmação de leitura, WhatsApp Business API e serviços não oficiais estão fora do escopo (Artigo II).
 - O protótipo validado traz a seção em `prototipo/src/componentes/AvisoWhatsApp.jsx`, o botão de copiar em `prototipo/src/componentes/BotaoCopiar.jsx` e os textos em `prototipo/src/utils.js`. A spec segue os textos dele; as diferenças estão no plano.
 - Existe um único caixa, um único restaurante e um único perfil, o de administrador.

@@ -13,7 +13,7 @@ Esta história não tem contrato de API: nenhuma rota é criada nem chamada. Est
 
 `src/utils/copiar.js`:
 
-- `copiarTexto(texto)`: tenta `navigator.clipboard.writeText`; se falhar ou não existir, usa área de texto temporária, `select()` e `document.execCommand('copy')`, removendo a área em todo caso; devolve `true` ou `false`, nunca lança.
+- `copiarTexto(texto, recipiente)`: tenta `navigator.clipboard.writeText` só quando existe; se não existir, for recusado ou lançar, usa o modo alternativo: área de texto `readonly`, fora da vista, dentro de `recipiente` (o elemento da janela; sem ele, `document.body`), com o texto, `select()`, `setSelectionRange(0, texto.length)` e `document.execCommand('copy')`, removendo a área em todo caso e devolvendo o foco ao elemento que o tinha; devolve `true` só com cópia confirmada e `false` em outro caso, nunca lança. É a função de cópia das specs 021, 022 e 023.
 
 ## Textos das mensagens
 
@@ -56,14 +56,14 @@ O total usa o formato de moeda do cupom da spec 016 (`R$ 1.234,56`, com o espaç
 
 ## Componentes
 
-- `BotaoCopiar({ texto, rotulo })`: botão com o `rotulo`. Ao tocar, chama `copiarTexto(texto)`; com sucesso, mostra `Copiado` por 2000 ms; com falha, `Não foi possível copiar` por 2000 ms; depois volta ao `rotulo`. Novo toque copia de novo e recomeça os 2000 ms. Mudança de `texto` volta ao `rotulo` na hora e cancela a contagem. Desmontar cancela a contagem. O resultado é anunciado por um elemento `role="status"` visualmente oculto, sem mover o foco, que continua no botão. Alvo de toque grande.
+- `BotaoCopiar({ texto, rotulo })`: `<button type="button">` com o `rotulo`, a classe `nao-imprimir`, nunca desabilitado. Ao tocar, chama `copiarTexto(texto, recipiente)`, com a janela mais próxima (`closest('[role="dialog"]')`) como `recipiente`, ou nenhum fora de janela; com sucesso, mostra `Copiado` por 2000 ms; com falha, `Não foi possível copiar` por 2000 ms; depois volta ao `rotulo`. Novo toque copia de novo e recomeça os 2000 ms. Mudança de `texto` volta ao `rotulo` na hora e cancela a contagem. Desmontar cancela a contagem. O resultado é anunciado por um elemento `role="status"` visualmente oculto, sem mover o foco, que continua no botão. Alvo de toque grande. É o botão de copiar das specs 021, 022 e 023, com um único comportamento.
 - `AvisoWhatsApp({ pedido })`: `section` com o nome acessível `WhatsApp` e o título `WhatsApp`, com a classe `nao-imprimir`, contendo, nesta ordem:
   1. O grupo `Mensagem para o cliente` com três botões de opção (`Pedido recebido`, `Saiu para entrega`, `Pronto para retirada`), `Pedido recebido` escolhida ao montar; Tab entra pela escolhida e as setas movem a escolha.
   2. A prévia, com o texto de `mensagemPedido` e as quebras de linha preservadas, quebrando palavras longas sem rolagem horizontal.
   3. Com `telefone`: `Cliente: <formatarTelefone(telefone)>`. Sem `telefone`: `Este pedido não tem telefone. Copie a mensagem e cole na conversa.`.
   4. As ações: com `telefone`, o link `Abrir no WhatsApp` (`a` com `href` de `linkWhatsApp`, `target="_blank"`, `rel="noopener noreferrer"`, aparência de botão principal); sempre, `BotaoCopiar` com `Copiar mensagem` e o texto da mensagem escolhida. A spec 022 acrescenta aqui, depois de `Copiar mensagem`, o botão dela.
   A seção não chama nenhum serviço e não grava nada em `localStorage`, `sessionStorage` nem em outro lugar.
-- `JanelaPedido` (spec 016): com o pedido pronto e `cancelado` falso, mostra a `AvisoWhatsApp` depois da área do cupom (ou do modelo escolhido, com a spec 020) e antes dos botões da janela. A janela não relê o pedido por causa da seção: o cancelado vale como lido ao abrir. Sem seção enquanto carrega, na falha de leitura, com `Pedido não encontrado.` e com `cancelado` verdadeiro. Nova propriedade `focoInicial`, `padrao` por omissão (foco da spec 016) ou `whatsapp`: com `whatsapp`, ao aparecer o pedido pronto não cancelado, o foco vai para a opção escolhida; com o pedido cancelado, para `Imprimir`; enquanto carrega, em `Fechar`. Os controles da seção entram na circulação do Tab da janela. Ao fechar, o foco volta ao elemento de origem.
+- `JanelaPedido` (spec 016): com o pedido pronto e `cancelado` falso, mostra a `AvisoWhatsApp` depois da área do modelo (`role="tabpanel"` da spec 020, com o cupom ou a comanda) e antes dos botões da janela. A janela não relê o pedido por causa da seção: o cancelado vale como lido ao abrir. Sem seção enquanto carrega, na falha de leitura, com `Pedido não encontrado.` e com `cancelado` verdadeiro. Nova propriedade `focoInicial`, `padrao` por omissão (foco da spec 016) ou `whatsapp`: com `whatsapp`, ao aparecer o pedido pronto não cancelado, o foco vai para a opção escolhida; com o pedido cancelado, para `Imprimir`; enquanto carrega, em `Fechar`. Os controles da seção entram na circulação do Tab da janela. Ao fechar, o foco volta ao elemento de origem.
 - `ListaPedidos` e `PedidosPage` (spec 017): o botão `WhatsApp` em cada linha com `cancelado` falso abre a `JanelaPedido` no modo de leitura, com `diaId`, `pedidoId` e `numero` da linha, o próprio botão como origem e `focoInicial` `whatsapp`.
 
 ## Garantias
@@ -80,5 +80,6 @@ O total usa o formato de moeda do cupom da spec 016 (`R$ 1.234,56`, com o espaç
 - HU-016 (spec 016): `JanelaPedido`, modos, `cancelado`, `nomeForma` e o formato de moeda de `utils/cupom.js`, classe `nao-imprimir`.
 - HU-017 (spec 017): `ListaPedidos`, `botoesDaLinha` e as tarefas condicionadas do botão `WhatsApp`.
 - HU-003: `constants/venda.js`.
-- HU-020 (spec 020, em paralelo): posição da seção depois do seletor e da área do modelo.
-- HU-022 e HU-023 (specs 022 e 023, em paralelo): reaproveitam `BotaoCopiar`, `copiarTexto` e `linkWhatsApp` com estes nomes.
+- HU-020 (spec 020): posição da seção depois do seletor e da área do modelo.
+- HU-022 (spec 022): acrescenta `Copiar comanda em texto` depois de `Copiar mensagem`, com `BotaoCopiar` e `copiarTexto`.
+- HU-023 (spec 023): reaproveita `BotaoCopiar`, `copiarTexto` e `linkWhatsApp(null, texto)` fora da janela.

@@ -5,7 +5,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 ## Onde a mensagem é montada
 
 - **Decisão**: na tela, por funções puras em `utils/whatsapp.js` (`mensagemPedido(pedido, etapa)`), a partir do `PedidoDTO` que a `JanelaPedido` já tem: a resposta do registro (spec 015) ou a leitura de um pedido (spec 016). Sem rota nova, sem migration e sem chamada ao servidor em nenhuma ação da seção.
-- **Justificativa**: o texto depende só de campos que o `PedidoDTO` já traz (`numero`, `cliente`, `itens`, `observacao`, `total`, `formaPagamento`, `telefone`, `cancelado`). O Artigo VIII exige que as mensagens não alterem o pedido nem o caixa; sem requisição, isso vale por construção. A migration V19 reservada no lote não é usada.
+- **Justificativa**: o texto depende só de campos que o `PedidoDTO` já traz (`numero`, `cliente`, `itens`, `observacao`, `total`, `formaPagamento`, `telefone`, `cancelado`). O Artigo VIII exige que as mensagens não alterem o pedido nem o caixa; sem requisição, isso vale por construção. Sem migration.
 - **Alternativas consideradas**: rota `GET .../pedidos/{pedidoId}/mensagens` no servidor, descartada nas Clarifications.
 
 ## Textos das mensagens
@@ -22,8 +22,8 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Cópia para a área de transferência
 
-- **Decisão**: `copiarTexto(texto)` em `utils/copiar.js`, que tenta `navigator.clipboard.writeText` e, se falhar ou não existir, usa uma área de texto temporária fora da vista, `select()` e `document.execCommand('copy')`, removendo a área sempre; devolve `true` ou `false`, sem lançar. O `BotaoCopiar` mostra `Copiado` ou `Não foi possível copiar` por 2000 ms, recomeça a contagem a cada toque (limpando o temporizador anterior), volta ao rótulo quando o texto muda e limpa o temporizador ao ser desmontado. O resultado é anunciado por um elemento `role="status"` visualmente oculto do próprio botão.
-- **Justificativa**: o protótipo usa a mesma alternativa, útil em navegador sem contexto seguro. Dono único: esta spec, primeira a ser implementada entre as HU-021, HU-022 e HU-023 que copiam texto.
+- **Decisão**: `copiarTexto(texto, recipiente)` em `utils/copiar.js`, que tenta `navigator.clipboard.writeText` e, se falhar ou não existir, usa uma área de texto temporária `readonly` fora da vista, criada dentro de `recipiente` (o elemento da janela; sem ele, `document.body`), `select()`, `setSelectionRange(0, texto.length)` e `document.execCommand('copy')`, removendo a área sempre e devolvendo o foco ao elemento que o tinha; devolve `true` ou `false`, sem lançar. O campo dentro da janela não esbarra na trava de foco da spec 016; fora de janela (aba Cardápio da HU-023), vai para `document.body`. O `BotaoCopiar` mostra `Copiado` ou `Não foi possível copiar` por 2000 ms, recomeça a contagem a cada toque (limpando o temporizador anterior), volta ao rótulo quando o texto muda e limpa o temporizador ao ser desmontado. O resultado é anunciado por um elemento `role="status"` visualmente oculto do próprio botão. O botão passa a `copiarTexto` a janela mais próxima (`closest('[role="dialog"]')`) como `recipiente`.
+- **Justificativa**: o protótipo usa a mesma alternativa, útil em navegador sem contexto seguro. Dono único: esta spec, primeira a ser implementada entre as HU-021, HU-022 e HU-023 que copiam texto; as specs 022 e 023 reaproveitam o comportamento sem completá-lo.
 - **Alternativas consideradas**: biblioteca de cópia, descartada por ser dependência nova para poucas linhas.
 
 ## Grupo de opções da mensagem
