@@ -146,7 +146,7 @@ Como responsável pelo caixa, quero inativar um item que saiu do cardápio e rea
 - **FR-022**: IF o item não existir, THEN o servidor MUST recusar a alteração, a inativação, a reativação e a consulta do item com `Item do cardápio não encontrado.`. A tela MUST mostrar essa mensagem, fechar a edição e ler a lista de novo.
 - **FR-023**: O cardápio MUST ficar guardado no servidor e permanecer ao fechar e reabrir o sistema e ao reiniciar o servidor.
 - **FR-024**: O servidor MUST oferecer a relação dos itens ativos, com identificador, nome e preço, para a montagem de pedidos da HU-015 e para o texto do cardápio da HU-023, e a relação de todos os itens para a aba Cardápio. IF o pedido da relação trouxer, no parâmetro que inclui os inativos, valor diferente de `true` ou `false`, THEN o servidor MUST recusar com `[inativos] Informe true ou false.`.
-- **FR-025**: As rotas do cardápio MUST exigir sessão de administrador. A autenticação e o teste dessa exigência são entregues pela HU-013.
+- **FR-025**: As rotas do cardápio MUST exigir sessão de administrador e, sem sessão válida, MUST responder `401` antes de qualquer outra verificação. A autenticação é entregue pela HU-013; as rotas do cardápio entram no teste de rotas protegidas dela.
 
 ### O que muda no módulo existente
 
@@ -185,7 +185,7 @@ O módulo `cardapio` da API, com a migration V1, já grava nome, preço e situa�
 - As HU-001 a HU-013 são implementadas antes desta, na ordem da numeração. Da HU-007 vem a regra de formato do identificador de rota (`IdRotaFormato`), reaproveitada aqui.
 - A montagem do pedido, a busca por nome, a gravação do preço no pedido e a recusa de item inativo no registro do pedido são da HU-015. Esta especificação entrega a relação de itens ativos que ela usa. Os critérios que dependem do pedido são conferidos no pedido de merge da HU-015.
 - A seção `Cardápio para enviar`, na mesma aba, é da HU-023, e lê a mesma relação de itens ativos.
-- A navegação entre as abas do sistema e a sessão são entregues pelas HU-012 e HU-013. Esta especificação acrescenta a aba Cardápio a essa navegação.
+- A navegação entre as abas do sistema vem das HU-001 e HU-002, e a sessão da HU-013. Esta especificação acrescenta a aba Cardápio a essa navegação.
 - Existe um único caixa e um único perfil de administrador.
 - O cardápio de produção começa vazio. Os itens de exemplo do protótipo, com preços fictícios, valem só para o protótipo (Artigo VII).
 - Controle de estoque, ficha técnica, fotos, categorias, adicionais e combos estão fora do escopo, conforme a HU.

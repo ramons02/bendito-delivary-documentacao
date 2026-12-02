@@ -2,7 +2,7 @@
 
 **Entrada**: Documentos de desenho em `/specs/014-cardapio-de-itens/`
 **Pré-requisitos**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/)
-**Dependência de história**: as HU-001 a HU-013 implementadas. A HU-007 entrega o `IdRotaFormato`, e as HU-012 e HU-013 a navegação das abas e a sessão. A HU-015 entrega a montagem do pedido, e as tarefas que dependem dela são condicionadas.
+**Dependência de história**: as HU-001 a HU-013 implementadas. A HU-007 entrega o `IdRotaFormato`, as HU-001 e HU-002 a navegação das abas (estado `aba` em `src/App.jsx`), e a HU-013 a sessão, o `RotasProtegidasIT` e o cabeçalho `Cabecalho.jsx` com o `Sair`. A HU-015 entrega a montagem do pedido, e as tarefas que dependem dela são condicionadas.
 
 **Testes**: Obrigatórios pelo Artigo XI da constituição, no mesmo pedido de merge do código que cobrem.
 
@@ -13,7 +13,7 @@
 - **[P]**: pode rodar em paralelo, em arquivos diferentes e sem dependência de tarefa incompleta.
 - **[Story]**: história de usuário à qual a tarefa pertence: US1, US2 ou US3.
 - **[condicionado HU-015]**: a tarefa só é executada quando a HU-015 entregar a montagem do pedido, no pedido de merge dela, que a cita por referência.
-- O nome do arquivo da navegação das abas (`src/App.jsx`) é provisório e segue o das HU-012 e HU-013, como diz o plano.
+- As rotas desta especificação nascem protegidas pela sessão da HU-013: os testes de API usam a sessão da base de testes dela e as linhas do cardápio entram no `RotasProtegidasIT` (T056 a T058).
 
 ## Convenções de caminho
 
@@ -56,6 +56,7 @@
 - [ ] T015 [P] [US1] Reescrever o teste de ponta a ponta de API do cardápio com PostgreSQL real, no caminho `/api/v1/itens-cardapio` e com o preço em texto: cadastro `201` com nome aparado, preço `"8.00"` e `ativo` verdadeiro; `id` e `ativo` do corpo ignorados; relação de ativos e de todos; `inativos=talvez` em `400`; consulta por `id` com `007`, e `404` com a mensagem fixa para `999999`, `abc`, `+7`, `-1`, `7a` e número fora do alcance; recusas de campo da tabela do contrato em `400` com o texto devolvido, sem gravar; nome repetido sem diferenciar maiúsculas de minúsculas em `400`; `GET /api/itens-cardapio`, `PATCH /api/v1/itens-cardapio/{id}/toggle-status` e `DELETE /api/v1/itens-cardapio/{id}` recusados sem `2xx` e sem efeito; cardápio vazio como `[]`. Substitui os testes antigos em `422` e o de `toggle-status`, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioControllerIT.java`
 - [ ] T016 [P] [US1] Teste de ponta a ponta de API das restrições e da corrida: a V12 recusa por SQL direto `preco` de `100000.00`, nome `' Marmita'` e nome vazio; o índice recusa `lower(nome)` igual; dois `POST` simultâneos com o mesmo nome terminam com um `201`, um `400` com `[nome] Já existe um item com esse nome.` e uma única linha, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioRestricoesBancoIT.java`
 - [ ] T017 [P] [US1] Ajustar o teste de CORS para chamar `OPTIONS` em `/api/v1/itens-cardapio`, sem mudar o que ele confere, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/config/CorsConfigIT.java`
+- [ ] T056 [P] [US1] Trocar, na tabela de rotas do `RotasProtegidasIT` da HU-013, a linha da rota antiga `/api/itens-cardapio` pelas de `GET /api/v1/itens-cardapio`, `GET /api/v1/itens-cardapio/{id}` e `POST /api/v1/itens-cardapio`, com o `401` antes da conferência do corpo, do parâmetro `inativos` e do `id`, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/sessao/RotasProtegidasIT.java`
 - [ ] T018 [P] [US1] Teste Vitest de `validarItem` e `precoParaEnvio`: as mesmas entradas de T013 com as mensagens sem prefixo, os dois campos de uma vez, nome repetido com espaços e maiúsculas, o próprio item ignorado por `idAtual`, `28,50` e `28.50` virando `28.50`, em `bendito-delivary-app/tests/unit/itemCardapio.test.js`
 - [ ] T019 [P] [US1] Teste Vitest de `cardapioService.listar` e `criar`: consulta com e sem `inativos=true`, corpo com o preço convertido, rejeição com status e mensagem em `400` (`message`), `404` (`mensagem`), `500` e rede, em `bendito-delivary-app/tests/unit/cardapioService.test.js`
 - [ ] T020 [P] [US1] Teste Vitest de `FormItemCardapio`: textos `Novo item do cardápio`, `Nome do item`, `Preço` e `Adicionar ao cardápio`; campo de nome com no máximo 60 caracteres e preço com teclado numérico; todas as mensagens de uma vez sem chamar o serviço; mensagem de um campo apagada ao digitar nele; botão desabilitado durante o envio e um único envio em clique duplo; sucesso com formulário limpo, foco em `Nome do item` e o item entregue à página; `400` com a mensagem sem o prefixo junto do campo indicado; falha de rede e `500` com `Não foi possível salvar o item. Tente de novo.` em `role="alert"`, o que foi digitado mantido e o aviso removido no próximo envio, em `bendito-delivary-app/tests/unit/FormItemCardapio.test.jsx`
@@ -70,7 +71,7 @@
 - [ ] T026 [P] [US1] Implementar `FormItemCardapio` como descrito no plano e em T020, com `validarItem` contra a lista recebida da página e `cardapioService.criar`, em `bendito-delivary-app/src/components/FormItemCardapio.jsx`, dependente de T009 e T010
 - [ ] T027 [P] [US1] Implementar `ItemCardapioLinha` só com a exibição: nome, preço `R$ 28,00` e etiqueta `Inativo`, em `bendito-delivary-app/src/components/ItemCardapioLinha.jsx`, dependente de T008
 - [ ] T028 [US1] Implementar `CardapioPage` com a leitura a cada montagem, os estados de carregamento, falha com `Tentar de novo` e vazio, a ordem com `Intl.Collator('pt-BR', { sensitivity: 'base' })` e empate pelo `id`, o `FormItemCardapio` e a lista de `ItemCardapioLinha`, com estado em `useReducer`, em `bendito-delivary-app/src/pages/CardapioPage.jsx`, dependente de T026 e T027
-- [ ] T029 [US1] Acrescentar a aba `Cardápio` à navegação do sistema, entre `Pedidos` e `Histórico`, como no protótipo, abrindo a `CardapioPage`, em `bendito-delivary-app/src/App.jsx` (nome provisório da irmã), dependente de T028
+- [ ] T029 [US1] Acrescentar a aba `Cardápio` (valor `cardapio` do estado `aba`) à navegação do sistema, depois de `Vendas do dia` e antes de `Histórico`, abrindo a `CardapioPage`; a aba `Pedidos` da HU-015 entra depois, antes dela, como no protótipo; ajustar os testes de tela que listam as abas, em `bendito-delivary-app/src/App.jsx` e `bendito-delivary-app/src/components/Cabecalho.jsx`, dependente de T028
 
 **Checkpoint**: primeiro pedido de merge. Executa os cenários 1 a 6 com T011 a T023.
 
@@ -86,6 +87,7 @@
 
 - [ ] T030 [P] [US2] Teste unitário de `ItemCardapioService.atualizar`, com repositório e validação simulados: ordem normalizar, validar, conferir `id` e existência, conferir nome repetido com o próprio `id` ignorado, gravar; corpo inválido com `id` inexistente devolvendo a recusa de campo; `id` fora do formato e inexistente com `ItemCardapioNaoEncontradoException` sem gravar; nome de outro item com a `FieldValidationException` de nome repetido sem gravar; violação do índice convertida; `ativo` nunca gravado, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioEdicaoServiceTest.java`
 - [ ] T031 [P] [US2] Teste de ponta a ponta de API de `PUT /api/v1/itens-cardapio/{id}` com PostgreSQL real: `200` com nome e preço novos; item inativo continua inativo; `ativo` do corpo ignorado; renomear só trocando maiúsculas do próprio nome aceito; nome de outro item em `400`; recusas de campo da tabela do contrato; corpo inválido com `id` inexistente em `400`; corpo válido com `999999`, `abc` e `+7` em `404` com a mensagem fixa; nenhuma recusa altera a linha, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioEdicaoIT.java`
+- [ ] T057 [P] [US2] Acrescentar à tabela de rotas do `RotasProtegidasIT` a linha de `PUT /api/v1/itens-cardapio/{id}`, com o `401` antes da conferência do corpo e do `id`, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/sessao/RotasProtegidasIT.java`, dependente de T056
 - [ ] T032 [P] [US2] Acrescentar ao teste Vitest do serviço os casos de `cardapioService.atualizar`: caminho com o `id`, preço convertido e as mesmas rejeições de T019, em `bendito-delivary-app/tests/unit/cardapioService.test.js`, dependente de T019
 - [ ] T033 [P] [US2] Teste Vitest da edição em `ItemCardapioLinha` e `CardapioPage`: `Editar` abre os campos `Nome` e `Preço` preenchidos; `Cancelar` restaura; uma edição por vez, abrir outra descarta a primeira; mensagens de uma vez e apagadas ao digitar; `Salvar` desabilitado durante o envio; sucesso fecha a edição, atualiza a linha e devolve o foco a `Editar`; `400` junto do campo; `404` com `Item do cardápio não encontrado.`, edição fechada e nova leitura da lista; rede e `500` com `Não foi possível salvar o item. Tente de novo.` e a edição aberta, em `bendito-delivary-app/tests/unit/ItemCardapioLinhaEdicao.test.jsx`
 - [ ] T034 [P] [US2] Teste Playwright em computador dos cenários 7 e 8 do guia rápido, em `bendito-delivary-app/tests/e2e/cardapio-edicao-desktop.spec.js`
@@ -112,6 +114,7 @@
 
 - [ ] T040 [P] [US3] Teste unitário de `ItemCardapioService.inativar` e `reativar`, com repositório simulado: `id` fora do formato e inexistente com `ItemCardapioNaoEncontradoException` sem gravar; `definirAtivo` chamado com `false` e `true`; repetir a ação sem erro; item devolvido, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioSituacaoServiceTest.java`
 - [ ] T041 [P] [US3] Teste de ponta a ponta de API de `PATCH /api/v1/itens-cardapio/{id}/inativar` e `/reativar` com PostgreSQL real: `200` com `ativo` falso e verdadeiro; repetir cada um com `200` e a mesma situação; item inativo fora da relação padrão e presente com `inativos=true`; nome e preço sem mudança; nome de item inativo continua recusado como repetido; `999999` e `abc` em `404` com a mensagem fixa. Substitui o antigo teste de `toggle-status`, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioSituacaoIT.java`
+- [ ] T058 [P] [US3] Acrescentar à tabela de rotas do `RotasProtegidasIT` as linhas de `PATCH /api/v1/itens-cardapio/{id}/inativar` e `PATCH /api/v1/itens-cardapio/{id}/reativar`, com o `401` antes da conferência do `id`, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/sessao/RotasProtegidasIT.java`, dependente de T057
 - [ ] T042 [P] [US3] Acrescentar ao teste Vitest do serviço os casos de `cardapioService.inativar` e `reativar`: caminhos, sem corpo, e as mesmas rejeições de T019, em `bendito-delivary-app/tests/unit/cardapioService.test.js`, dependente de T032
 - [ ] T043 [P] [US3] Teste Vitest da situação em `ItemCardapioLinha`: `Inativar` no item ativo e `Reativar` no inativo, sem confirmação; botão desabilitado durante o pedido e um único pedido em clique duplo; sucesso com a etiqueta e o botão trocados, a ordem refeita e o foco no botão de situação do mesmo item; falha de rede e `500` com `Não foi possível alterar a situação do item.` em `role="alert"` e o item como estava; `404` com `Item do cardápio não encontrado.` e nova leitura; nenhum botão de excluir, em `bendito-delivary-app/tests/unit/ItemCardapioLinhaSituacao.test.jsx`
 - [ ] T044 [P] [US3] Teste Playwright em computador dos cenários 10 e 12 do guia rápido, em `bendito-delivary-app/tests/e2e/cardapio-situacao-desktop.spec.js`
@@ -153,7 +156,7 @@
 - História 2 depende da História 1 (T036 de T024, T039 de T028).
 - História 3 depende da História 2 (T047 de T036, T048 de T037, T050 de T039).
 - Fase 5 depende da HU-015 e entra no pedido dela.
-- T019, T032 e T042 editam o mesmo arquivo em fases diferentes, nunca em paralelo.
+- T019, T032 e T042 editam o mesmo arquivo em fases diferentes, nunca em paralelo. O mesmo vale para T056, T057 e T058.
 
 ## Estratégia de entrega
 

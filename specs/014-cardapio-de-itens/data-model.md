@@ -33,7 +33,7 @@ Nenhuma coluna nova. O índice único e o `CHECK (preco > 0)` da V1 continuam.
 | `MensagensCardapio` | nova | as mensagens fixas da tabela abaixo |
 | `ItemCardapioNaoEncontradoException` | nova | estende `EntidadeNaoEncontradaException`, `getMessage()` devolve `Item do cardápio não encontrado.` |
 | `IItemCardapioValidation` e `ItemCardapioValidation` | alteradas | validam `ItemCardapioEntrada` e lançam `FieldValidationException` |
-| `IItemCardapioRepository` e `ItemCardapioRepositoryImpl` | alteradas | ganham `existeNomeIgual(nome, idIgnorado)` e `definirAtivo(id, ativo)`; `atualizar` continua gravando só `nome` e `preco` |
+| `IItemCardapioRepository` e `ItemCardapioRepositoryImpl` | alteradas | ganham `existeNomeIgual(nome, idIgnorado)` e `definirAtivo(id, ativo)`; `atualizar` continua gravando só `nome` e `preco`; a HU-015 acrescenta `listarPorIdsParaPedido(ids)`, com `FOR SHARE` |
 | `IItemCardapioService` e `ItemCardapioService` | alteradas | `listar(inativos)`, `buscar(id)`, `criar(entrada)`, `atualizar(id, entrada)`, `inativar(id)` e `reativar(id)`, com `id` e `inativos` em `String` |
 | `ItemCardapioController` | alterada | deixa de herdar do `GenericController`, rotas em `/api/v1/itens-cardapio` |
 

@@ -33,10 +33,10 @@ Conferido contra `.specify/memory/constitution.md`.
 - [x] Regras financeiras respeitadas: preço gravado no pedido, item inativo fora da montagem e presente nos pedidos antigos (Artigo VIII)
 - [x] Texto da interface sem emoji, sem travessão, sem código de história e com acentuação correta (Artigos III, IV e VII)
 - [x] Artefatos alinhados: o cardápio está no escopo do Artigo II e no protótipo; as divergências do protótipo estão registradas abaixo e não o alteram (Artigo IX)
-- [x] Migration versionada (V12, reservada para esta história) e revisada no pedido de merge (Artigo XII)
+- [x] Migration versionada (V12) e revisada no pedido de merge (Artigo XII)
 - [x] Impacto de versão avaliado: proposta de MINOR. A mudança do caminho `/api/itens-cardapio` quebraria um cliente, mas nenhum existe; a decisão é do responsável (Artigo X)
 
-Observação sobre a base: o ramo parte da `dev`, com as specs 001 a 011. Esta história foi especificada em paralelo com as HU-012, HU-013 e HU-015. A implementação vem depois das HU-001 a HU-013, na ordem da numeração. Da HU-007 vem o `IdRotaFormato` (`business/dia`), reaproveitado para o `id` do item.
+Observação sobre a base: o ramo parte da `dev`, com as specs 001 a 011. A implementação vem depois das HU-001 a HU-013, na ordem da numeração. Da HU-007 vem o `IdRotaFormato` (`business/dia`), reaproveitado para o `id` do item.
 
 Observação sobre o módulo existente: o ponto de partida é o código da `dev` do `bendito-delivary-api`: `V1__cria_item_cardapio.sql`, as dez classes de `business/cardapio` e os testes `ItemCardapioControllerIT`, `ItemCardapioServiceTest`, `ItemCardapioValidationTest` e `CorsConfigIT`. O que cada classe ganha está no [data-model.md](./data-model.md) e as razões no [research.md](./research.md). Os quatro testes existentes mudam e estão nas tarefas T013, T014, T015 e T017.
 
@@ -46,12 +46,15 @@ Observação sobre os testes existentes que esta história quebra:
 - `ItemCardapioServiceTest`: `duplicidadeDoBancoViraBusinessException` passa a esperar `FieldValidationException`; os testes de `atualizar` e de `toggleStatus` saem do arquivo, porque o serviço troca a alteração e não expõe mais a troca de situação. A alteração volta testada em T030 (`ItemCardapioEdicaoServiceTest`) e a situação em T040 (`ItemCardapioSituacaoServiceTest`). Reescrito em T014.
 - `ItemCardapioValidationTest`: passa de `NegocioException` para `FieldValidationException` e de `ItemCardapioModel` para `ItemCardapioEntrada`. Reescrito em T013.
 - `CorsConfigIT`: o caminho das duas chamadas `OPTIONS` passa a `/api/v1/itens-cardapio`. Ajustado em T017.
+- `RotasProtegidasIT` (HU-013): a linha da rota antiga `/api/itens-cardapio` dá lugar às rotas novas. Ajustado em T056, T057 e T058.
 
 Observação sobre as mensagens: nove mensagens fixas novas na constante `MensagensCardapio`: sete de campo (`nome` e `preco`), uma do parâmetro `inativos` e `Item do cardápio não encontrado.`. As mensagens de campo saem pelo `GlobalExceptionHandler` real com o prefixo `[campo]`. A tela tem as mesmas mensagens sem o prefixo, em `constants/cardapio.js`, mais os textos de carregamento e falha.
 
 Observação sobre o protótipo: `Cardapio.jsx` e `App.jsx` já têm o formulário, a lista com edição no próprio item, as mensagens, a etiqueta `Inativo`, os botões e a ordem; o teste Playwright do cardápio no protótipo os cobre. Nada é alterado nele. Divergências registradas: o protótipo arredonda o preço com mais de duas casas, não tem teto, não tem carregamento nem falha, por usar dados locais, não apaga a mensagem de erro da edição quando o operador digita e vem com itens de exemplo (Artigo VII). A produção segue a spec. A seção `Cardápio para enviar` do protótipo é da HU-023.
 
-Observação sobre os nomes das specs irmãs: a navegação das abas do sistema é da HU-012 e da HU-013, escritas em paralelo; o arquivo dela aparece aqui como `src/App.jsx`, nome provisório, e segue o da irmã no merge. A relação de itens ativos que a HU-015 consome é `GET /api/v1/itens-cardapio` com `cardapioService.listar`; se a spec 015 usar outro nome para o serviço do front-end, o integrador alinha sem mudar comportamento.
+Observação sobre os nomes das specs vizinhas: a navegação das abas do sistema é o estado `aba` de `src/App.jsx` (HU-001 e HU-002), com os botões no `src/components/Cabecalho.jsx`, nome do protótipo adotado pela spec 013; os valores são `caixa`, `pedidos`, `cardapio` e `historico`. A relação de itens ativos que a HU-015 consome é `GET /api/v1/itens-cardapio` com `cardapioService.listar`; a HU-015 também acrescenta ao `IItemCardapioRepository` o `listarPorIdsParaPedido(ids)`, que lê os itens do pedido com `FOR SHARE`, sem mudar as rotas nem os métodos desta.
+
+Observação sobre a sessão: as rotas do cardápio nascem protegidas pelo `SessaoFiltro` da HU-013, que responde `401` antes de qualquer verificação desta especificação. Os testes de API usam a sessão criada pelo `AbstractIntegrationTest` da HU-013 e os testes de tela o estado de `tests/e2e/apoio/sessao.setup.js`. As linhas do cardápio no `RotasProtegidasIT` são desta história (T056, T057 e T058).
 
 Observação sobre a entrega: são três pedidos de merge, cada um com os testes do código que leva. O primeiro leva a Preparação e a História 1 (cenários 1 a 6 do guia rápido); nele o caminho antigo e o `toggle-status` deixam de existir. O segundo leva a História 2 (cenários 7 e 8). O terceiro leva a História 3 (cenários 10 e 12). Os cenários 9 e 11 e as tarefas T051 a T053 são condicionados à HU-015 e entram no pedido de merge dela.
 
@@ -105,12 +108,14 @@ bendito-delivary-api/
     │   ├── ItemCardapioSituacaoServiceTest.java (novo)
     │   ├── ItemCardapioSituacaoIT.java (novo)
     │   └── ItemCardapioPedidoIT.java (novo, condicionado à HU-015)
+    ├── business/sessao/
+    │   └── RotasProtegidasIT.java (alterado: rotas do cardápio)
     └── config/
         └── CorsConfigIT.java (alterado: caminho)
 
 bendito-delivary-app/
 ├── src/
-│   ├── App.jsx (alterado: aba Cardápio; nome provisório, da HU-012 e HU-013)
+│   ├── App.jsx (alterado: aba `cardapio`)
 │   ├── constants/
 │   │   └── cardapio.js
 │   ├── utils/
@@ -118,6 +123,7 @@ bendito-delivary-app/
 │   ├── services/
 │   │   └── cardapioService.js
 │   ├── components/
+│   │   ├── Cabecalho.jsx (alterado: botão da aba Cardápio)
 │   │   ├── FormItemCardapio.jsx
 │   │   └── ItemCardapioLinha.jsx
 │   └── pages/
@@ -155,7 +161,8 @@ bendito-delivary-app/
 |---|---|---|
 | HU-014 (esta) | Cadastro, edição, inativação e reativação; relação de itens ativos e de todos | Montagem do pedido e texto para enviar |
 | HU-007 | `IdRotaFormato` | O cardápio |
-| HU-012 e HU-013 | Navegação das abas, login e proteção das rotas | A aba Cardápio, que esta acrescenta |
+| HU-001 e HU-002 | Navegação das abas | A aba Cardápio, que esta acrescenta |
+| HU-013 | Login, proteção das rotas, `Sair` no cabeçalho e o `RotasProtegidasIT` | As linhas do cardápio nesse teste, que esta acrescenta |
 | HU-015 | Montagem do pedido com itens ativos, preço gravado no pedido, recusa de item inativo no registro | O cadastro dos itens |
 | HU-018 | Itens vendidos, pelo nome gravado no pedido | O cardápio |
 | HU-023 | Texto do cardápio para enviar, na mesma aba, com os itens ativos | O cadastro |

@@ -65,6 +65,7 @@ Sem corpo. Deixam o item com `ativo` igual a `false` ou `true`, mesmo que ele j�
 
 ## Ordem das verificações
 
+0. Sessão: sem sessão válida, `401` antes de qualquer outra verificação (HU-013).
 1. Campos do corpo, no cadastro e na alteração: `nome` (vazio, tamanho), depois `preco` (formato, casas decimais, maior que zero, teto).
 2. `id` e existência do item, na consulta, na alteração, na inativação e na reativação.
 3. Nome repetido, no cadastro e na alteração.
