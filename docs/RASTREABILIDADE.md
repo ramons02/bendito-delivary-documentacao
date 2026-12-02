@@ -15,6 +15,8 @@ HU-001 Vendas do dia sem abertura de caixa
 HU-002 Novo dia começa limpo após o fechamento
 * Tela: Vendas do dia
 * Componentes: `App.jsx` (função de encerrar), `Fechamento.jsx`
+* Back-end: módulo `business/dia` em `bendito-delivary-api`, com `POST /api/v1/dias/atual/encerrar`, `GET /api/v1/dias/encerrados`, a guarda `DiaLancamentoGuard` e a migration `V3__adiciona_encerrado_em_dia.sql`
+* Spec: `specs/002-novo-dia-apos-fechamento/`
 * Validação: Em validação
 
 HU-003 Registrar venda
