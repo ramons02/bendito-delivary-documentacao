@@ -18,6 +18,11 @@ jobs:
     defaults:
       run:
         working-directory: prototipo
+    # A senha de demonstração do protótipo vem do segredo PROTOTIPO_SENHA do repositório.
+    # O protótipo e os testes leem a mesma variável, VITE_PROTOTIPO_SENHA. Sem o segredo,
+    # o login do protótipo recusa toda senha e os testes de login correto ficam ignorados.
+    env:
+      VITE_PROTOTIPO_SENHA: ${{ secrets.PROTOTIPO_SENHA }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,8 +42,6 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Rodar os testes de tela, em computador e em celular
-        env:
-          PROTOTIPO_SENHA: ${{ secrets.PROTOTIPO_SENHA }}
         run: npm run test:e2e
 
       - name: Guardar o relatório quando houver falha

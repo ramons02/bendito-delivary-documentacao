@@ -68,9 +68,9 @@ npm run dev
 
 O endereço aparece no terminal. Para gerar a versão de produção, use `npm run build`, e para conferi-la, `npm run preview`.
 
-Para rodar os testes de tela, instale o navegador uma vez com `npx playwright install chromium`, defina `PROTOTIPO_SENHA` com a senha do administrador e use `npm run test:e2e`. Os detalhes estão em `prototipo/tests/e2e/README.md`.
+Para rodar os testes de tela, instale o navegador uma vez com `npx playwright install chromium`, defina `VITE_PROTOTIPO_SENHA` com a senha de demonstração (no terminal ou em `prototipo/.env.local`, a partir de `prototipo/.env.example`) e use `npm run test:e2e`. Os detalhes estão em `prototipo/tests/e2e/README.md`.
 
-O acesso ao sistema pede login. O usuário é `admin`. A credencial é de demonstração: no protótipo ela é validada no navegador e não protege dados reais. A autenticação de verdade é feita no back-end, como prevê o Artigo VII. Use no protótipo uma senha que não seja a de nenhum outro sistema.
+O acesso ao sistema pede login. O usuário é `admin`, e a senha vem da variável `VITE_PROTOTIPO_SENHA`, nunca do código; sem ela, o login recusa toda tentativa. A credencial é de demonstração: no protótipo ela é validada no navegador e não protege dados reais. A autenticação de verdade é feita no back-end, como prevê o Artigo VII. Use no protótipo uma senha que não seja a de nenhum outro sistema.
 
 ## Fluxo de trabalho
 
@@ -84,5 +84,5 @@ O acesso ao sistema pede login. O usuário é `admin`. A credencial é de demons
 
 * Histórias de usuário: 23, todas em validação.
 * Protótipo: navegável e responsivo para computador, tablet e celular.
-* Testes automáticos: testes de tela com Playwright em `prototipo/tests/e2e/`, em computador e em largura de celular, cobrindo os fluxos das histórias. A disposição transitória do Artigo XI está cumprida. A esteira do GitHub Actions roda a suíte a cada pedido de merge, e o segredo `PROTOTIPO_SENHA` precisa estar cadastrado no repositório para os testes de login correto rodarem.
+* Testes automáticos: testes de tela com Playwright em `prototipo/tests/e2e/`, em computador e em largura de celular, cobrindo os fluxos das histórias. A disposição transitória do Artigo XI está cumprida. A esteira do GitHub Actions roda a suíte a cada pedido de merge, e o segredo `PROTOTIPO_SENHA` precisa estar cadastrado no repositório para os testes de login correto rodarem (o fluxo o entrega como `VITE_PROTOTIPO_SENHA`).
 * Back-end, autenticação real e hospedagem: ainda não definidos.
