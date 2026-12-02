@@ -1,6 +1,6 @@
 # Modelo de Dados: Itens vendidos
 
-Fase 1 do plano. Esta história não cria tabela, coluna, índice nem migration: a relação é calculada a cada leitura a partir das tabelas da HU-015 (`pedido`, `item_pedido`, migration V13) e da HU-003 (`lancamento`, com `estornado_em` da HU-007). A V16, reservada no lote, fica sem uso.
+Fase 1 do plano. Esta história não cria tabela, coluna, índice nem migration: a relação é calculada a cada leitura a partir das tabelas da HU-015 (`pedido`, `item_pedido`, migration V13) e da HU-003 (`lancamento`, com `estornado_em` da HU-007).
 
 ## Item vendido
 
