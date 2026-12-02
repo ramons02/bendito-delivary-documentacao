@@ -2,6 +2,14 @@
 
 <!--
 Relatório de impacto da sincronização
+Mudança de versão: 1.3.0 para 1.3.1 (PATCH)
+Emenda 1.3.1: o Artigo VIII deixa de dizer que a sessão de oito horas e o bloqueio de 30 segundos após
+  cinco tentativas "serão confirmados na fase do back-end", porque o Artigo VI já os confirmou na emenda
+  1.3.0. Só correção de texto, sem regra nova. Artefatos dependentes conferidos: HU-013, que repetia a
+  mesma frase e foi ajustada na mesma entrega. Spec 013 e protótipo sem mudança necessária. Modelos do
+  SpecKit sem mudança necessária.
+
+Histórico da versão 1.3.0
 Mudança de versão: 1.2.0 para 1.3.0 (MINOR)
 Emenda 1.3.0: o Artigo VI passa a registrar a forma de autenticação decidida pelo responsável em
   02/12/2026 na spec 013 (sessão no servidor com cookie protegido, credencial única do administrador em
@@ -163,7 +171,7 @@ A hospedagem ainda não foi decidida e entra como decisão do responsável do pr
 * Não é possível fechar o caixa de um dia sem movimentações.
 * Se o dinheiro em gaveta ficar negativo, o painel destaca o problema e pede para conferir os lançamentos. O lançamento não é bloqueado.
 * O estorno registra a data e a hora em que foi feito, e isso aparece na listagem, no detalhe e nas exportações.
-* A sessão do administrador expira em 8 horas e, depois de 5 tentativas de acesso erradas, o login fica bloqueado por 30 segundos. Esses valores valem para o protótipo e serão confirmados na fase do back-end.
+* A sessão do administrador expira em 8 horas e, depois de 5 tentativas de acesso erradas, o login fica bloqueado por 30 segundos. Esses valores valem para o protótipo e para a aplicação final, como confirma o Artigo VI.
 * O acesso ao sistema exige login. Existe um único perfil, o de administrador. Sem cadastro de usuários nem níveis de permissão nesta versão.
 
 ### Artigo IX. Alinhamento dos artefatos
@@ -250,4 +258,4 @@ O projeto é dividido em quatro repositórios, todos na conta `ramons02` do GitH
 * Todo pedido de merge confere a conformidade com os Artigos IV, X, XI, XII e XIII. Complexidade fora do padrão precisa de justificativa escrita no próprio pedido.
 * Orientação para o dia a dia: `docs/RASTREABILIDADE.md` liga cada história ao protótipo, e a skill `java-arquitetura` guia o back-end.
 
-**Versão**: 1.3.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-02
+**Versão**: 1.3.1 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-02

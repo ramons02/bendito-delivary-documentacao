@@ -13,7 +13,7 @@ Como administrador, quero entrar com usuário e senha, para acessar o caixa com 
 * A senha pode ser mostrada ou ocultada durante a digitação.
 * A sessão permanece ativa ao fechar e reabrir o sistema, até que o administrador escolha Sair ou até que passem 8 horas.
 * Depois de 5 tentativas erradas seguidas, o login fica bloqueado por 30 segundos, com a contagem do tempo restante na tela.
-* Esses valores de sessão e bloqueio são os do protótipo e serão confirmados na fase do back-end.
+* Esses valores de sessão e bloqueio valem para o protótipo e para a aplicação final, como confirma o Artigo VI da constituição.
 
 ## Critérios de aceite
 * Dado que estou na tela de login, quando informo usuário e senha corretos e confirmo, então entro no sistema, nas vendas do dia.
