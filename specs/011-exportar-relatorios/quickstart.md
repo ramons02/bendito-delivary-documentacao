@@ -63,7 +63,7 @@ Resultado esperado: a tela baixa o arquivo do período exibido e trata a falha s
 ## Cenário 7: detalhe completo
 
 1. Chame `GET /api/v1/dias/{diaId}/exportacao` com o dia 11/03 do exemplo do contrato.
-2. Confira `Content-Disposition` com `caixa-11-03-2026.csv` e o corpo igual ao do contrato: resumo na ordem, itens vendidos (se a HU-018 já estiver entregue; antes dela o bloco não aparece), movimentações da mais recente para a mais antiga.
+2. Confira `Content-Disposition` com `caixa-11-03-2026.csv` e o corpo igual ao do contrato: resumo na ordem, o bloco `Itens vendidos` do pedido 1 e movimentações da mais recente para a mais antiga. O bloco vem da leitura da HU-018 e é conferido no pedido de merge dela (cenário 12 e T027); o teste da T025, do segundo pedido, monta o dia com o pedido 1 lançado como venda sem pedido e confere o exemplo sem o bloco.
 3. Confira a venda estornada com `Estornada` e `11/03/2026 às 14:25`, e as válidas com `Válida` e `Estornada em` vazio.
 4. Estorne um lançamento depois da meia-noite em outro dia antes de encerrá-lo e confira a data do estorno posterior à data de início.
 5. Confira que nada mudou e que os métodos de escrita no caminho são recusados sem efeito.

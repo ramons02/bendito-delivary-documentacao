@@ -10,7 +10,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Reaproveitamento dos serviços vizinhos
 
-- **Decisão**: o `DetalheDiaService` chama o `IResumoDiaService` da HU-006 para os totais, o serviço de listagem da HU-007 para as movimentações e, quando existirem, o serviço da relação de itens vendidos da HU-018. Os valores do fechamento e os pedidos de um dia encerrado são lidos pelo `IDetalheDiaRepository` desta história.
+- **Decisão**: o `DetalheDiaService` chama o `IResumoDiaService` da HU-006 para os totais, o serviço de listagem da HU-007 para as movimentações e o `IItensVendidosService.listarPorDia` da HU-018. Os valores do fechamento e os pedidos de um dia encerrado são lidos pelo `IDetalheDiaRepository` desta história.
 - **Justificativa**: cada regra fica em um único lugar. A HU-017 deixa fora do escopo a consulta de pedidos de dias encerrados, então essa leitura é desta história. Os valores do fechamento são gravados pela HU-008 no dia, e só esta história precisa lê-los de um dia passado.
 - **Alternativas consideradas**: uma consulta SQL única que leia tudo, que duplicaria as fórmulas da HU-006 e o formato da HU-007.
 
@@ -46,7 +46,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Pedidos e itens vendidos antes das histórias de pedido
 
-- **Decisão**: a resposta traz `itensVendidos` e `pedidos` desde o primeiro pedido de merge, sempre como listas vazias até a HU-015, a HU-017 e a HU-018 serem entregues. As tarefas que passam a preenchê-las e a tela das duas seções são condicionadas a essas histórias e entram no segundo pedido de merge.
+- **Decisão**: a resposta traz `itensVendidos` e `pedidos` desde o primeiro pedido de merge, sempre como listas vazias até a HU-015, a HU-017 e a HU-018 serem entregues. As tarefas que passam a preenchê-las e a tela das duas seções são condicionadas a essas histórias e entram, por referência, nos pedidos de merge da HU-018.
 - **Justificativa**: o contrato não muda quando as histórias de pedido chegam, e antes delas nenhum pedido existe, então as listas vazias são verdadeiras. Ler tabelas que ainda não existem quebraria a consulta.
 - **Alternativas consideradas**: acrescentar os campos depois, que mudaria o contrato e os testes do primeiro pedido.
 
@@ -70,6 +70,6 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Estratégia de testes
 
-- **Decisão**: teste unitário do serviço, ponta a ponta de API com PostgreSQL real para a rota, a coerência com a HU-006, a HU-002 e a HU-007 e a rota somente leitura, Vitest do serviço do front-end e da janela, e Playwright em computador e em largura de celular. Os testes de pedidos e de itens vendidos viajam com o segundo pedido de merge.
+- **Decisão**: teste unitário do serviço, ponta a ponta de API com PostgreSQL real para a rota, a coerência com a HU-006, a HU-002 e a HU-007 e a rota somente leitura, Vitest do serviço do front-end e da janela, e Playwright em computador e em largura de celular. Os testes de pedidos e de itens vendidos viajam com os pedidos de merge da HU-018, que executam a História 3 por referência.
 - **Justificativa**: é o que o Artigo XI exige, e os testes viajam com o código que cobrem.
 - **Alternativas consideradas**: verificação manual fora do repositório, que a constituição não aceita.
