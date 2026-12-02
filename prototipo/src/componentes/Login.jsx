@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { contagem } from '../utils.js'
 
 // Credencial fixa só para o protótipo. Na aplicação final a autenticação vem do back-end.
 export const ADMIN = { usuario: 'admin', senha: 'bendito2026' }
@@ -184,7 +185,7 @@ export default function Login({ onEntrar, onVoltar }) {
 
           {bloqueado ? (
             <p className="login-erro" role="alert">
-              Muitas tentativas erradas. O login está bloqueado por {segundos} segundos.
+              Muitas tentativas erradas. O login está bloqueado por {contagem(segundos, 'segundo', 'segundos')}.
             </p>
           ) : (
             erro && (

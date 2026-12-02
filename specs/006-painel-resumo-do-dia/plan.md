@@ -49,7 +49,7 @@ Observação sobre as specs vizinhas: a tela do dia passa a pedir o resumo, ent�
 
 Observação sobre a aba de vendas do dia: é a navegação de topo; sair para Pedidos e voltar conta como volta, e trocar entre venda e saída dentro da tela não conta.
 
-Observação sobre pedidos: a venda de um pedido (HU-015) e o cancelamento de pedido (HU-017) mudam os totais por outro caminho. O painel os reflete porque pede o resumo sempre que a aba de vendas do dia volta a ser exibida, e a HU-015 e a HU-017 chamam o mesmo pedido de resumo na tela do dia.
+Observação sobre pedidos: a venda de um pedido (HU-015) e o cancelamento de pedido (HU-017) mudam os totais por outro caminho. O painel os reflete porque pede o resumo sempre que a aba de vendas do dia volta a ser exibida, e a aba de pedidos, que não mostra o painel, não chama o resumo (spec 015).
 
 Observação sobre a consulta: o resumo lê só `dia_id`, `tipo`, `valor`, `forma_pagamento`, `categoria` e `origem_recurso` da tabela `lancamento`. Ela não lê `valor_recebido` nem `troco`, o que impede que entrem nos totais.
 

@@ -64,8 +64,8 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Quantidade de lançamentos na linha
 
-- **Decisão**: a linha mostra a coluna `Lançamentos`, com o `totalLancamentos` que a HU-002 já devolve. **A confirmar** pelo responsável, com a pendência de alinhar o protótipo, que não mostra essa coluna.
-- **Justificativa**: o critério da HU-002 exige a quantidade de lançamentos no histórico. A HU-009 não a cita, mas não a proíbe. Não alterar o protótipo validado por conta própria.
+- **Decisão**: a linha mostra a coluna `Lançamentos`, com o `totalLancamentos` que a HU-002 já devolve. Decidido (confirmado pelo responsável em 01/12/2026). O protótipo ganhou a mesma coluna.
+- **Justificativa**: o critério da HU-002 exige a quantidade de lançamentos no histórico. A HU-009 não a cita, mas não a proíbe. O protótipo foi alinhado por decisão do responsável em 01/12/2026, não por conta própria.
 - **Alternativas consideradas**: retirar a quantidade da linha, que contraria a HU-002.
 
 ## Sangrias na linha

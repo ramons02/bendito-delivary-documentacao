@@ -89,3 +89,43 @@ Lista dos tipos de achado que as rodadas do `analyze` já encontraram. A skill `
 - Texto do mesmo estado em telas vizinhas (dia sem conferência: `Sem conferência` na lista e no detalhe) precisa ser o mesmo em todas as specs que o mostram.
 - Tarefas condicionadas que a spec irmã já assumiu: a dona continua sendo a spec de origem; a irmã as executa por referência, sem duplicar, e diz em que pedido de merge entram e qual cenário do guia rápido da origem roda junto.
 - Reserva de número de migration no lote: reserve só para a HU que de fato cria migration (aqui V8 para a HU-007 e V9 para a HU-008) e não anote números para as que não criam, senão as specs citam reservas que não existem.
+
+## Aprendido na HU-012
+
+- Regra de rolagem por âncora do endereço numa tela que volta a ser mostrada (volta do login, `Sair`): diga se a âncora vale só na primeira abertura ou toda vez.
+- Teste de celular que repete os cenários do computador: confira se o cenário usa elemento que some em tela estreita e diga o passo substituto.
+- Tela alcançada só pela ligação no `App` (porta de entrada): ponha os testes de tela dela numa fase depois dessa ligação, no mesmo pedido de merge.
+
+## Aprendido na HU-013
+
+- História transversal que muda todas as rotas (autenticação): ajuste os testes das specs anteriores por base (classe abstrata de teste, cliente HTTP único, estado de sessão do Playwright), com uma tarefa por spec de origem que lista os arquivos e não muda o que cada teste verifica.
+- Estado global no servidor (bloqueio de login) interfere em testes paralelos: diga como os testes o isolam (restaurar o estado depois de cada teste, projeto do Playwright em série e por último, limite de erros por método).
+- Tarefa que estende um serviço já testado (nova dependência no construtor) ajusta o teste unitário anterior no mesmo pedido de merge.
+- Decisão "A confirmar" registrada no research também vai para as Clarifications da spec.
+- Igualdade de tempo de resposta (não revelar se o usuário existe) se prova no teste unitário, não em teste de ponta a ponta.
+- Tarefa de spec anterior que prevê um caminho que a arquitetura não permite (`core/` dependendo de `business/`): execute por referência no caminho novo e atualize o texto da tarefa de origem.
+
+## Aprendido na HU-014
+
+- HU que parte de módulo que já existe no código: leia o código real da `dev`, registre o que muda numa tabela "hoje / depois" e liste por nome de método cada teste existente que a mudança quebra, com a tarefa que o reescreve.
+- `EntidadeNaoEncontradaException` só tem o construtor `(entidade, id)`: mensagem fixa de recurso inexistente exige subclasse no módulo que sobrescreve `getMessage()`, sem mudar o `core/`.
+- Controlador que herda do `GenericController` não retira as rotas herdadas (`id` `Long`, `inativos` `boolean`, `toggle-status`): para id em texto ou ações explícitas, deixa de herdar.
+- Ação que inverte o estado (`toggle`) erra com tela desatualizada em outra aba: prefira ações explícitas e idempotentes.
+- Ação que muda a posição do item na lista: diga onde fica o foco depois dela.
+- Tamanho máximo comparado com `VARCHAR(n)`: diga a unidade de contagem (pontos de código).
+- O script de consistência lê nomes de arquivo de teste do protótipo: cite os testes do protótipo pelo bloco, não pelo arquivo.
+
+## Aprendido na HU-015
+
+- Aviso de sucesso na tela precisa de regra de quando some, escrita igual em spec, contrato e tarefas.
+- Totais comparados entre tela e servidor: comparação por valor decimal, não por texto.
+- Rota nova só de escrita cujo caminho outra HU vai usar para leitura: o teste de "método sem rota é recusado" diz qual HU o ajusta.
+- Aba nova na navegação quebra os testes que contam ou listam as abas: liste-os na tarefa que cria a aba.
+
+## Aprendido no lote paralelo das HU-012 a HU-015
+
+- Duas histórias que dependem uma da outra na mesma tela (página inicial e login): cada uma escreveu que a outra vem antes. Decida um único pedido de merge para as duas e divida o arquivo comum (`App`) com dono único por estado e por transição.
+- Interface usada de spec irmã: alinhe o formato do retorno (`{ ativa }` contra a sessão ou `null`), não só o nome, inclusive nos testes e no guia rápido.
+- Rota nova depois de uma história transversal (sessão): a spec da rota acrescenta a linha dela no teste de rotas protegidas e põe o `401` primeiro na ordem das verificações do contrato.
+- Arquivo de navegação citado como "da irmã": confira quem o criou de fato (aqui, as specs 001 e 002) e, na posição da aba nova, considere a ordem de implementação (a aba anterior ainda pode não existir).
+- Tarefa condicionada executada por referência numa spec com pedidos de merge separados para API e app: diga qual tarefa de origem entra em cada pedido. No `tasks.md`, cite tarefa de outra spec pela descrição, porque o script acusa número que não existe na spec; o número fica no plano.
