@@ -201,7 +201,18 @@ test.describe('Cancelar pedido', () => {
     const estornada = page.locator('ul.movs li.estornada')
     await expect(estornada).toHaveCount(1)
     await expect(estornada).toContainText('Pedido 1, Ana')
-    await expect(estornada).toContainText(/Estornada às/)
+    await expect(estornada).toContainText(/Estornada em \d{2}\/\d{2}\/\d{4} às \d{2}:\d{2}/)
+  })
+
+  test('a linha do pedido do dia usa o singular para um item e o plural para vários', async ({ page }) => {
+    await abrirSistema(page, dadosBase(), { aba: 'Pedidos' })
+    await montarEEnviar(page, { cliente: 'Ana', itens: [['Marmita grande', 1]] })
+    await fecharCupom(page)
+    await montarEEnviar(page, { cliente: 'Bia', itens: [['Suco natural', 2]] })
+    await fecharCupom(page)
+    await expect(pedidoNaLista(page, 1)).toContainText(/· 1 item ·/)
+    await expect(pedidoNaLista(page, 1)).not.toContainText('1 itens')
+    await expect(pedidoNaLista(page, 2)).toContainText(/· 2 itens ·/)
   })
 
   test('estornar a venda pela listagem de movimentações também cancela o pedido', async ({ page }) => {
