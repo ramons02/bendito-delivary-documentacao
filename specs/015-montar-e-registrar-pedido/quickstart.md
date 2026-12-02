@@ -73,7 +73,7 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 1. `API`: confira cada mensagem da tabela do contrato com `400`, no formato `[campo] mensagem`, e que nada é gravado em `pedido`, `item_pedido` e `lancamento`.
 2. `API`: `itemCardapioId` `"abc"`, `-1`, `+3`, `true` e `99999999999999999999` dão `[itens] Item do cardápio inválido.`; `quantidade` `0`, `1000`, `2.5` e `"x"` dão a mensagem de quantidade; `total` `"0"`, `"10.555"` e `"1e3"` dão `[total] Informe o total do pedido.`, e `"100000.00"` a do teto.
 3. `API`: corpo com dois problemas recebe só o primeiro, na ordem do contrato; corpo inválido com `diaId` inexistente responde `400`; `diaId` `abc` com corpo válido responde `404`.
-4. `API`: `GET`, `PUT`, `PATCH` e `DELETE` na rota respondem erro, nunca `2xx`, sem gravar nada.
+4. `API`: `PUT`, `PATCH` e `DELETE` na rota respondem erro, nunca `2xx`, sem gravar nada. O `GET` na mesma rota lista os pedidos do dia, entregue pela HU-017 (spec 017); antes dela, também responde erro.
 
 ## Cenário 11: cardápio mudou durante a montagem (História 3)
 
