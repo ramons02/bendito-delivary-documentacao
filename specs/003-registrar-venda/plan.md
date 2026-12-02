@@ -41,7 +41,7 @@ Observação sobre a HU-015: `LancamentoService.registrarVenda` é reaproveitado
 
 Observação sobre os identificadores: o `diaId` e o `id` da venda são `Long`, gerados por `BIGSERIAL`, e viajam como número na resposta, como `17`. `LancamentoModel` estende `BaseModel` do `core/` (`id` Long e `dataHoraCriacao`). O `criadoEm` do modelo de dados é o `data_hora_criacao`, e `ativo` fica sempre verdadeiro, sem exclusão lógica. O `diaId` do caminho continua sendo lido como texto decimal e interpretado pelo serviço, para um valor inválido responder `404 DIA_NAO_ENCONTRADO` e não cair no erro genérico `500`.
 
-Observação sobre o estorno: a coluna `estornado_em` do lançamento é entregue pela HU-007, que ainda não tem spec. Esta história depende dela só para o indicador `estornado`, que não aparece na resposta daqui.
+Observação sobre o estorno: a coluna `estornado_em` do lançamento é entregue pela HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8). Esta história depende dela só para o indicador `estornado`, que não aparece na resposta daqui.
 
 Observação sobre o Artigo XI: a disposição transitória, que traz as verificações do protótipo para o repositório como testes Playwright antes de funcionalidades novas, é tarefa da HU-001 e precede esta implementação.
 

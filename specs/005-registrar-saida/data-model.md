@@ -71,7 +71,7 @@ Esta história garante que cada saída tem exatamente uma categoria e uma origem
 
 ## Campos derivados expostos pelo contrato
 
-- `estornado`: indicador de que a saída foi estornada, derivado da coluna `estornado_em` (nula quando não estornada). A coluna e o estorno são entregues pela HU-007, que ainda não tem spec. Não aparece na resposta desta história.
+- `estornado`: indicador de que a saída foi estornada, derivado da coluna `estornado_em` (nula quando não estornada). A coluna e o estorno são entregues pela HU-007, especificada em `specs/007-listar-e-estornar-movimentacoes` (migration V8). Não aparece na resposta desta história; a HU-007 o acrescenta, com `estornadoEm`, ao `LancamentoDTO`, e a resposta de registro passa a trazê-lo como `false`.
 - `valor`: devolvido como texto decimal com duas casas, como `"60.00"`, igual ao tratamento dos valores financeiros do contrato da HU-003.
 
 ## Relação entre as entidades
