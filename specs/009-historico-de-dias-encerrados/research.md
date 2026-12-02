@@ -4,7 +4,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Estender a rota da HU-002 ou criar outra
 
-- **Decisão**: estender o `GET /api/v1/dias/encerrados` da HU-002 com os parâmetros opcionais `dataInicial` e `dataFinal` e com os campos `hoje`, `historicoVazio` e `totais` na resposta, e com `diferenca` e `situacaoDiferenca` em cada item. Nenhum campo da HU-002 sai nem muda de sentido.
+- **Decisão**: estender o `GET /api/v1/dias/encerrados` da HU-002 com os parâmetros opcionais `dataInicial` e `dataFinal` e com os campos `hoje`, `historicoVazio` e `totais` na resposta, e com `diferenca` e `situacao` em cada item. Nenhum campo da HU-002 sai nem muda de sentido.
 - **Justificativa**: o contrato da HU-002 diz que filtros de período e a listagem completa pertencem à HU-009. Uma rota só evita duas consultas com a mesma regra financeira. Sem parâmetros, a rota continua devolvendo todos os dias encerrados, como na HU-002, então os testes dela continuam válidos.
 - **Alternativas consideradas**: uma rota nova `GET /api/v1/historico`, que duplicaria a consulta dos totais por dia.
 
@@ -58,7 +58,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Diferença do fechamento
 
-- **Decisão**: a consulta lê o valor contado e o valor esperado gravados pela HU-008 no dia encerrado e devolve `diferenca` como contado menos esperado, em texto decimal com duas casas e sinal. Se a HU-008 gravar a própria diferença, a consulta lê essa coluna. O serviço deriva `situacaoDiferenca`: `SOBRA` quando positiva, `FALTA` quando negativa, `EXATO` quando zero. Dia encerrado sem valor contado devolve `diferenca` e `situacaoDiferenca` nulos, e a tela mostra `Sem conferência`. **A confirmar** pelo responsável.
+- **Decisão**: a consulta lê a coluna `diferenca` gravada pela HU-008 no dia encerrado (V9), que a restrição dela mantém igual a `valor_contado - valor_esperado`, e a devolve em texto decimal com duas casas e sinal. O serviço deriva `situacao`: `SOBRA` quando positiva, `FALTA` quando negativa, `EXATO` quando zero. Dia encerrado sem valor contado devolve `diferenca` e `situacao` nulos, e a tela mostra `Sem conferência`. **A confirmar** pelo responsável.
 - **Justificativa**: o Artigo VIII define a quebra como contado menos esperado. O código da situação sai do servidor para a tela, o CSV da HU-011 e o detalhe da HU-010 usarem a mesma classificação. O dia sem conferência só existe em dados de antes da HU-008, mas não pode quebrar a lista.
 - **Alternativas consideradas**: a tela classificar pelo sinal do texto, que repetiria a regra em cada tela. Esconder o dia sem conferência, que tiraria dias do histórico.
 
@@ -101,5 +101,5 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 ## Migration
 
 - **Decisão**: nenhuma. A consulta filtra `dia` por `estado` e `data_inicio` e soma `lancamento` pelo índice por `dia_id` da V7 da HU-006.
-- **Justificativa**: a escala é de um dia por dia. Um índice novo não traz ganho medível e ocuparia um número de migration sem necessidade (a V8 é da HU-007, e a V9 está reservada para a HU-008; se um índice for preciso no futuro, esta história usa a V10).
+- **Justificativa**: a escala é de um dia por dia. Um índice novo não traz ganho medível e ocuparia um número de migration sem necessidade (a V8 é da HU-007 e a V9 da HU-008; se um índice for preciso no futuro, usa o próximo número livre).
 - **Alternativas consideradas**: índice em `dia (estado, data_inicio)`, que fica para quando houver medida.

@@ -30,8 +30,8 @@ Um por dia encerrado no período. Os campos da HU-002 continuam iguais.
 | `totalDespesas` | Despesas | Soma de `valor` das saídas não estornadas com `categoria` diferente de `SANGRIA` |
 | `totalSangrias` | Sangrias | Soma de `valor` das saídas não estornadas com `categoria` igual a `SANGRIA` |
 | `resultado` | Resultado do dia | `totalEntradas` menos `totalDespesas`. Pode ser negativo |
-| `diferenca` | Diferença do fechamento | Valor contado menos valor esperado, como gravados pela HU-008. Nulo quando o dia não tem valor contado |
-| `situacaoDiferenca` | Situação da diferença | `SOBRA` se `diferenca` maior que zero, `FALTA` se menor, `EXATO` se zero, nulo se `diferenca` nulo |
+| `diferenca` | Diferença do fechamento | Coluna `diferenca` gravada pela HU-008 (`valor_contado - valor_esperado`). Nula quando o dia não tem valor contado |
+| `situacao` | Situação da diferença | `SOBRA` se `diferenca` maior que zero, `FALTA` se menor, `EXATO` se zero, nulo se `diferenca` nulo |
 
 ## Totais do período (`TotaisPeriodoDTO`)
 
@@ -61,7 +61,7 @@ Todos os valores financeiros são decimais exatos devolvidos como texto com duas
 | Origem | Colunas lidas | Dono |
 |---|---|---|
 | `dia` | `id`, `data_inicio`, `hora_inicio`, `estado`, `encerrado_em` | HU-001 e HU-002 |
-| `dia` | valor esperado e valor contado (ou a diferença) do fechamento | HU-008, nome das colunas na spec 008 |
+| `dia` | `diferenca` (igual a `valor_contado - valor_esperado`) | HU-008, V9 |
 | `lancamento` | `dia_id`, `tipo`, `valor`, `categoria` | HU-001, HU-003 e HU-005 |
 | `lancamento` | `estornado_em` | HU-007 |
 

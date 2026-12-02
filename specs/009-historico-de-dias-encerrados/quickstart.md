@@ -27,7 +27,7 @@ Guia para provar, de ponta a ponta, que o histórico lista os dias encerrados, f
 
 ## Cenário 3: identificação da diferença
 
-1. Confira na resposta `SOBRA` com `"5.00"` (dia 17), `FALTA` com `"-3.00"` (dia 16), `EXATO` com `"0.00"` (dia 14) e `diferenca` e `situacaoDiferenca` nulos (dia 15).
+1. Confira na resposta `SOBRA` com `"5.00"` (dia 17), `FALTA` com `"-3.00"` (dia 16), `EXATO` com `"0.00"` (dia 14) e `diferenca` e `situacao` nulos (dia 15).
 2. Na tela, confira `Sobra de R$ 5,00`, `Falta de R$ 3,00`, `Exato` e `Sem conferência`.
 
 ## Cenário 4: totais de todo o histórico e coerência

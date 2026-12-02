@@ -183,7 +183,7 @@ Como responsável pelo caixa, quero escolher um dia da lista e ir à consulta de
 ## Assumptions
 
 - O histórico mínimo, com a rota de listagem dos dias encerrados e a tela simples, é da HU-002. Esta história estende a mesma rota com o filtro, a data de hoje, os totais do período, o indicador de histórico vazio e a diferença do fechamento, sem tirar nenhum campo, e estende a mesma tela.
-- A conferência cega, o valor esperado, o valor contado e a diferença são da HU-008, que está sendo especificada em paralelo. O nome das colunas que guardam esses valores segue a spec 008. Esta história só os lê.
+- A conferência cega, o valor esperado, o valor contado e a diferença são da HU-008, especificada em `specs/008-fechar-caixa-do-dia`, que os grava no dia encerrado nas colunas `troco_inicial`, `valor_esperado`, `valor_contado` e `diferenca` (V9). Esta história só os lê.
 - A coluna que marca o estorno e a exclusão dos estornados dos totais do histórico são da HU-007, que já assume essa tarefa condicionada da HU-002. Esta história mantém essa exclusão na consulta que estende.
 - A consulta detalhada é da HU-010, inclusive a leitura que a alimenta e o fechamento da consulta com a volta ao mesmo ponto. Esta história entrega o botão de cada linha e a garantia de que o histórico não perde o estado com o detalhe aberto, executados no pedido de merge da HU-010.
 - A exportação em CSV da lista e a impressão são da HU-011, que usa o mesmo período filtrado. Os botões de exportar e imprimir do protótipo pertencem a ela.

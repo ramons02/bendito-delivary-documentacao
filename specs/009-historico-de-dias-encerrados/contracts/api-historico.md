@@ -39,7 +39,7 @@ Código `200`. Exemplo com `dataInicial=2026-11-29&dataFinal=2026-11-30`:
       "totalSangrias": "50.00",
       "resultado": "722.50",
       "diferenca": "5.00",
-      "situacaoDiferenca": "SOBRA"
+      "situacao": "SOBRA"
     },
     {
       "id": 16,
@@ -52,7 +52,7 @@ Código `200`. Exemplo com `dataInicial=2026-11-29&dataFinal=2026-11-30`:
       "totalSangrias": "0.00",
       "resultado": "514.50",
       "diferenca": "-3.00",
-      "situacaoDiferenca": "FALTA"
+      "situacao": "FALTA"
     }
   ]
 }
@@ -77,7 +77,7 @@ Código `200`. Exemplo com `dataInicial=2026-11-29&dataFinal=2026-11-30`:
 | `itens[].totalSangrias` | texto decimal | Soma das sangrias |
 | `itens[].resultado` | texto decimal | `totalEntradas` menos `totalDespesas`. Pode ser negativo |
 | `itens[].diferenca` | texto decimal ou nulo | Valor contado menos valor esperado do fechamento (HU-008). Nulo quando o dia não tem valor contado |
-| `itens[].situacaoDiferenca` | texto ou nulo | `SOBRA`, `FALTA` ou `EXATO`, pelo sinal de `diferenca`. Nulo quando `diferenca` é nulo |
+| `itens[].situacao` | texto ou nulo | `SOBRA`, `FALTA` ou `EXATO`, pelo sinal de `diferenca`. Nulo quando `diferenca` é nulo |
 
 Os itens vêm do `encerradoEm` mais recente para o mais antigo, com o maior `id` primeiro no empate. Os valores são texto decimal com duas casas, com o sinal de menos nos negativos, e nunca arredondados. Os totais de cada dia excluem os lançamentos estornados (coluna `estornado_em` da HU-007) e são iguais aos do resumo do dia da HU-006: `totalEntradas`, `totalDespesas`, `totalSangrias` e `resultado` daqui correspondem a `totalEntradas`, `despesas`, `sangrias` e `resultado` de lá.
 
@@ -121,7 +121,7 @@ As duas são lançadas como `FieldValidationException`, que responde `400` no fo
 - HU-003 e HU-005: lançamentos, tipo, valor e categoria.
 - HU-006: índice de `lancamento` por `dia_id` (V7) e o resumo usado na coerência dos valores.
 - HU-007: coluna `estornado_em` e exclusão dos estornados nos totais.
-- HU-008: valor esperado e valor contado gravados no fechamento. O nome das colunas segue a spec 008.
+- HU-008: `valor_esperado`, `valor_contado` e `diferenca` gravados no fechamento (V9, `specs/008-fechar-caixa-do-dia`).
 - HU-013: autenticação.
 
 ## Contrato do front-end
