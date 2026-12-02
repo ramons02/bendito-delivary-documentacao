@@ -174,7 +174,7 @@ Como responsável pelo caixa, quero digitar parte do nome de um item, para achá
 - **FR-024**: `Limpar pedido` MUST esvaziar o pedido, os campos, as mensagens e a busca, sem gravar nada.
 - **FR-025**: A venda do pedido MUST aparecer na listagem de movimentações (HU-007) e nos totais do painel (HU-006) do dia, que os mostram ao voltar à aba de vendas do dia. A aba `Pedidos` não mostra o painel nem a listagem.
 - **FR-026**: Ao ser exibida, a aba `Pedidos` MUST pedir o dia em andamento e os itens ativos do cardápio, mostrar `Carregando os itens do cardápio.` enquanto não chegam e, se algum falhar, `Não foi possível carregar o cardápio.` com `Tentar de novo`. `Registrar pedido` MUST ficar desabilitado enquanto os dois não chegaram. Com cargas sobrepostas, só a resposta da mais recente MUST ser aplicada. Trocar de aba MUST descartar o pedido em montagem, como no protótipo.
-- **FR-027**: O registro MUST exigir sessão de administrador. A autenticação e o teste dessa exigência são entregues pela HU-013.
+- **FR-027**: O registro MUST exigir sessão de administrador e, sem sessão válida, MUST responder `401` antes de qualquer outra verificação. A autenticação é entregue pela HU-013; a rota entra no teste de rotas protegidas dela.
 
 ### Entidades-Chave
 
@@ -197,7 +197,7 @@ Como responsável pelo caixa, quero digitar parte do nome de um item, para achá
 
 ## Assumptions
 
-- O cardápio, a listagem dos itens ativos e a inativação são da HU-014, escrita em paralelo. A API já tem o módulo de cardápio com a tabela `item_cardapio` (migration V1) e a listagem dos itens ativos. Os nomes técnicos do cardápio seguem a spec da HU-014 no merge.
+- O cardápio, a listagem dos itens ativos e a inativação são da HU-014, sobre a tabela `item_cardapio` (migration V1). A tela lê os itens ativos por `GET /api/v1/itens-cardapio`, com os nomes técnicos da spec 014.
 - O dia em andamento e a leitura do dia atual são da HU-001, a guarda de dia encerrado da HU-002, o registro de venda da HU-003 e o valor recebido e o troco da HU-004. Esta história os reaproveita por dentro do servidor, sem passar pela rota de venda manual.
 - A pré-visualização do cupom é da HU-016, a lista de pedidos do dia e o cancelamento da HU-017, a relação de itens vendidos da HU-018, a comanda das HU-020 e HU-022 e as mensagens do WhatsApp da HU-021. Elas leem o que esta história grava. O protótipo já mostra essas partes na mesma aba, e cada uma entra na aplicação com a sua história.
 - Cancelado é um estado do pedido que vem do estorno da venda ligada, definido pela HU-017. Nesta história nenhum pedido está cancelado, mas a numeração já conta os pedidos de qualquer estado.

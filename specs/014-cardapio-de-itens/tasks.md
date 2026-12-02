@@ -134,7 +134,7 @@
 
 ## Fase 5: Condicionadas à HU-015
 
-**Meta**: provar, quando a montagem do pedido existir, que o preço gravado no pedido não muda e que o item inativo some da montagem. Entram no pedido de merge da HU-015, que as cita por referência.
+**Meta**: provar, quando a montagem do pedido existir, que o preço gravado no pedido não muda e que o item inativo some da montagem. Entram nos pedidos de merge da HU-015, que as cita por referência: T051 no primeiro (API) e T052 e T053 no segundo (app).
 
 - [ ] T051 [P] [US2] [condicionado HU-015] Teste de ponta a ponta de API do cenário 9 e do passo 3 do cenário 11: pedido registrado com o preço antigo continua com ele, e com o mesmo total, depois de `PUT` no item; pedido novo usa o preço novo; pedido antigo com item inativado continua com o item, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioPedidoIT.java`
 - [ ] T052 [P] [US3] [condicionado HU-015] Teste Playwright em computador dos cenários 9 e 11 do guia rápido, com a montagem do pedido da HU-015, em `bendito-delivary-app/tests/e2e/cardapio-pedido-desktop.spec.js`
@@ -163,4 +163,4 @@
 1. Primeiro pedido de merge: Fase 1 e História 1. Cenários 1 a 6. O caminho antigo e o `toggle-status` deixam de existir; a edição volta no segundo pedido.
 2. Segundo pedido de merge: História 2. Cenários 7 e 8.
 3. Terceiro pedido de merge: História 3. Cenários 10 e 12.
-4. Pedido de merge da HU-015: T051 a T053, cenários 9 e 11.
+4. Pedidos de merge da HU-015: T051 no primeiro (API) e T052 e T053 no segundo (app), pelas tarefas de referência da spec 015. Cenários 9 e 11.

@@ -90,6 +90,7 @@ A HU-017 acrescenta o estado de cancelado a este DTO quando definir a leitura do
 
 ### Ordem das verificações
 
+0. Sessão: sem sessão válida, `401` antes de qualquer outra verificação (HU-013).
 1. Campos do corpo, sem acesso ao banco, nesta ordem: `cliente`, `telefone`, `itens`, `total`, `canal`, `formaPagamento`, `valorRecebido`, `observacao`. O servidor informa o primeiro problema.
    - Dentro de `itens`: lista ausente ou vazia; depois cada elemento, na ordem da lista, primeiro `itemCardapioId` e depois `quantidade`; depois item repetido.
    - Dentro de `total`: formato, casas decimais e maior que zero têm a mesma mensagem; depois o teto.
@@ -170,13 +171,13 @@ Nenhuma alteração no `core/` é necessária.
 - HU-001 e HU-002: o dia, a leitura do dia atual, a guarda e as mensagens de dia.
 - HU-003, HU-004 e HU-005: `ILancamentoService.registrarVenda`, `LancamentoDTO`, `MensagensLancamento`, os códigos de canal e de forma, o valor recebido e o troco.
 - HU-007: `IdRotaFormato` e a coluna `estornado_em`, que a HU-017 usa para o cancelado.
-- HU-014: o item do cardápio e a listagem dos ativos. Os nomes técnicos do cardápio (`IItemCardapioRepository`, rota da listagem, `cardapioService` da tela) seguem a spec da HU-014 no merge.
-- HU-013: a autenticação.
+- HU-014: o item do cardápio (`IItemCardapioRepository`, ao qual esta história acrescenta `listarPorIdsParaPedido`) e a listagem dos ativos (`GET /api/v1/itens-cardapio`, `cardapioService.listar()` na tela).
+- HU-013: a autenticação e o `http.js` da tela.
 
 ## Contrato do front-end
 
 - `pedidoService.registrarPedido(diaId, dados)` chama `POST /api/v1/dias/{diaId}/pedidos` e devolve o pedido gravado, ou a falha com o status e a mensagem.
-- A tela pede o dia atual (`GET /api/v1/dias/atual`) e os itens ativos do cardápio (listagem da HU-014) ao exibir a aba. Enquanto não chegam, `Carregando os itens do cardápio.` em `role="status"` e `Registrar pedido` desabilitado. Se algum falhar, `Não foi possível carregar o cardápio.` em `role="alert"`, com `Tentar de novo`, que pede os dois outra vez e fica desabilitado enquanto pede. Cada carga leva uma numeração crescente, e a tela só aplica a resposta da carga mais recente, inclusive das recargas pedidas por uma recusa.
+- A tela pede o dia atual (`GET /api/v1/dias/atual`) e os itens ativos do cardápio (`GET /api/v1/itens-cardapio` por `cardapioService.listar()`, da HU-014) ao exibir a aba. Enquanto não chegam, `Carregando os itens do cardápio.` em `role="status"` e `Registrar pedido` desabilitado. Se algum falhar, `Não foi possível carregar o cardápio.` em `role="alert"`, com `Tentar de novo`, que pede os dois outra vez e fica desabilitado enquanto pede. Cada carga leva uma numeração crescente, e a tela só aplica a resposta da carga mais recente, inclusive das recargas pedidas por uma recusa.
 - A lista mostra cada item ativo com nome e preço como botão; sem itens ativos, `Não há itens ativos. Cadastre itens na aba Cardápio.`; com busca sem resultado, `Nenhum item combina com a busca.`. A busca tem o rótulo `Buscar item` e o texto de exemplo `Digite parte do nome`.
 - O pedido atual mostra `Nome do cliente`, `Telefone com DDD (opcional)`, `Itens` (com `Toque em um item do cardápio para adicionar.` quando vazio), cada linha com `<preço> cada`, `Diminuir <nome>`, `Quantidade de <nome>`, `Aumentar <nome>` (desabilitado em 999), o subtotal e `Remover`, a linha `Total do pedido`, `Canal de venda`, `Forma de pagamento`, o `BlocoTroco` em dinheiro, `Observação (opcional)`, `Limpar pedido` e `Registrar pedido`.
 - Antes de enviar, a tela mostra de uma vez, junto de cada campo, as mensagens sem o prefixo: `Informe o nome do cliente.`, `Informe o telefone com DDD, 10 ou 11 números.`, `Adicione ao menos um item ao pedido.`, `Escolha o canal de venda.`, `Escolha a forma de pagamento.`, `Informe quanto o cliente entregou, em reais.`, `Informe um valor recebido válido, em reais.`, `Use no máximo duas casas decimais.`, `O valor recebido deve ser de no máximo R$ 99.999,99.`, `O valor recebido é menor que o total do pedido.` e, junto do total, `O total do pedido deve ser de no máximo R$ 99.999,99.`. Os campos `Nome do cliente` e `Observação (opcional)` limitam a digitação a 60 e 100 caracteres.

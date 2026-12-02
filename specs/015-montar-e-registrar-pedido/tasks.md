@@ -2,7 +2,7 @@
 
 **Entrada**: Documentos de desenho em `/specs/015-montar-e-registrar-pedido/`
 **Pré-requisitos**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/)
-**Dependência de história**: as HU-001 a HU-007 e a HU-014 implementadas. A HU-001 entrega o dia e a leitura do dia atual, a HU-002 a `DiaLancamentoGuard` e as mensagens de dia, as HU-003, HU-004 e HU-005 o `LancamentoService.registrarVenda`, o `LancamentoDTO`, a `MensagensLancamento`, os códigos, o `BlocoTroco` e `constants/venda.js`, a HU-006 o resumo, a HU-007 o `IdRotaFormato` e a listagem, e a HU-014 o cardápio e a listagem dos itens ativos.
+**Dependência de história**: as HU-001 a HU-007, a HU-013 e a HU-014 implementadas. A HU-013 entrega a sessão, o `http.js` e o `RotasProtegidasIT`. A HU-001 entrega o dia e a leitura do dia atual, a HU-002 a `DiaLancamentoGuard` e as mensagens de dia, as HU-003, HU-004 e HU-005 o `LancamentoService.registrarVenda`, o `LancamentoDTO`, a `MensagensLancamento`, os códigos, o `BlocoTroco` e `constants/venda.js`, a HU-006 o resumo, a HU-007 o `IdRotaFormato` e a listagem, e a HU-014 o cardápio e a listagem dos itens ativos.
 
 **Testes**: Obrigatórios pelo Artigo XI da constituição, no mesmo pedido de merge do código que cobrem.
 
@@ -12,7 +12,7 @@
 
 - **[P]**: pode rodar em paralelo, em arquivos diferentes e sem dependência de tarefa incompleta.
 - **[Story]**: história de usuário à qual a tarefa pertence: US1 a US5.
-- Os nomes do cardápio (`listarPorIdsParaPedido`, rota da listagem dos ativos, `cardapioService`) e da navegação por abas são provisórios e seguem a spec da HU-014 e a história que criar a navegação, como diz o plano.
+- Do cardápio (spec 014): a rota `GET /api/v1/itens-cardapio`, sem parâmetro, devolve só os ativos e é lida na tela por `cardapioService.listar()`; esta história acrescenta `listarPorIdsParaPedido(ids)` ao `IItemCardapioRepository`. A navegação por abas é o estado `aba` de `src/App.jsx` com os botões em `src/components/Cabecalho.jsx`; a aba `Pedidos` tem o valor `pedidos`.
 
 ## Convenções de caminho
 
@@ -100,6 +100,8 @@
 
 - [ ] T025 Rodar a suíte completa da API e confirmar que os testes das specs 001 a 011 passam sem alteração, em especial os da HU-003 que conferem `origem` `MANUAL` e os da HU-004 e HU-005 que passam pelo `registrarVenda` de dois argumentos e pela `LancamentoValidation` refatorada, em `bendito-delivary-api/`
 - [ ] T026 Conferir por busca que `MensagensPedido`, os comentários da V13 e os nomes novos não têm emoji, travessão nem código de história, e que as mensagens têm acentuação correta (Artigo IV), em `bendito-delivary-api/src/main/`
+- [ ] T058 Acrescentar à tabela de rotas do `RotasProtegidasIT` da HU-013 a linha de `POST /api/v1/dias/{diaId}/pedidos`, com o `401` antes da conferência do corpo e do dia, sem gravar pedido nem lançamento, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/sessao/RotasProtegidasIT.java`
+- [ ] T059 Por referência, executar a T051 da spec 014 (cenário 9 e passo 3 do cenário 11 do guia rápido dela: preço gravado no pedido e item inativado num pedido antigo), em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioPedidoIT.java`, dependente de T019
 
 ---
 
@@ -110,7 +112,7 @@
 - [ ] T027 [P] Teste Vitest de `utils/pedido.js`: `adicionarItem` (quantidade 1, soma 1, mantém 999), `mudarQuantidade` (sobe até 999, desce, sai em 0), `removerItem`, `totalEmCentavos` (28,00 vezes 2 mais 8,00 dá 6400 centavos, sem erro de ponto flutuante como 0,10 vezes 3), `filtrarItens` (sem acento, sem caixa, pontas aparadas, `REFRIGER`, `feijao`), `validarPedido` (todas as mensagens da tela do contrato de uma vez, telefone com máscara aceito, teto do total, recebido em dinheiro), `montarCorpoPedido` (telefone só com dígitos, vírgula trocada por ponto, cliente e observação aparados, `valorRecebido` só em dinheiro, `total` com duas casas, itens na ordem) e `atualizarLinhasComCardapio` (preço e nome novos, linhas de itens que saíram do cardápio retiradas), em `bendito-delivary-app/tests/unit/pedido.test.js`
 - [ ] T028 [P] Teste Vitest de `pedidoService.registrarPedido`, com a rota e o corpo enviados, o pedido devolvido em `201` e a falha devolvida com o status e a mensagem em `400`, `404`, `422`, `500` e falha de rede, em `bendito-delivary-app/tests/unit/pedidoService.test.js`
 - [ ] T029 Criar as funções puras de T027, em `bendito-delivary-app/src/utils/pedido.js`
-- [ ] T030 Criar `pedidoService.registrarPedido(diaId, dados)`, em `bendito-delivary-app/src/services/pedidoService.js`
+- [ ] T030 Criar `pedidoService.registrarPedido(diaId, dados)`, sobre o `http.js` da HU-013, em `bendito-delivary-app/src/services/pedidoService.js`
 
 ---
 
@@ -130,7 +132,7 @@
 
 ### Implementação da História 1
 
-- [ ] T036 [US1] Criar `PedidosPage`, com estado em `useReducer`, que pede o dia atual (HU-001) e os itens ativos (listagem da HU-014) ao ser exibida, mostra carregamento e falha com `Tentar de novo`, e acrescentar a aba `Pedidos` à navegação do sistema, ajustando os testes Vitest e Playwright da navegação que contam ou listam as abas, sem mudar o que verificam, em `bendito-delivary-app/src/pages/PedidosPage.jsx` e no componente e nos testes da navegação, dependente de T029
+- [ ] T036 [US1] Criar `PedidosPage`, com estado em `useReducer`, que pede o dia atual (HU-001) e os itens ativos (`cardapioService.listar()`, da HU-014) ao ser exibida, mostra carregamento e falha com `Tentar de novo`, e acrescentar a aba `Pedidos` (valor `pedidos`) à navegação do sistema, entre `Vendas do dia` e `Cardápio`, como no protótipo, ajustando os testes Vitest e Playwright da navegação que contam ou listam as abas, sem mudar o que verificam, em `bendito-delivary-app/src/pages/PedidosPage.jsx`, `bendito-delivary-app/src/App.jsx`, `bendito-delivary-app/src/components/Cabecalho.jsx` e nos testes da navegação, dependente de T029
 - [ ] T037 [US1] Criar `CardapioPedido`, com a grade de botões dos itens ativos e a mensagem de cardápio vazio, alvos de toque grandes, em `bendito-delivary-app/src/components/CardapioPedido.jsx`, dependente de T036
 - [ ] T038 [US1] Criar `FormPedido` com a lista de itens do pedido, os botões de quantidade (aumentar desabilitado em 999), `Remover`, o total formatado a partir dos centavos e a mensagem do teto junto do total, em `bendito-delivary-app/src/components/FormPedido.jsx`, dependente de T036
 
@@ -217,6 +219,7 @@
 ## Fase 12: Polimento do front-end e specs vizinhas
 
 - [ ] T055 Por referência, executar o passo 4 do cenário 6 do guia rápido da spec 008, condicionado à HU-015 nas tarefas T037 e T038 dela (registrar um pedido na aba `Pedidos`, voltar à aba de vendas de um dia vazio e conferir `Fechar o caixa do dia` disponível), completando `bendito-delivary-app/tests/e2e/fechar-caixa-sem-lancamentos-desktop.spec.js` e `bendito-delivary-app/tests/e2e/fechar-caixa-sem-lancamentos-mobile.spec.js`, dependente de T046
+- [ ] T060 Por referência, executar a T052 e a T053 da spec 014 (cenários 9 e 11 do guia rápido dela, com a aba `Pedidos`), em `bendito-delivary-app/tests/e2e/cardapio-pedido-desktop.spec.js` e `bendito-delivary-app/tests/e2e/cardapio-pedido-mobile.spec.js`, dependente de T046
 - [ ] T056 Rodar a suíte completa do app e os cenários 1 a 17 do guia rápido, e conferir por busca que os textos novos da tela não têm emoji, travessão nem código de história (Artigo IV), em `bendito-delivary-app/`
 - [x] T057 Ajustar a spec 006 para dizer que a aba `Pedidos` não pede o resumo, porque o painel não está montado nela, e que o painel reflete o pedido ao voltar à aba de vendas do dia: o FR-015 e a suposição sobre pedidos de `specs/006-painel-resumo-do-dia/spec.md`, o contrato do front-end de `specs/006-painel-resumo-do-dia/contracts/api-resumo-do-dia.md`, a observação sobre pedidos de `specs/006-painel-resumo-do-dia/plan.md` e a T046 de `specs/006-painel-resumo-do-dia/tasks.md`
 
@@ -234,14 +237,14 @@
 - História 2 depois de T038 e T042: T043 a T045 em paralelo; T046 depois de T030, T038 e T042.
 - História 3 depois de T046: T047 a T049 em paralelo; T050.
 - História 4 depois de T046: T051 a T053 em paralelo; T054.
-- T055 depois de T046; T056 por último no segundo pedido. T057 entra no pedido de merge da documentação desta spec.
+- T058 e T059 no primeiro pedido, T059 depois de T019. T055 e T060 depois de T046; T056 por último no segundo pedido. T057 entra no pedido de merge da documentação desta spec.
 
 ## Entrega incremental
 
 | Pedido de merge | Repositório | Tarefas | Cenários do guia rápido |
 |---|---|---|---|
-| 1 | `bendito-delivary-api` | T001 a T026 | 10 e 15, e os passos `API` de 4, 5, 6, 7, 11, 12 e 13 |
-| 2 | `bendito-delivary-app` | T027 a T056 | 1 a 17 |
+| 1 | `bendito-delivary-api` | T001 a T026, T058 e T059 (T051 da spec 014) | 10 e 15, e os passos `API` de 4, 5, 6, 7, 11, 12 e 13 |
+| 2 | `bendito-delivary-app` | T027 a T056 e T060 (T052 e T053 da spec 014) | 1 a 17 |
 | Documentação | `bendito-delivary-documentacao` | T057 | Nenhum |
 
 Cada pedido leva os testes do código que entrega. O primeiro funciona sozinho pela API; o segundo depende do primeiro mesclado.
