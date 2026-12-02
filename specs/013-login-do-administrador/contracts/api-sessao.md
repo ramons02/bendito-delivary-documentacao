@@ -103,6 +103,6 @@ As origens de `CORS_ORIGENS` recebem `Access-Control-Allow-Credentials: true`, e
 
 ## Dependências
 
-- HU-012: a página inicial, para onde a tela vai sem sessão, depois de `Sair` e no vencimento.
+- HU-012: a página inicial, para onde a tela vai sem sessão, depois de `Sair` e no vencimento, e a tela de espera com o prazo de 10 segundos da confirmação ao abrir.
 - HU-001 a HU-011: as rotas protegidas e o `Clock` injetado no fuso do restaurante.
 - HU-014 em diante: rotas novas nascem protegidas pela regra acima.

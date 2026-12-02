@@ -1,6 +1,6 @@
 # Modelo de Dados: Login do administrador
 
-Fase 1 do plano. Esta história cria a migration `V11__cria_sessao_e_controle_login.sql`, reservada para ela no lote das HU-012 a HU-015, com duas tabelas. O administrador não é tabela: vem da configuração do ambiente.
+Fase 1 do plano. Esta história cria a migration `V11__cria_sessao_e_controle_login.sql`, com duas tabelas. O administrador não é tabela: vem da configuração do ambiente.
 
 ## Administrador (configuração, `CredencialAdministrador`)
 
@@ -74,6 +74,6 @@ Transições, na ordem de `entrar` (campos já conferidos):
 
 ## Tela
 
-- `App.jsx`: estado `tela` com `confirmando`, `inicio`, `login` e `sistema`, e `segundosRestantes` da sessão para o temporizador do vencimento.
+- `App.jsx`: estado `tela` com `confirmando`, `inicio`, `login` e `sistema` (os valores e as transições da abertura estão no modelo de dados da spec 012), e `segundosRestantes` da sessão para o temporizador do vencimento.
 - `LoginPage.jsx`: `usuario`, `senha`, `mostrarSenha`, `erro`, `enviando` e `segundosBloqueio`.
 - Nenhum dado de sessão no `localStorage` ou no `sessionStorage`: só o cookie, que a tela não lê.
