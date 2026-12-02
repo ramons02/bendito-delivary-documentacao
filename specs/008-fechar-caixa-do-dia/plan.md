@@ -51,7 +51,7 @@ Observação sobre as specs vizinhas (testes que esta história quebra): com o v
 
 A correção é única: um auxiliar de teste no back-end (`FechamentoTesteApoio`) e um no front-end (`tests/e2e/apoio/fechamento.js`) fazem a conferência e o encerramento com valores válidos, e esses testes passam a usá-los, sem mudar o que verificam (T029 e T030). A busca por `/dias/atual/encerrar` e por `encerrarDia(` nos dois repositórios confere que nenhum ficou de fora.
 
-Observação sobre o painel: o botão `Fechar o caixa do dia` fica junto do painel da HU-006, como no protótipo, mas é um componente próprio desta história, `BotaoFecharCaixa`, montado pela `DiaPage`, para o `PainelResumo` não mudar. O dinheiro em gaveta continua visível no painel durante o dia ("A confirmar" na spec); a janela de fechamento o cobre enquanto está aberta.
+Observação sobre o painel: o botão `Fechar o caixa do dia` fica junto do painel da HU-006, como no protótipo, mas é um componente próprio desta história, `BotaoFecharCaixa`, montado pela `DiaPage`, para o `PainelResumo` não mudar. O dinheiro em gaveta continua visível no painel durante o dia ("Decidido (confirmado pelo responsável em 01/12/2026)" na spec); a janela de fechamento o cobre enquanto está aberta.
 
 Observação sobre o estado do botão: a tela sabe se o dia tem movimentação pelo `totalLancamentos` do dia atual (HU-001), por uma venda ou saída registrada com sucesso e pela quantidade de `itens` de cada listagem da HU-007 (`GET /api/v1/dias/{diaId}/lancamentos`), que já é pedida ao abrir o dia, ao voltar à aba de vendas e depois de cada ação. A quantidade só cresce dentro do dia, porque o estorno não remove a movimentação. Nenhum pedido novo ao servidor é necessário para isso.
 

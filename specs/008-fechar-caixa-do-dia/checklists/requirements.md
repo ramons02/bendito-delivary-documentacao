@@ -32,6 +32,6 @@
 ## Observações
 
 - Especificação derivada da HU-008, da constituição (Artigo VIII) e do protótipo validado (`Painel.jsx` e `Fechamento.jsx`), sem contradizer a transição da HU-002 nem o resumo da HU-006.
-- As decisões do modo automático estão na seção Clarifications, marcadas como "A confirmar", com a alternativa descartada.
+- As decisões do modo automático estão na seção Clarifications, marcadas como "Decidido (confirmado pelo responsável em 01/12/2026)", com a alternativa descartada.
 - A transição do dia é da HU-002, o dinheiro em gaveta da HU-006, o estorno da HU-007 e o histórico, o detalhe e a exportação dos valores do fechamento das HUs 009, 010 e 011.
 - Os requisitos citam rotas e códigos de erro porque estendem o contrato da HU-002, como as especificações anteriores fazem.

@@ -19,7 +19,7 @@ Regras de integridade:
 
 - Um dia com `estado` igual a `EM_ANDAMENTO` tem os quatro campos nulos, garantido por restrição `CHECK` no banco.
 - Um dia encerrado por esta história tem os quatro campos preenchidos, gravados na mesma transação que o encerra (HU-002).
-- Um dia encerrado antes da V9, que só existe se a HU-002 chegar a um ambiente antes desta história, fica com os quatro campos nulos ("A confirmar" na spec). Por isso a restrição não obriga os campos no estado `ENCERRADO`.
+- Um dia encerrado antes da V9, que só existe se a HU-002 chegar a um ambiente antes desta história, fica com os quatro campos nulos ("Decidido (confirmado pelo responsável em 01/12/2026)" na spec). Por isso a restrição não obriga os campos no estado `ENCERRADO`.
 - `diferenca` é sempre igual a `valor_contado - valor_esperado`, garantido por restrição `CHECK` quando os dois estão preenchidos.
 - Os quatro campos nunca mudam depois do encerramento (HU-002).
 
