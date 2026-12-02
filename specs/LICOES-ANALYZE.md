@@ -164,3 +164,35 @@ Lista dos tipos de achado que as rodadas do `analyze` já encontraram. A skill `
 - Propriedade de aviso usada por três specs na mesma página (`aoRegistrarPedido`): a primeira a ser implementada a cria; as outras a reaproveitam e citam a dona.
 - Teste de tela da irmã condicionado à HU atual (reimprimir pela lista): a HU atual não cria outro arquivo para o mesmo cenário; executa o da dona por referência no seu pedido de merge.
 - Depois do merge, textos de "reserva de migration sem uso" e "escrita em paralelo" viram ruído: o integrador os retira.
+
+## Aprendido na HU-020
+
+- Componente novo que repete textos de outro na mesma janela ou página (comanda e cupom, prévia do cardápio e lista de itens): desenhe só o escolhido, ou liste os testes vizinhos que buscam pelo texto na página inteira e mande buscá-los dentro do próprio componente.
+- Botão novo cujo nome contém o de um botão existente (`Imprimir cupom e comanda` e `Imprimir`): o Playwright casa nome por trecho; liste os testes vizinhos que procuram o botão antigo e mande usar correspondência exata.
+- Conteúdo que uma história irmã reaproveita (comanda impressa e comanda em texto): defina uma única função de montagem, com o formato de cada campo; a irmã só formata o resultado.
+
+## Aprendido na HU-021
+
+- Seção que some por um estado do registro (cancelado) numa janela que lê ao abrir: diga se o estado é o lido na abertura ou relido, e o que acontece quando muda em outra aba com a janela aberta.
+- Duas ações que abrem a mesma janela (`WhatsApp` e `Reimprimir`): diga o que distingue as aberturas (foco inicial) e quem passa a indicação.
+- Teste de spec anterior que confere a falta de um elemento entregue depois ("nenhum `WhatsApp` antes da HU-021") quebra quando a HU chega: liste-o e crie tarefa de ajuste.
+- Cenários do guia rápido executados em sequência: um passo que cancela um registro não pode ser seguido de cenário que usa o mesmo registro como ativo.
+
+## Aprendido na HU-022
+
+- Plano escrito antes do `tasks.md` cita números de tarefa: depois de gerar as tarefas, confira cada "T0XX" citado no plano, na pesquisa e no guia rápido.
+- Função usada dentro e fora de janela (campo temporário da cópia): diga o comportamento nos dois lugares, para a trava de foco da janela não recusar o campo e a tela sem janela não quebrar.
+- Permissão de navegador nos testes de tela (área de transferência): conceda no próprio arquivo de teste, sem mexer na configuração comum.
+
+## Aprendido na HU-023
+
+- Elemento desativado que não recebe foco: não peça `Enter` sobre ele no teste nem no guia rápido; diga "pulado pela tecla Tab" e "o clique não abre nada".
+- Teste de tela que precisaria de um estado global do banco compartilhado (todos os itens inativos): intercepte a leitura no Playwright ou prove na função pura.
+- Frase "nenhum pedido ao servidor" num teste que também cadastra pela tela: limite a frase ao intervalo dos toques que ela prova.
+
+## Aprendido no lote paralelo das HU-020 a HU-023
+
+- Irmã que "completa" uma peça da dona (botão e função de cópia): se a dona já cobre o comportamento, as tarefas da irmã viram conferência por referência, sem código; os detalhes que só a irmã pedia (campo dentro da janela, foco de volta) sobem para o contrato e as tarefas da dona, e detalhe divergente (`aria-live` no botão contra `role="status"` oculto) segue a dona.
+- Duas irmãs com funções de mesmo resultado (link `wa.me` sem número, montagem do conteúdo da comanda): fique com a da dona, com parâmetro opcional se preciso, sem mudar a saída; a outra cita "da spec N".
+- Condição de ordem de implementação escrita em paralelo ("se a HU-021 for implementada antes desta, ajuste também..."): com a ordem numérica fixada no merge, a condição vira afirmação ou some.
+- Tarefa de alinhamento do protótipo prevista para "outro pedido de merge da documentação": nomeie desde o plano o pedido de merge de consolidação do lote, para não sobrar texto de um pedido que não existe.

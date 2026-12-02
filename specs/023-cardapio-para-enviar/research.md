@@ -19,7 +19,7 @@ Fase 0 do plano. Não restou nenhuma dúvida técnica em aberto. As decisões ma
 
 - **Decisão**: título `Cardápio do Bendito Fogão`, linha vazia, `Nome: R$ 28,00` por item ativo, linha vazia e `Feito no dia, feito com amor!`; sem itens ativos, só o título. O preço é formatado do texto decimal recebido (`"28.00"`) com `Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })`, a mesma formatação da lista da aba, e o espaço não separável U+00A0 que ele traz depois de `R$` é trocado por espaço comum no texto do cardápio.
 - **Justificativa**: o formato é o do protótipo validado (`textoCardapio`). O espaço comum deixa o texto colado igual em qualquer aplicativo e permite comparar o texto nos testes sem normalizar. O preço tem no máximo duas casas e no máximo `99999.99` (spec 014), então a conversão para número na formatação não perde precisão.
-- **Alternativas consideradas**: manter o U+00A0 do `Intl.NumberFormat`, como o protótipo, descartada pelo motivo acima (divergência registrada e alinhada por tarefa); montar o preço por troca de texto, descartada por repetir a formatação de moeda que o app já usa.
+- **Alternativas consideradas**: manter o U+00A0 do `Intl.NumberFormat`, como o protótipo, descartada pelo motivo acima (divergência registrada; protótipo alinhado na consolidação do lote, decisão do responsável em 01/12/2026); montar o preço por troca de texto, descartada por repetir a formatação de moeda que o app já usa.
 
 ## 4. Ordem alfabética
 

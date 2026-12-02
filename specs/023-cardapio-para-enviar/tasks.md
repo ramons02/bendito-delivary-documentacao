@@ -90,8 +90,8 @@
 
 **Teste independente**: cenário 8 do guia rápido.
 
-- [ ] T012 Alinhar o protótipo: `textoCardapio` devolve só `Cardápio do Bendito Fogão` quando não há item ativo e usa espaço comum depois de `R$`, em `prototipo/src/utils.js`; o link `Abrir no WhatsApp` desativado fica sem `href`, com `role="link"`, `aria-disabled="true"` e a classe `desativado`, em `prototipo/src/componentes/Cardapio.jsx`, sem mudar textos, posição nem estilo da seção
-- [ ] T013 Acrescentar ao bloco `Cardápio para enviar` do teste Playwright do cardápio do protótipo: sem item ativo, a prévia é exatamente `Cardápio do Bendito Fogão` e o link não tem `href`, não abre aba ao clique e é pulado pela tecla Tab; o texto copiado não tem U+00A0. Os testes existentes do bloco continuam passando sem a normalização de espaço, no diretório `prototipo/tests/e2e/`, dependente de T012
+- [x] T012 Alinhar o protótipo: `textoCardapio` devolve só `Cardápio do Bendito Fogão` quando não há item ativo e usa espaço comum depois de `R$`, em `prototipo/src/utils.js`; o link `Abrir no WhatsApp` desativado fica sem `href`, com `role="link"`, `aria-disabled="true"` e a classe `desativado`, em `prototipo/src/componentes/Cardapio.jsx`, sem mudar textos, posição nem estilo da seção
+- [x] T013 Acrescentar ao bloco `Cardápio para enviar` do teste Playwright do cardápio do protótipo: sem item ativo, a prévia é exatamente `Cardápio do Bendito Fogão` e o link não tem `href`, não abre aba ao clique e é pulado pela tecla Tab; o texto copiado não tem U+00A0. Os testes existentes do bloco continuam passando sem a normalização de espaço, no diretório `prototipo/tests/e2e/`, dependente de T012
 
 **Checkpoint**: alinhamento do protótipo pronto, no pedido de merge de consolidação do lote, com o cenário 8.
 
