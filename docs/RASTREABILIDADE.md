@@ -10,6 +10,8 @@ HU-001 Vendas do dia sem abertura de caixa
 * Tela: Vendas do dia
 * Componentes: `App.jsx`, `CaixaDoDia.jsx`, `Painel.jsx`
 * Back-end: módulos `business/dia` e `business/lancamento` em `bendito-delivary-api`, com a leitura `GET /api/v1/dias/atual` e a migration `V2__cria_dia_e_lancamento.sql`
+* Front-end: `DiaPage.jsx`, `ResumoDia.jsx` e `diaService.js` em `bendito-delivary-app`
+* Spec: `specs/001-vendas-do-dia-sem-abertura/`
 * Validação: Em validação
 
 HU-002 Novo dia começa limpo após o fechamento
@@ -17,6 +19,7 @@ HU-002 Novo dia começa limpo após o fechamento
 * Componentes: `App.jsx` (função de encerrar), `Fechamento.jsx`
 * Back-end: módulo `business/dia` em `bendito-delivary-api`, com `POST /api/v1/dias/atual/encerrar`, `GET /api/v1/dias/encerrados`, a guarda `DiaLancamentoGuard` e a migration `V3__adiciona_encerrado_em_dia.sql`
 * Spec: `specs/002-novo-dia-apos-fechamento/`
+* Front-end: `DiaPage.jsx`, `Fechamento.jsx` e `HistoricoPage.jsx` em `bendito-delivary-app`
 * Validação: Em validação
 
 HU-003 Registrar venda
@@ -24,16 +27,23 @@ HU-003 Registrar venda
 * Componentes: `Lancar.jsx`, `FormVenda.jsx`, `CampoValor.jsx`, `Opcoes.jsx`
 * Back-end: módulo `business/lancamento` em `bendito-delivary-api`, com `POST /api/v1/dias/{diaId}/lancamentos` e a migration `V4__adiciona_campos_de_venda_em_lancamento.sql`
 * Spec: `specs/003-registrar-venda/`
+* Front-end: `FormVenda.jsx`, `CampoValor.jsx`, `Opcoes.jsx` e `lancamentoService.js` em `bendito-delivary-app`
 * Validação: Em validação
 
 HU-004 Calculadora de troco
 * Tela: Vendas do dia, aba Nova venda, pagamento em dinheiro
 * Componentes: `FormVenda.jsx`, `BlocoTroco.jsx`
+* Back-end: `business/lancamento` em `bendito-delivary-api`, com `valorRecebido` e `troco` na mesma rota da venda e a migration `V5__adiciona_recebimento_em_dinheiro_em_lancamento.sql`
+* Front-end: `BlocoTroco.jsx`, `FormVenda.jsx` e `utils/troco.js` em `bendito-delivary-app`
+* Spec: `specs/004-calculadora-de-troco/`
 * Validação: Em validação
 
 HU-005 Registrar saída
 * Tela: Vendas do dia, aba Nova saída
 * Componentes: `Lancar.jsx`, `FormSaida.jsx`, `CampoValor.jsx`, `Opcoes.jsx`
+* Back-end: `business/lancamento` em `bendito-delivary-api`, com o tipo `SAIDA` na mesma rota, a migration `V6__adiciona_campos_de_saida_em_lancamento.sql` e a sangria separada das despesas nos totais de `business/dia`
+* Front-end: `FormSaida.jsx`, `constants/saida.js` e as abas Nova venda e Nova saída em `DiaPage.jsx`, em `bendito-delivary-app`
+* Spec: `specs/005-registrar-saida/`
 * Validação: Em validação
 
 HU-006 Painel de resumo do dia

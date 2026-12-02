@@ -31,7 +31,7 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 **Propósito**: preparar a estrutura compartilhada da funcionalidade.
 
 - [X] T001 [P] Criar os módulos `dia` e `lancamento` em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/` e `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/`
-- [ ] T002 [P] Criar o serviço de API e a pasta da tela do dia em `bendito-delivary-app/src/services/` e `bendito-delivary-app/src/pages/`
+- [x] T002 [P] Criar o serviço de API e a pasta da tela do dia em `bendito-delivary-app/src/services/` e `bendito-delivary-app/src/pages/`
 - [ ] T003 [P] Configurar formatação e análise estática em `bendito-delivary-api/pom.xml` e em `bendito-delivary-app/package.json`, conforme o padrão já existente em cada repositório
 
 ---
@@ -66,12 +66,12 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 - [X] T012 [P] [US1] Teste `IT` de regressão, com PostgreSQL real, de chamadas simultâneas e repetidas não duplicando o dia em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaDuplicidadeIT.java`
 - [X] T013 [P] [US1] Teste unitário de regressão da virada da meia-noite, garantindo que o dia em andamento não é recriado, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaMeiaNoiteTest.java`
 - [X] T014 [P] [US1] Teste `IT` de ponta a ponta de API da persistência de lançamento: inserir um lançamento ligado ao dia, chamar `GET /api/v1/dias/atual` e conferir que `totalLancamentos` reflete o lançamento e que ele continua no banco após nova leitura, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaPersistenciaIT.java`
-- [ ] T015 [P] [US1] Teste Playwright de computador: tela do dia abre com os formulários de venda e de saída disponíveis em `bendito-delivary-app/tests/e2e/dia-sem-abertura.spec.js`
-- [ ] T016 [P] [US1] Teste Playwright em largura de celular do mesmo fluxo em `bendito-delivary-app/tests/e2e/dia-sem-abertura-celular.spec.js`
-- [ ] T017 [P] [US1] Teste Playwright de computador da persistência de lançamento: registrar um lançamento, recarregar, fechar e reabrir o navegador e confirmar que ele permanece, em `bendito-delivary-app/tests/e2e/dia-persistencia.spec.js`, dependente de HU-003 e HU-005
-- [ ] T018 [P] [US1] Teste Playwright em largura de celular do mesmo fluxo de persistência em `bendito-delivary-app/tests/e2e/dia-persistencia-celular.spec.js`, dependente de HU-003 e HU-005
-- [ ] T019 [P] [US1] Teste Vitest do serviço de API do dia, cobrindo sucesso e erro de leitura, em `bendito-delivary-app/src/services/diaService.test.js`
-- [ ] T020 [P] [US1] Teste Vitest do estado vazio do painel e da listagem em `bendito-delivary-app/src/pages/DiaPage.test.jsx`
+- [x] T015 [P] [US1] Teste Playwright de computador: tela do dia abre com os formulários de venda e de saída disponíveis em `bendito-delivary-app/tests/e2e/dia-sem-abertura.spec.js`
+- [x] T016 [P] [US1] Teste Playwright em largura de celular do mesmo fluxo em `bendito-delivary-app/tests/e2e/dia-sem-abertura-celular.spec.js`
+- [x] T017 [P] [US1] Teste Playwright de computador da persistência de lançamento: registrar um lançamento, recarregar, fechar e reabrir o navegador e confirmar que ele permanece, em `bendito-delivary-app/tests/e2e/dia-persistencia.spec.js`, dependente de HU-003 e HU-005
+- [x] T018 [P] [US1] Teste Playwright em largura de celular do mesmo fluxo de persistência em `bendito-delivary-app/tests/e2e/dia-persistencia-celular.spec.js`, dependente de HU-003 e HU-005
+- [x] T019 [P] [US1] Teste Vitest do serviço de API do dia, cobrindo sucesso e erro de leitura, em `bendito-delivary-app/src/services/diaService.test.js`
+- [x] T020 [P] [US1] Teste Vitest do estado vazio do painel e da listagem em `bendito-delivary-app/src/pages/DiaPage.test.jsx`
 
 ### Implementação da História 1
 
@@ -81,9 +81,9 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 - [X] T024 [US1] Implementar `IDiaService.java` e `DiaService.java` em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/` com a criação idempotente do dia e sem recriar o dia na virada da meia-noite, dependente de T021 e T023
 - [X] T025 [US1] Implementar `IDiaValidation.java` e `DiaValidation.java` em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/`, dependente de T021
 - [X] T026 [US1] Implementar `DiaController.java` com o `GET /api/v1/dias/atual` em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/`, dependente de T024
-- [ ] T027 [US1] Implementar o serviço de API do dia em `bendito-delivary-app/src/services/diaService.js`
-- [ ] T028 [US1] Implementar a tela do dia com o estado vazio em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T027
-- [ ] T029 [US1] Integrar na tela do dia os formulários de venda e de saída já existentes, reaproveitando os componentes de HU-003 e HU-005, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T028 e das histórias de venda e de saída
+- [x] T027 [US1] Implementar o serviço de API do dia em `bendito-delivary-app/src/services/diaService.js`
+- [x] T028 [US1] Implementar a tela do dia com o estado vazio em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T027
+- [x] T029 [US1] Integrar na tela do dia os formulários de venda e de saída já existentes, reaproveitando os componentes de HU-003 e HU-005, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T028 e das histórias de venda e de saída
 
 **Checkpoint**: a História 1 está funcional e testável de forma independente, com os formulários de venda e de saída disponíveis por meio de HU-003 e HU-005 e com a persistência dos lançamentos coberta por teste de API e de tela.
 
@@ -97,15 +97,15 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 
 ### Testes da História 2 (obrigatórios)
 
-- [ ] T030 [P] [US2] Teste Playwright de computador do título e do horário de início para um dia iniciado hoje em `bendito-delivary-app/tests/e2e/dia-topo-hoje.spec.js`
-- [ ] T031 [P] [US2] Teste Playwright de computador do título com a data real para um dia iniciado em data anterior em `bendito-delivary-app/tests/e2e/dia-topo-data-anterior.spec.js`
-- [ ] T032 [P] [US2] Teste Playwright em largura de celular do título e do horário de início nos dois casos, dia iniciado hoje e dia iniciado em data anterior, em `bendito-delivary-app/tests/e2e/dia-topo-celular.spec.js`
+- [x] T030 [P] [US2] Teste Playwright de computador do título e do horário de início para um dia iniciado hoje em `bendito-delivary-app/tests/e2e/dia-topo-hoje.spec.js`
+- [x] T031 [P] [US2] Teste Playwright de computador do título com a data real para um dia iniciado em data anterior em `bendito-delivary-app/tests/e2e/dia-topo-data-anterior.spec.js`
+- [x] T032 [P] [US2] Teste Playwright em largura de celular do título e do horário de início nos dois casos, dia iniciado hoje e dia iniciado em data anterior, em `bendito-delivary-app/tests/e2e/dia-topo-celular.spec.js`
 - [ ] T033 [P] [US2] Teste Vitest do componente de topo da tela do dia em `bendito-delivary-app/src/pages/DiaPageTopo.test.jsx`
 
 ### Implementação da História 2
 
 - [X] T034 [P] [US2] Expor `dataInicio` e `horaInicio` no `DiaDTO` e no `DiaMapper`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/`
-- [ ] T035 [US2] Exibir no topo a data e o horário reais de início do dia em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T027 e T034
+- [x] T035 [US2] Exibir no topo a data e o horário reais de início do dia em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T027 e T034
 - [X] T036 [US2] Garantir que o horário de início não muda entre acessos, mantendo o valor gravado na criação em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaService.java`, dependente de T024
 
 **Checkpoint**: as Histórias 1 e 2 funcionam de forma independente, com cobertura de tela em computador e em largura de celular.
@@ -122,16 +122,16 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 
 - [X] T037 [P] [US3] Teste unitário do cálculo de `iniciadoEmDataAnterior` em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaServiceDiaAnteriorTest.java`
 - [X] T038 [P] [US3] Teste `IT` de ponta a ponta de API com um dia iniciado ontem verificando `iniciadoEmDataAnterior` em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaApiDiaAnteriorIT.java`
-- [ ] T039 [P] [US3] Teste Playwright de computador do aviso com a data de início e do lançamento não bloqueado em `bendito-delivary-app/tests/e2e/dia-aviso-dia-anterior.spec.js`
-- [ ] T040 [P] [US3] Teste Playwright em largura de celular do aviso com a data de início e do lançamento não bloqueado em `bendito-delivary-app/tests/e2e/dia-aviso-dia-anterior-celular.spec.js`
+- [x] T039 [P] [US3] Teste Playwright de computador do aviso com a data de início e do lançamento não bloqueado em `bendito-delivary-app/tests/e2e/dia-aviso-dia-anterior.spec.js`
+- [x] T040 [P] [US3] Teste Playwright em largura de celular do aviso com a data de início e do lançamento não bloqueado em `bendito-delivary-app/tests/e2e/dia-aviso-dia-anterior-celular.spec.js`
 - [ ] T041 [P] [US3] Teste Vitest do componente de aviso de dia anterior em `bendito-delivary-app/src/pages/DiaPageAviso.test.jsx`
 
 ### Implementação da História 3
 
 - [X] T042 [US3] Implementar o cálculo de `iniciadoEmDataAnterior` no `DiaService`, comparando `dataInicio` com a data local de hoje no fuso do restaurante, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/DiaService.java`, dependente de T024
 - [X] T043 [US3] Incluir `iniciadoEmDataAnterior` no `DiaDTO` e no `DiaMapper`, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/`
-- [ ] T044 [US3] Exibir o aviso com a data de início e o pedido de fechar o caixa em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T027
-- [ ] T045 [US3] Garantir que o aviso não desabilite nem bloqueie os formulários de venda e de saída em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T029 e T044
+- [x] T044 [US3] Exibir o aviso com a data de início e o pedido de fechar o caixa em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T027
+- [x] T045 [US3] Garantir que o aviso não desabilite nem bloqueie os formulários de venda e de saída em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T029 e T044
 
 **Checkpoint**: todas as histórias funcionam de forma independente, com cobertura de tela em computador e em largura de celular.
 
@@ -143,10 +143,10 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 
 - [ ] T046 Integrar a proteção da rota por sessão de administrador, com retorno `401` sem sessão, dependência externa da HU-013, executada por referência pela T039 da spec 013, com o filtro em `business/sessao/SessaoFiltro.java` e registrado em `config/SegurancaConfig.java` (o `core/` não pode depender do `business/`)
 - [ ] T047 [P] Executar a validação do [quickstart.md](./quickstart.md) de ponta a ponta
-- [ ] T048 [P] Revisar a redação da interface, sem emoji, sem travessão e sem código de história, em `bendito-delivary-app/src/`, conforme os Artigos III e IV
+- [x] T048 [P] Revisar a redação da interface, sem emoji, sem travessão e sem código de história, em `bendito-delivary-app/src/`, conforme os Artigos III e IV
 - [X] T049 [P] Atualizar `docs/RASTREABILIDADE.md` com a ligação entre a história e a implementação
-- [ ] T050 [P] Criar o `CHANGELOG.md` em `bendito-delivary-api/` e em `bendito-delivary-app/`, com a entrada da versão que entrega esta funcionalidade, conforme o Artigo X
-- [ ] T051 Revisar a cobertura de testes em `bendito-delivary-api/` e em `bendito-delivary-app/` e garantir que a esteira de testes passa antes do pedido de merge
+- [x] T050 [P] Criar o `CHANGELOG.md` em `bendito-delivary-api/` e em `bendito-delivary-app/`, com a entrada da versão que entrega esta funcionalidade, conforme o Artigo X
+- [x] T051 Revisar a cobertura de testes em `bendito-delivary-api/` e em `bendito-delivary-app/` e garantir que a esteira de testes passa antes do pedido de merge
 
 ---
 

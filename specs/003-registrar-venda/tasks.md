@@ -41,8 +41,8 @@ O módulo `lancamento` segue o padrão real do módulo `cardapio`: `LancamentoMo
 - [x] T010 [P] Garantir um `Clock` com o fuso do restaurante, vindo da variável `TZ`, reaproveitando o da HU-001 e da HU-002 quando existir, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/config/`
 - [x] T011 Criar `ILancamentoService` e `LancamentoService` com `registrarVenda(diaId, entrada)` em transação única, na ordem: validar os campos, chamar `DiaLancamentoGuard` para travar o dia e conferir que é o dia em andamento, gravar com o horário do `Clock` e origem `MANUAL`, e devolver o DTO. Ao montar o modelo, apara o valor antes de interpretá-lo como decimal, porque o contrato aceita espaços nas pontas. O `diaId`, `Long` no banco, chega como texto decimal e é interpretado pelo serviço, e um formato inválido ou inexistente vira `EntidadeNaoEncontradaException` com a mensagem `Dia não encontrado.`. O método é reaproveitável pela HU-015 por dentro do back-end, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/ILancamentoService.java` e `LancamentoService.java`, dependente de T005, T008, T009 e T010
 - [x] T012 Implementar `LancamentoController` com `POST /api/v1/dias/{diaId}/lancamentos`, resposta `201`, sem herdar do `GenericController` e sem rota de alteração nem de exclusão, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/LancamentoController.java`, dependente de T011
-- [ ] T013 [P] Criar as constantes de canais e de formas de pagamento, com código e nome mostrado, no front-end, em `bendito-delivary-app/src/constants/venda.js`
-- [ ] T014 [P] Implementar `lancamentoService.registrarVenda(diaId, dados)` no front-end, convertendo o valor digitado com vírgula para texto com ponto, em `bendito-delivary-app/src/services/lancamentoService.js`
+- [x] T013 [P] Criar as constantes de canais e de formas de pagamento, com código e nome mostrado, no front-end, em `bendito-delivary-app/src/constants/venda.js`
+- [x] T014 [P] Implementar `lancamentoService.registrarVenda(diaId, dados)` no front-end, convertendo o valor digitado com vírgula para texto com ponto, em `bendito-delivary-app/src/services/lancamentoService.js`
 
 **Checkpoint**: o back-end registra uma venda válida no dia em andamento e recusa o resto, e o front-end tem o serviço de API e as constantes prontos. Nenhuma tela nova ainda.
 
@@ -63,15 +63,15 @@ O módulo `lancamento` segue o padrão real do módulo `cardapio`: `LancamentoMo
 - [x] T017 [P] [US1] Teste de ponta a ponta de API da classificação, registrando uma venda com cada uma das seis formas de pagamento e conferindo que cada uma guarda o código informado e que `DINHEIRO` e as demais formam dois grupos disjuntos que cobrem todas as vendas, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoClassificacaoIT.java`
 - [x] T018 [P] [US1] Teste de ponta a ponta de API da persistência, conferindo que a venda continua no dia depois de reiniciar a aplicação sobre o mesmo banco, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoPersistenciaIT.java`
 - [x] T019 [P] [US1] Teste de ponta a ponta de API das restrições do banco, tentando inserir direto venda sem canal, sem forma de pagamento, com valor zero, com valor acima do limite, com código fora da lista e com descrição acima de 80 caracteres, e conferindo a recusa, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoRestricoesBancoIT.java`
-- [ ] T020 [P] [US1] Teste Vitest de `lancamentoService.registrarVenda`, incluindo a conversão do valor com vírgula para texto com ponto, em `bendito-delivary-app/tests/unit/lancamentoService.test.js`
-- [ ] T021 [P] [US1] Teste Playwright em computador do registro de uma venda, com a venda no topo da listagem e os totais atualizados, em `bendito-delivary-app/tests/e2e/venda-desktop.spec.js`
-- [ ] T022 [P] [US1] Teste Playwright em largura de celular do registro de uma venda, em `bendito-delivary-app/tests/e2e/venda-mobile.spec.js`
+- [x] T020 [P] [US1] Teste Vitest de `lancamentoService.registrarVenda`, incluindo a conversão do valor com vírgula para texto com ponto, em `bendito-delivary-app/tests/unit/lancamentoService.test.js`
+- [x] T021 [P] [US1] Teste Playwright em computador do registro de uma venda, com a venda no topo da listagem e os totais atualizados, em `bendito-delivary-app/tests/e2e/venda-desktop.spec.js`
+- [x] T022 [P] [US1] Teste Playwright em largura de celular do registro de uma venda, em `bendito-delivary-app/tests/e2e/venda-mobile.spec.js`
 
 ### Implementação da História 1
 
-- [ ] T023 [US1] Criar o formulário de venda com valor, canal, forma de pagamento e descrição, com campo de valor de teclado numérico e alvos de toque grandes, mostrando os nomes dos canais e das formas e enviando os códigos, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T013 e T014
-- [ ] T024 [US1] Ligar o formulário à tela do dia, enviando o `diaId` exibido, e depois do sucesso atualizar a listagem e os totais com os serviços da HU-007 e da HU-006, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T023
-- [ ] T025 [US1] Garantir que a venda em dinheiro e as demais formas apareçam nos totais certos do painel, conferindo com a HU-006, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T024
+- [x] T023 [US1] Criar o formulário de venda com valor, canal, forma de pagamento e descrição, com campo de valor de teclado numérico e alvos de toque grandes, mostrando os nomes dos canais e das formas e enviando os códigos, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T013 e T014
+- [x] T024 [US1] Ligar o formulário à tela do dia, enviando o `diaId` exibido, e depois do sucesso atualizar a listagem e os totais com os serviços da HU-007 e da HU-006, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T023
+- [x] T025 [US1] Garantir que a venda em dinheiro e as demais formas apareçam nos totais certos do painel, conferindo com a HU-006, em `bendito-delivary-app/src/pages/DiaPage.jsx`, dependente de T024
 
 **Checkpoint**: a História 1 está funcional e testável de forma independente. A venda é gravada, classificada e visível no dia.
 
@@ -92,15 +92,15 @@ O módulo `lancamento` segue o padrão real do módulo `cardapio`: `LancamentoMo
 - [x] T029 [P] [US2] Teste de regressão de ponta a ponta de API que registra uma venda, encerra o dia, tenta registrar de novo com o `diaId` antigo e confere `422` com a mensagem fixa de dia encerrado, que nada foi gravado no dia novo e que os valores do dia encerrado não mudaram, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoDiaEncerradoRegressaoIT.java`
 - [x] T030 [P] [US2] Teste de regressão da corrida entre o registro de uma venda e o encerramento, conferindo que a venda entra antes e conta nos valores do dia, ou é recusada, e nunca fica em dia encerrado, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoCorridaFechamentoIT.java`
 - [x] T031 [P] [US2] Teste de ponta a ponta de API do registro em dia iniciado em data anterior à de hoje, conferindo que a venda é aceita, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/lancamento/LancamentoDiaAnteriorIT.java`
-- [ ] T032 [P] [US2] Teste Vitest do formulário, conferindo que todos os campos faltando aparecem de uma vez, que a API não é chamada com formulário inválido, que o que foi digitado permanece depois de uma recusa e que a recusa por dia encerrado recarrega o dia atual e mantém o formulário, em `bendito-delivary-app/tests/unit/FormVenda.test.jsx`
-- [ ] T033 [P] [US2] Teste Playwright em computador dos campos faltando, do valor inválido e da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/venda-validacao-desktop.spec.js`
-- [ ] T034 [P] [US2] Teste Playwright em largura de celular dos campos faltando, do valor inválido e da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/venda-validacao-mobile.spec.js`
+- [x] T032 [P] [US2] Teste Vitest do formulário, conferindo que todos os campos faltando aparecem de uma vez, que a API não é chamada com formulário inválido, que o que foi digitado permanece depois de uma recusa e que a recusa por dia encerrado recarrega o dia atual e mantém o formulário, em `bendito-delivary-app/tests/unit/FormVenda.test.jsx`
+- [x] T033 [P] [US2] Teste Playwright em computador dos campos faltando, do valor inválido e da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/venda-validacao-desktop.spec.js`
+- [x] T034 [P] [US2] Teste Playwright em largura de celular dos campos faltando, do valor inválido e da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/venda-validacao-mobile.spec.js`
 
 ### Implementação da História 2
 
-- [ ] T035 [US2] Validar no formulário valor, canal e forma de pagamento antes de enviar, mostrando de uma vez a mensagem de cada campo que falta ou está inválido, com as mesmas mensagens do contrato, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T023
-- [ ] T036 [US2] Tratar o `400` no front-end, identificando o campo pelo texto entre colchetes, mostrando a mensagem junto dele e mantendo o que foi digitado, em `bendito-delivary-app/src/components/FormVenda.jsx` e `bendito-delivary-app/src/services/lancamentoService.js`, dependente de T035
-- [ ] T037 [US2] Tratar o `422` de dia encerrado e o `404` de dia não encontrado reconhecendo a mensagem fixa do contrato, mostrando a mensagem, recarregando o dia atual com `GET /api/v1/dias/atual`, passando a enviar o `diaId` novo e mantendo o formulário preenchido, em `bendito-delivary-app/src/pages/DiaPage.jsx` e `bendito-delivary-app/src/services/lancamentoService.js`, dependente de T024
+- [x] T035 [US2] Validar no formulário valor, canal e forma de pagamento antes de enviar, mostrando de uma vez a mensagem de cada campo que falta ou está inválido, com as mesmas mensagens do contrato, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T023
+- [x] T036 [US2] Tratar o `400` no front-end, identificando o campo pelo texto entre colchetes, mostrando a mensagem junto dele e mantendo o que foi digitado, em `bendito-delivary-app/src/components/FormVenda.jsx` e `bendito-delivary-app/src/services/lancamentoService.js`, dependente de T035
+- [x] T037 [US2] Tratar o `422` de dia encerrado e o `404` de dia não encontrado reconhecendo a mensagem fixa do contrato, mostrando a mensagem, recarregando o dia atual com `GET /api/v1/dias/atual`, passando a enviar o `diaId` novo e mantendo o formulário preenchido, em `bendito-delivary-app/src/pages/DiaPage.jsx` e `bendito-delivary-app/src/services/lancamentoService.js`, dependente de T024
 
 **Checkpoint**: as Histórias 1 e 2 funcionam de forma independente. Nenhum dado inválido entra no caixa e nenhuma venda cai em dia encerrado.
 
@@ -114,14 +114,14 @@ O módulo `lancamento` segue o padrão real do módulo `cardapio`: `LancamentoMo
 
 ### Testes da História 3 (obrigatórios)
 
-- [ ] T038 [P] [US3] Teste Vitest do formulário, conferindo que ele é limpo depois do sucesso, que o botão fica desabilitado durante o envio e que um segundo toque não chama a API de novo, em `bendito-delivary-app/tests/unit/FormVendaEnvio.test.jsx`
-- [ ] T039 [P] [US3] Teste Playwright em computador de duas vendas seguidas sem recarregar a página e do toque duplo na confirmação, em `bendito-delivary-app/tests/e2e/venda-sequencia-desktop.spec.js`
-- [ ] T040 [P] [US3] Teste Playwright em largura de celular de duas vendas seguidas sem recarregar a página e do toque duplo na confirmação, em `bendito-delivary-app/tests/e2e/venda-sequencia-mobile.spec.js`
+- [x] T038 [P] [US3] Teste Vitest do formulário, conferindo que ele é limpo depois do sucesso, que o botão fica desabilitado durante o envio e que um segundo toque não chama a API de novo, em `bendito-delivary-app/tests/unit/FormVendaEnvio.test.jsx`
+- [x] T039 [P] [US3] Teste Playwright em computador de duas vendas seguidas sem recarregar a página e do toque duplo na confirmação, em `bendito-delivary-app/tests/e2e/venda-sequencia-desktop.spec.js`
+- [x] T040 [P] [US3] Teste Playwright em largura de celular de duas vendas seguidas sem recarregar a página e do toque duplo na confirmação, em `bendito-delivary-app/tests/e2e/venda-sequencia-mobile.spec.js`
 
 ### Implementação da História 3
 
-- [ ] T041 [US3] Limpar o formulário e devolver o foco ao primeiro campo depois do sucesso, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T024
-- [ ] T042 [US3] Desabilitar a confirmação enquanto o envio está em andamento e ignorar novos toques, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T041
+- [x] T041 [US3] Limpar o formulário e devolver o foco ao primeiro campo depois do sucesso, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T024
+- [x] T042 [US3] Desabilitar a confirmação enquanto o envio está em andamento e ignorar novos toques, em `bendito-delivary-app/src/components/FormVenda.jsx`, dependente de T041
 
 **Checkpoint**: as três histórias funcionam de forma independente. O operador lança uma venda atrás da outra sem recarregar a tela.
 
@@ -132,11 +132,11 @@ O módulo `lancamento` segue o padrão real do módulo `cardapio`: `LancamentoMo
 **Meta**: fechar a entrega com a suíte completa, a documentação de versão e a validação do guia rápido.
 
 - [x] T043 [P] Registrar a funcionalidade no `CHANGELOG.md` do back-end, em `bendito-delivary-api/CHANGELOG.md`
-- [ ] T044 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
-- [ ] T045 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
+- [x] T044 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
+- [x] T045 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
 - [ ] T046 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
-- [ ] T047 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
-- [ ] T048 [P] Ao especificar a HU-004 e a HU-015, partir das extensões previstas no contrato desta história: valor recebido (obrigatório em dinheiro, pela HU-004) e venda com origem `PEDIDO` por dentro do back-end
+- [x] T047 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
+- [x] T048 [P] Ao especificar a HU-004 e a HU-015, partir das extensões previstas no contrato desta história: valor recebido (obrigatório em dinheiro, pela HU-004) e venda com origem `PEDIDO` por dentro do back-end
 
 ---
 
