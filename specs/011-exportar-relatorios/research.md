@@ -28,9 +28,9 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## Período inválido e dia em andamento
 
-- **Decisão**: período com data fora do formato `AAAA-MM-DD`, data inexistente ou inicial posterior à final responde `400` `PERIODO_INVALIDO`, por `FieldValidationException`, com `[periodo] Informe um período válido.` no `ErrorResponse`. Detalhe de dia em andamento responde `422` `DIA_EM_ANDAMENTO`, por `BusinessException`, com `Este dia ainda está em andamento e não pode ser exportado.` no `ApiResponse`. O `diaId` é conferido pelo `IdRotaFormato` da HU-007, a mesma regra do resumo da HU-006.
-- **Justificativa**: a tela nunca pede esses casos, então as recusas só protegem contra chamada direta e tela antiga. Os formatos seguem os padrões já usados (`DIA_ID_OBRIGATORIO` e `DIA_SEM_MOVIMENTACOES` da HU-002). Se a HU-009 ou a HU-010 definirem mensagens para os mesmos casos, valem as delas.
-- **Alternativas consideradas**: devolver arquivo vazio para período inválido, que esconderia o erro. Exportar o dia em andamento sem os campos do fechamento, que a HU não pede.
+- **Decisão**: o período da lista segue o filtro da HU-009, pelo mesmo `HistoricoValidation`: data fora do formato `AAAA-MM-DD` ou inexistente responde `400` `DATA_INICIAL_INVALIDA` ou `DATA_FINAL_INVALIDA`, por `FieldValidationException`, com `[dataInicial] Informe a data inicial no formato AAAA-MM-DD.` ou `[dataFinal] Informe a data final no formato AAAA-MM-DD.` no `ErrorResponse`; inicial posterior à final é aceita e não encontra dias, como no histórico. Detalhe de dia em andamento responde `422` `DIA_NAO_ENCERRADO`, por `BusinessException`, com `Este dia ainda não foi encerrado.` no `ApiResponse`, a recusa do detalhe da HU-010. O `diaId` é conferido pelo `IdRotaFormato` da HU-007, a mesma regra do resumo da HU-006.
+- **Justificativa**: a tela nunca pede esses casos, então as recusas só protegem contra chamada direta e tela antiga. Os formatos seguem os padrões já usados (`DIA_ID_OBRIGATORIO` e `DIA_SEM_MOVIMENTACOES` da HU-002). A HU-009 e a HU-010 definiram as mensagens para os mesmos casos, e valem as delas.
+- **Alternativas consideradas**: recusar o período invertido com mensagem própria, que divergiria do filtro do histórico que o arquivo reproduz. Exportar o dia em andamento sem os campos do fechamento, que a HU não pede.
 
 ## Download na tela
 

@@ -21,11 +21,11 @@ Uma por dia encerrado do período, lida pelo `ExportacaoDiaRepositoryImpl`.
 | `diferenca` | `Diferença` | fechamento (HU-008), contado menos esperado | moeda |
 | situação | `Situação` | sinal de `diferenca` | `Sobra`, `Falta` ou `Exato` |
 
-Os nomes dos campos do fechamento (`trocoInicial`, `valorEsperado`, `valorContado`, `diferenca`) e das colunas que os guardam seguem a spec 008. Se ela usar outros nomes, a consulta e o modelo seguem os dela. Quando um dia não tem os campos do fechamento (só possível antes da HU-008), as cinco células deles saem vazias.
+Os nomes dos campos do fechamento (`trocoInicial`, `valorEsperado`, `valorContado`, `diferenca`) e das colunas que os guardam seguem a spec 008, que os grava nas colunas `troco_inicial`, `valor_esperado`, `valor_contado` e `diferenca` (V9). Quando um dia não tem os campos do fechamento (só possível antes da HU-008), as cinco células deles saem vazias.
 
 Ordem: `data_inicio` decrescente, depois `hora_inicio` decrescente, depois `id` decrescente, a mesma do histórico da HU-009.
 
-Filtro: `data_inicio` entre `de` e `ate`, inclusive, cada ponta só quando informada.
+Filtro: `data_inicio` entre `dataInicial` e `dataFinal`, inclusive, cada ponta só quando informada.
 
 ## Linha de total da lista
 
@@ -45,7 +45,7 @@ Montado pelo `ExportacaoCsvMapper` a partir de leituras já especificadas, na me
 |---|---|
 | Dia: `dataInicio`, `horaInicio`, `estado`, `encerradoEm` | busca sem bloqueio da HU-002 |
 | Totais: entradas, despesas, sangrias, resultado | `IResumoDiaRepository` da HU-006, que exclui os estornados desde a HU-007 |
-| Fechamento: troco, esperado, contado, diferença | leitura do fechamento da HU-008 |
+| Fechamento: troco, esperado, contado, diferença | `IDetalheDiaRepository.buscarFechamento` da HU-010, sobre as colunas da HU-008 |
 | Movimentações | `ILancamentoRepository.listarPorDia(diaId)` da HU-007, na ordem dela (`registrado_em` e `id` decrescentes) |
 | Itens vendidos | leitura da relação da HU-018 |
 

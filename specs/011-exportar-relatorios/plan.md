@@ -35,15 +35,15 @@ Conferido contra `.specify/memory/constitution.md`.
 - [x] Sem escrita: as rotas só leem (Artigo XII)
 - [x] Impacto de versão avaliado: proposta de MINOR, rotas novas e aditivas. A decisão é do responsável (Artigo X)
 
-Observação sobre a base: o ramo parte da `dev`, com as specs 001 a 006. A spec 007 foi mesclada durante a escrita desta e os nomes dela foram alinhados; as specs 008 a 010 foram escritas em paralelo e ainda não estão mescladas. Esta história não cria migration; se precisar, o número reservado é V12. A implementação desta história vem depois da HU-007 à HU-010 implementadas, na ordem da numeração.
+Observação sobre a base: o ramo parte da `dev`, com as specs 001 a 006. As specs 007 a 010 já estão na `dev` e os nomes delas foram alinhados. Esta história não cria migration (a V8 é da HU-007 e a V9 da HU-008). A implementação desta história vem depois da HU-007 à HU-010 implementadas, na ordem da numeração.
 
-Observação sobre os nomes das specs irmãs: `registradoEm`, `estornadoEm`, `estornado_em`, `ILancamentoRepository.listarPorDia` e `IdRotaFormato` seguem a spec 007, já mesclada na `dev`. Os nomes dos campos e das colunas do fechamento (`trocoInicial`, `valorEsperado`, `valorContado`, `diferenca`), da leitura do fechamento (HU-008), das telas do histórico (`HistoricoPage.jsx`, HU-009) e do detalhe (`DetalheFechamento.jsx`, HU-010) e da leitura dos itens vendidos (HU-018) são provisórios: quando as specs irmãs os fixarem com outro nome, as tarefas usam o delas, sem mudar comportamento.
+Observação sobre os nomes das specs irmãs: `registradoEm`, `estornadoEm`, `estornado_em`, `ILancamentoRepository.listarPorDia` e `IdRotaFormato` seguem a spec 007, já mesclada na `dev`. Os campos e as colunas do fechamento (`trocoInicial`, `valorEsperado`, `valorContado`, `diferenca`; `troco_inicial`, `valor_esperado`, `valor_contado`, `diferenca`, V9) seguem a spec 008; a leitura do fechamento é o `IDetalheDiaRepository.buscarFechamento` da spec 010; o filtro do período é o `IHistoricoValidation` da spec 009, com `dataInicial` e `dataFinal`; as telas são a `HistoricoPage.jsx` (HU-009) e a `DetalheFechamento.jsx` (HU-010). Só o nome da leitura dos itens vendidos (HU-018) é provisório: quando a spec dela o fixar com outro nome, as tarefas usam o dela, sem mudar comportamento.
 
-Observação sobre a leitura: a lista sai de uma única instrução no `ExportacaoDiaRepositoryImpl`, que junta o dia encerrado, o fechamento e as somas condicionadas dos lançamentos com `estornado_em IS NULL`, as mesmas condições do `ResumoDiaRepositoryImpl` da HU-006. O detalhe reaproveita a busca sem bloqueio da HU-002, o `IResumoDiaRepository` da HU-006, o `ILancamentoRepository.listarPorDia` da HU-007, a leitura do fechamento da HU-008 e a da relação da HU-018. Tudo na transação somente de leitura `REPEATABLE_READ` aberta em `exportarLista` e em `exportarDetalhe`, os métodos de entrada chamados pelo controlador, nunca em método interno. A igualdade com o histórico e com o resumo é provada por `ExportacaoCoerenciaIT`.
+Observação sobre a leitura: a lista sai de uma única instrução no `ExportacaoDiaRepositoryImpl`, que junta o dia encerrado, o fechamento e as somas condicionadas dos lançamentos com `estornado_em IS NULL`, as mesmas condições do `ResumoDiaRepositoryImpl` da HU-006. O detalhe reaproveita a busca sem bloqueio da HU-002, o `IResumoDiaRepository` da HU-006, o `ILancamentoRepository.listarPorDia` da HU-007, o `IDetalheDiaRepository.buscarFechamento` da HU-010 (colunas da HU-008) e a leitura da relação da HU-018. Tudo na transação somente de leitura `REPEATABLE_READ` aberta em `exportarLista` e em `exportarDetalhe`, os métodos de entrada chamados pelo controlador, nunca em método interno. A igualdade com o histórico e com o resumo é provada por `ExportacaoCoerenciaIT`.
 
 Observação sobre o `diaId` e o roteamento: o `diaId` chega como `String` e é conferido pelo `IdRotaFormato` da HU-007, a regra do resumo da HU-006 (dígitos ASCII `[0-9]+`, `017` igual a `17`). `GET /api/v1/dias/encerrados/exportacao` é caminho literal e tem precedência sobre `/api/v1/dias/{diaId}/exportacao` no Spring; o teste confere que ele nunca responde `Dia não encontrado.`.
 
-Observação sobre as mensagens: duas mensagens fixas novas, `[periodo] Informe um período válido.` (400, `FieldValidationException`) e `Este dia ainda está em andamento e não pode ser exportado.` (422, `BusinessException`), em `ExportacaoMensagens`. O `core/` não muda.
+Observação sobre as mensagens: nenhuma mensagem fixa nova. A lista usa as recusas de data do `HistoricoValidation` da HU-009 (`[dataInicial] Informe a data inicial no formato AAAA-MM-DD.` e `[dataFinal] Informe a data final no formato AAAA-MM-DD.`, 400, `FieldValidationException`) e o detalhe usa a `DIA_NAO_ENCERRADO` da HU-010 (`Este dia ainda não foi encerrado.`, 422, `BusinessException`), como esta spec previa ao ceder às mensagens das specs irmãs. O `core/` não muda.
 
 Observação sobre o protótipo: `Historico.jsx`, `Detalhe.jsx` e `utils.js` (`csvHistorico`, `csvDetalhe`, `baixarCsv`, `imprimir`) já trazem os dois CSV com as mesmas colunas, nomes de arquivo, marca de ordem de bytes, separador e modos de impressão, e o `estilos.css` traz a folha `@media print`. Os testes `fechamento-e-historico.spec.js` (bloco `Exportação e impressão`) já cobrem o protótipo. Divergências, registradas e sem alteração do protótipo validado: o protótipo monta o CSV na tela, escreve `Total do período (1 dias)` com um único dia, não protege texto que começa com `=` e escreve o estorno como `dd/mm/aaaa, hh:mm`, e a produção como `dd/mm/aaaa às hh:mm`, o texto da listagem da spec 007. A primeira é decisão de arquitetura da produção; a segunda é divergência com o Artigo IV, levada ao responsável; as duas últimas são da produção e não mudam a tela.
 
@@ -76,18 +76,16 @@ bendito-delivary-api/
 ├── src/main/java/br/com/beneditofogao/business/dia/
 │   ├── ArquivoCsv.java
 │   ├── CsvFormatador.java
-│   ├── ExportacaoMensagens.java
 │   ├── LinhaExportacaoLista.java
 │   ├── IExportacaoDiaRepository.java
 │   ├── ExportacaoDiaRepositoryImpl.java
-│   ├── PeriodoExportacaoValidation.java
 │   ├── ExportacaoCsvMapper.java
 │   ├── IExportacaoDiaService.java
 │   ├── ExportacaoDiaService.java
 │   └── DiaController.java (alterado: as duas rotas de exportação)
 └── src/test/java/br/com/beneditofogao/business/dia/
     ├── CsvFormatadorTest.java
-    ├── PeriodoExportacaoValidationTest.java
+    ├── ExportacaoPeriodoTest.java
     ├── ExportacaoCsvMapperTest.java
     ├── ExportacaoDiaServiceTest.java
     ├── ExportacaoListaIT.java

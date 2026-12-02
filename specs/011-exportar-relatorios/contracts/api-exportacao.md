@@ -6,9 +6,9 @@ As rotas exigem sessão de administrador. Sem sessão válida, respondem `401`. 
 
 ## Exportar a lista de dias encerrados
 
-`GET /api/v1/dias/encerrados/exportacao?de=AAAA-MM-DD&ate=AAAA-MM-DD`
+`GET /api/v1/dias/encerrados/exportacao?dataInicial=AAAA-MM-DD&dataFinal=AAAA-MM-DD`
 
-`de` e `ate` são opcionais e comparados com a data de início do dia, inclusive nas duas pontas. Sem nenhum dos dois, o arquivo traz todo o histórico. O caminho literal `encerrados/exportacao` tem precedência sobre `{diaId}/exportacao`, então ele nunca é lido como o dia `encerrados`.
+`dataInicial` e `dataFinal` são opcionais, com a mesma regra do filtro do histórico da HU-009, e comparados com a data de início do dia, inclusive nas duas pontas. Sem nenhum dos dois, o arquivo traz todo o histórico. O caminho literal `encerrados/exportacao` tem precedência sobre `{diaId}/exportacao`, então ele nunca é lido como o dia `encerrados`.
 
 ### Resposta de sucesso
 
@@ -77,18 +77,20 @@ O bloco `Itens vendidos` e a linha vazia depois dele só existem quando a relaç
 | Código | Código de erro | Rota | Situação |
 |---|---|---|---|
 | `401` | `NAO_AUTENTICADO` | as duas | Sem sessão de administrador válida |
-| `400` | `PERIODO_INVALIDO` | lista | `de` ou `ate` fora do formato `AAAA-MM-DD`, data inexistente ou `de` posterior a `ate` |
+| `400` | `DATA_INICIAL_INVALIDA` | lista | `dataInicial` fora do formato `AAAA-MM-DD` ou inexistente |
+| `400` | `DATA_FINAL_INVALIDA` | lista | Mesma regra para `dataFinal`, conferida só depois de `dataInicial` |
 | `404` | `DIA_NAO_ENCONTRADO` | detalhe | `diaId` inexistente, que não é texto de dígitos ASCII ou fora do alcance de `Long` |
-| `422` | `DIA_EM_ANDAMENTO` | detalhe | O dia existe e ainda está em andamento |
+| `422` | `DIA_NAO_ENCERRADO` | detalhe | O dia existe e ainda está em andamento |
 | `500` | `ERRO_INTERNO` | as duas | Falha inesperada |
 
 | Código de erro | Exceção | Formato | Mensagem fixa |
 |---|---|---|---|
-| `PERIODO_INVALIDO` | `FieldValidationException` | `ErrorResponse`, texto em `message` | `[periodo] Informe um período válido.` |
+| `DATA_INICIAL_INVALIDA` | `FieldValidationException` | `ErrorResponse`, texto em `message` | `[dataInicial] Informe a data inicial no formato AAAA-MM-DD.` (constante da HU-009) |
+| `DATA_FINAL_INVALIDA` | `FieldValidationException` | `ErrorResponse`, texto em `message` | `[dataFinal] Informe a data final no formato AAAA-MM-DD.` (constante da HU-009) |
 | `DIA_NAO_ENCONTRADO` | `EntidadeNaoEncontradaException` | `ApiResponse` | `Dia não encontrado.` (constante da HU-002) |
-| `DIA_EM_ANDAMENTO` | `BusinessException` | `ApiResponse` | `Este dia ainda está em andamento e não pode ser exportado.` |
+| `DIA_NAO_ENCERRADO` | `BusinessException` | `ApiResponse` | `Este dia ainda não foi encerrado.` (constante da HU-010) |
 
-As respostas de erro são JSON, nunca CSV, e nenhum arquivo é devolvido. Os códigos da coluna `Código de erro` são os nomes usados nesta especificação e nos testes; o corpo não os leva, porque o `ApiResponse` não tem campo de código e o `core/` não muda. As duas mensagens novas são constantes únicas no back-end, em `ExportacaoMensagens`. Se a HU-009 ou a HU-010 já tiverem definido mensagens para os mesmos casos, valem as delas.
+As respostas de erro são JSON, nunca CSV, e nenhum arquivo é devolvido. Os códigos da coluna `Código de erro` são os nomes usados nesta especificação e nos testes; o corpo não os leva, porque o `ApiResponse` não tem campo de código e o `core/` não muda. Esta história não cria mensagem nova: as recusas de data são as do `HistoricoValidation` da HU-009 e a do dia em andamento é a do detalhe da HU-010. A data inicial posterior à final é aceita, como no histórico, e devolve só o cabeçalho e a linha de total zerada.
 
 ## Garantias
 
@@ -110,7 +112,7 @@ As respostas de erro são JSON, nunca CSV, e nenhum arquivo é devolvido. Os có
 
 ## Contrato do front-end
 
-- `exportacaoService.baixarCsvLista({ de, ate })` chama `GET /api/v1/dias/encerrados/exportacao`, mandando só as datas preenchidas, e `exportacaoService.baixarCsvDetalhe(diaId)` chama `GET /api/v1/dias/{diaId}/exportacao`. Cada um confere o status, lê o corpo como `Blob`, usa o nome de `Content-Disposition` (ou o nome fixo, se faltar), aciona o download e libera o endereço temporário. Em falha, rejeita com o status, sem baixar nada.
+- `exportacaoService.baixarCsvLista({ dataInicial, dataFinal })` chama `GET /api/v1/dias/encerrados/exportacao`, mandando só as datas preenchidas, e `exportacaoService.baixarCsvDetalhe(diaId)` chama `GET /api/v1/dias/{diaId}/exportacao`. Cada um confere o status, lê o corpo como `Blob`, usa o nome de `Content-Disposition` (ou o nome fixo, se faltar), aciona o download e libera o endereço temporário. Em falha, rejeita com o status, sem baixar nada.
 - O `BotaoExportarCsv` mostra `Exportar CSV`. No histórico, fica desabilitado quando o período não tem dias encerrados. Enquanto o pedido está em andamento, fica desabilitado, com `aria-busy="true"`, e ignora novos toques. Ao terminar, volta a ficar habilitado.
 - Em falha (`4xx`, `5xx` ou rede), a tela mostra `Não foi possível exportar o CSV.` com `role="alert"`, sem mover o foco, e não muda o histórico nem o detalhe. O aviso some no próximo pedido.
 - `Imprimir` chama `imprimir('lista')` no histórico e `imprimir('detalhe')` no detalhe. A função marca o `body` com `data-imprimir`, chama `window.print()` e remove a marca no evento `afterprint`. No histórico, `Imprimir` fica desabilitado quando o período não tem dias encerrados.

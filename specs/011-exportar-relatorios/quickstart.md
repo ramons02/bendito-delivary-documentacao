@@ -13,7 +13,7 @@ Guia para provar, de ponta a ponta, que os CSV trazem os números certos no form
 ## Cenário 1: lista do período filtrado
 
 1. Encerre três dias, com datas de início 10/03/2026, 11/03/2026 e 12/03/2026, sendo 10/03 e 11/03 os do exemplo do contrato.
-2. Chame `GET /api/v1/dias/encerrados/exportacao?de=2026-03-10&ate=2026-03-11`.
+2. Chame `GET /api/v1/dias/encerrados/exportacao?dataInicial=2026-03-10&dataFinal=2026-03-11`.
 3. Confira `200`, `Content-Type` `text/csv; charset=UTF-8`, `Content-Disposition` com `caixas-bendito-fogao.csv`, a marca de ordem de bytes, as linhas em `CRLF` e o cabeçalho de doze colunas acentuado.
 4. Confira duas linhas, 11/03 antes de 10/03, com os valores do exemplo do contrato, e a linha `Total do período (2 dias);;;;470,00;96,00;30,00;374,00;;;;`.
 5. Confira que nenhum dia, lançamento ou fechamento mudou, e que `POST`, `PUT`, `PATCH` e `DELETE` no mesmo caminho são recusados sem `2xx` e sem efeito.
@@ -22,26 +22,26 @@ Resultado esperado: só os dias do período, inclusive nas pontas, na ordem do h
 
 ## Cenário 2: todo o histórico e período de um dia
 
-1. Chame a rota sem `de` e sem `ate` e confira os três dias e `Total do período (3 dias)`.
-2. Chame com `de=2026-03-12&ate=2026-03-12` e confira uma linha e `Total do período (1 dia)`.
+1. Chame a rota sem `dataInicial` e sem `dataFinal` e confira os três dias e `Total do período (3 dias)`.
+2. Chame com `dataInicial=2026-03-12&dataFinal=2026-03-12` e confira uma linha e `Total do período (1 dia)`.
 3. Abra o arquivo numa planilha em português do Brasil e confira cada valor na sua coluna, os acentos e os valores reconhecidos como números.
 
 Resultado esperado: sem filtro vale todo o histórico, e o singular aparece com um único dia.
 
 ## Cenário 3: período sem dias
 
-1. Chame a rota com `de=2027-01-01&ate=2027-01-31` e confira só o cabeçalho e `Total do período (0 dias);;;;0,00;0,00;0,00;0,00;;;;`.
+1. Chame a rota com `dataInicial=2027-01-01&dataFinal=2027-01-31` e confira só o cabeçalho e `Total do período (0 dias);;;;0,00;0,00;0,00;0,00;;;;`.
 2. Na tela do histórico, filtre esse período e confira `Exportar CSV` indisponível.
 
 Resultado esperado: a tela não oferece arquivo sem dias, e o servidor responde de forma previsível.
 
 ## Cenário 4: período inválido e caminho literal
 
-1. Chame a rota com `de=2026-13-01`, `de=2026-02-30`, `de=01/03/2026` e `de=2026-03-12&ate=2026-03-10`.
-2. Confira `400` com `[periodo] Informe um período válido.` em JSON, sem arquivo.
+1. Chame a rota com `dataInicial=2026-13-01`, `dataInicial=2026-02-30` e `dataInicial=01/03/2026` e confira `400` com `[dataInicial] Informe a data inicial no formato AAAA-MM-DD.` em JSON, sem arquivo; repita com `dataFinal` e confira `[dataFinal] Informe a data final no formato AAAA-MM-DD.`.
+2. Chame com `dataInicial=2026-03-12&dataFinal=2026-03-10` e confira só o cabeçalho e `Total do período (0 dias)`, como o histórico da HU-009.
 3. Confira que `/api/v1/dias/encerrados/exportacao` nunca responde `Dia não encontrado.`.
 
-Resultado esperado: período inválido é recusado sem arquivo.
+Resultado esperado: data inválida é recusada sem arquivo, e o período invertido segue o histórico.
 
 ## Cenário 5: estornadas e coerência
 
@@ -80,7 +80,7 @@ Resultado esperado: nenhum texto do operador quebra colunas ou vira fórmula.
 
 ## Cenário 9: recusas do detalhe
 
-1. Chame com o `diaId` do dia em andamento e confira `422` com `Este dia ainda está em andamento e não pode ser exportado.`.
+1. Chame com o `diaId` do dia em andamento e confira `422` com `Este dia ainda não foi encerrado.`.
 2. Chame com `999999`, `abc`, `+17`, `-1`, `99999999999999999999` e confira `404` com `Dia não encontrado.`, em JSON.
 3. Chame com `017` para o dia `17` encerrado e confira o arquivo do dia `17`.
 
