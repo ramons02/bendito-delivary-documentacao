@@ -4,7 +4,7 @@ Fase 0 do plano. Não restou nenhuma dúvida técnica em aberto. As decisões ab
 
 ## 1. Sem rota, sem tabela, sem migration
 
-- **Decisão**: reaproveitar o resumo da HU-006, o histórico da HU-009 e o CSV da HU-011. A migration V17, reservada no lote para esta história, fica sem uso. **A confirmar** pelo responsável (está também nas Clarifications da spec).
+- **Decisão**: reaproveitar o resumo da HU-006, o histórico da HU-009 e o CSV da HU-011. **A confirmar** pelo responsável (está também nas Clarifications da spec).
 - **Justificativa**: os cinco critérios da HU-019 já são cumpridos por essas leituras, com as fórmulas do Artigo VIII. Uma rota própria de apuração repetiria a leitura do histórico, a `HistoricoValidation` e as mensagens de data, e poderia dar dois totais para o mesmo período.
 - **Alternativas consideradas**: rota `GET /api/v1/resultados?dataInicial&dataFinal`, descartada pela duplicação; tabela de totais por dia gravada no fechamento, descartada porque o dia encerrado não muda e o cálculo a cada leitura já é exato.
 

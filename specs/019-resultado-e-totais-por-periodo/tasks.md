@@ -17,7 +17,7 @@
 
 - Back-end: `bendito-delivary-api/`, pacote `br.com.beneditofogao`.
 - Front-end: `bendito-delivary-app/`.
-- Nenhuma classe de produção nova no back-end, nenhuma migration (a V17 reservada fica sem uso), nenhum texto de tela novo.
+- Nenhuma classe de produção nova no back-end, nenhuma migration, nenhum texto de tela novo.
 
 ---
 

@@ -5,13 +5,13 @@
 
 ## Resumo
 
-Esta história não cria cálculo, rota, tabela, migration, texto de tela nem mensagem. O resultado do dia e o destaque do negativo são da HU-006, os totais do período e o filtro da HU-009, a linha de total do CSV da HU-011, o estorno da HU-007. Esta entrega traz três coisas: (1) um teste de aceite de ponta a ponta de API que percorre os critérios da HU-019 com sangria, despesa por Conta/PIX, venda estornada e venda de pedido estornada (pedido cancelado), conferindo resumo do dia, histórico filtrado e CSV da lista; (2) a cor dos valores do cartão `TotaisPeriodo` da HU-009, como no protótipo validado, com teste Vitest; (3) o teste de tela em computador e em largura de celular do mesmo percurso, do painel ao CSV. A migration V17, reservada no lote para esta história, fica sem uso.
+Esta história não cria cálculo, rota, tabela, migration, texto de tela nem mensagem. O resultado do dia e o destaque do negativo são da HU-006, os totais do período e o filtro da HU-009, a linha de total do CSV da HU-011, o estorno da HU-007. Esta entrega traz três coisas: (1) um teste de aceite de ponta a ponta de API que percorre os critérios da HU-019 com sangria, despesa por Conta/PIX, venda estornada e venda de pedido estornada (pedido cancelado), conferindo resumo do dia, histórico filtrado e CSV da lista; (2) a cor dos valores do cartão `TotaisPeriodo` da HU-009, como no protótipo validado, com teste Vitest; (3) o teste de tela em computador e em largura de celular do mesmo percurso, do painel ao CSV.
 
 ## Contexto Técnico
 
 - **Linguagem e versão**: Java 25 no back-end, JavaScript com React 19 no front-end.
 - **Dependências principais**: Spring Boot 4.1 com `JdbcTemplate`; React com Vite. Nenhuma dependência nova.
-- **Armazenamento**: PostgreSQL. Nenhuma tabela, coluna ou migration nova; a V17 reservada não é usada.
+- **Armazenamento**: PostgreSQL. Nenhuma tabela, coluna ou migration nova.
 - **Testes**: Testcontainers com PostgreSQL real para o teste de aceite de API, Vitest para o cartão de totais, Playwright em computador e em largura de celular para o percurso.
 - **Plataforma alvo**: aplicação web responsiva, no balcão, em computador, tablet e celular.
 - **Tipo de projeto**: aplicação web com `bendito-delivary-api` e `bendito-delivary-app`.
