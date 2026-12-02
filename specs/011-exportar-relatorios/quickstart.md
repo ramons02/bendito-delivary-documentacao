@@ -48,6 +48,7 @@ Resultado esperado: data inválida é recusada sem arquivo, e o período inverti
 1. No dia 11/03, confira que a venda de R$ 20,00 em PIX estornada não entra em `Entradas` da linha dele.
 2. Para cada dia, compare entradas, despesas, sangrias e resultado com `GET /api/v1/dias/encerrados`, com `GET /api/v1/dias/{diaId}/resumo` e com a lista do histórico da HU-009, e o total com os totais do período da HU-009. Compare troco, esperado, contado e diferença de cada linha com o detalhe do dia na HU-010.
 3. Confira que nenhuma coluna traz o valor recebido nem o troco da venda em dinheiro.
+4. Dia sem os valores da conferência (só existe antes da HU-008, então é conferido pelos testes do `ExportacaoCsvMapper`, T010 e T023, com os campos nulos): troco, esperado, contado e diferença vazios e `Situação` `Sem conferência`, o texto da tela das HU-009 e HU-010, na linha da lista e no resumo do detalhe.
 
 Resultado esperado: os números do arquivo são os mesmos da tela e do resumo.
 

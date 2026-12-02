@@ -19,9 +19,9 @@ Uma por dia encerrado do período, lida pelo `ExportacaoDiaRepositoryImpl`.
 | `valorEsperado` | `Esperado em gaveta` | fechamento (HU-008) | moeda |
 | `valorContado` | `Contado em gaveta` | fechamento (HU-008) | moeda |
 | `diferenca` | `Diferença` | fechamento (HU-008), contado menos esperado | moeda |
-| situação | `Situação` | sinal de `diferenca` | `Sobra`, `Falta` ou `Exato` |
+| situação | `Situação` | sinal de `diferenca` | `Sobra`, `Falta` ou `Exato`; `Sem conferência` quando `diferenca` é nula |
 
-Os nomes dos campos do fechamento (`trocoInicial`, `valorEsperado`, `valorContado`, `diferenca`) e das colunas que os guardam seguem a spec 008, que os grava nas colunas `troco_inicial`, `valor_esperado`, `valor_contado` e `diferenca` (V9). Quando um dia não tem os campos do fechamento (só possível antes da HU-008), as cinco células deles saem vazias.
+Os nomes dos campos do fechamento (`trocoInicial`, `valorEsperado`, `valorContado`, `diferenca`) e das colunas que os guardam seguem a spec 008, que os grava nas colunas `troco_inicial`, `valor_esperado`, `valor_contado` e `diferenca` (V9). Quando um dia não tem os campos do fechamento (só possível antes da HU-008), as quatro células de valor deles saem vazias e a `Situação` sai `Sem conferência`, como na tela das HU-009 e HU-010.
 
 Ordem: `data_inicio` decrescente, depois `hora_inicio` decrescente, depois `id` decrescente, a mesma do histórico da HU-009.
 

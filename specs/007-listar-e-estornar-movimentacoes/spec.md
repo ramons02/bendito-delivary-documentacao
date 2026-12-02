@@ -19,13 +19,13 @@ O registro da venda pertence à HU-003, o troco à HU-004, a saída à HU-005, o
 
 ### Session 2026-12-01
 
-Decisões tomadas sem o responsável, no modo automático, pela opção recomendada. Todas estão "A confirmar" com o responsável e com o cliente.
+Decisões tomadas sem o responsável, no modo automático, pela opção recomendada. Todas foram confirmadas pelo responsável em 02/12/2026 e estão marcadas como decididas, com a alternativa descartada registrada.
 
 - Q: Como a listagem mostra o momento do estorno? → A: `Estornada em dd/mm/aaaa às hh:mm`, com data e hora, porque a HU-007 e o Artigo VIII dizem que a listagem mostra a data e a hora do estorno. Decidido (confirmado pelo responsável em 01/12/2026). Alternativa descartada: `Estornada às hh:mm`, só com a hora, como o protótipo mostrava antes; o protótipo foi alinhado por decisão do responsável em 01/12/2026 e passou a mostrar `Estornada em dd/mm/aaaa às hh:mm`.
-- Q: O estorno pede um motivo? → A: Não. O estorno registra só a data e a hora, como a HU pede, e a confirmação é um toque a mais na própria linha. A confirmar. Alternativa descartada: campo de motivo obrigatório na confirmação, que daria mais auditoria, mas que a HU e o protótipo não trazem e que atrasaria o balcão.
-- Q: Um estorno pode ser desfeito? → A: Não. O estorno é definitivo: a movimentação estornada não volta a somar, e o lançamento certo é registrado de novo como uma movimentação nova. A confirmar. Alternativa descartada: oferecer desfazer o estorno, que exigiria um segundo registro de auditoria e não está na HU.
-- Q: A listagem é paginada? → A: Não. A listagem traz todas as movimentações do dia de uma vez, porque um dia de um único caixa tem poucas dezenas de lançamentos. A confirmar. Alternativa descartada: paginar ou carregar mais ao rolar, que só se justifica com volume muito maior.
-- Q: O que acontece quando o estorno falha por rede ou por erro do servidor? → A: A tela avisa `Não foi possível estornar a movimentação.`, nada muda e a confirmação continua aberta, com `Confirmar estorno` habilitado de novo, para o operador tentar outra vez. A confirmar. Alternativa descartada: fechar a confirmação, o que obrigaria a reabri-la a cada tentativa.
+- Q: O estorno pede um motivo? → A: Não. O estorno registra só a data e a hora, como a HU pede, e a confirmação é um toque a mais na própria linha. Decidido (confirmado pelo responsável em 02/12/2026). Alternativa descartada: campo de motivo obrigatório na confirmação, que daria mais auditoria, mas que a HU e o protótipo não trazem e que atrasaria o balcão.
+- Q: Um estorno pode ser desfeito? → A: Não. O estorno é definitivo: a movimentação estornada não volta a somar, e o lançamento certo é registrado de novo como uma movimentação nova. Decidido (confirmado pelo responsável em 02/12/2026). Alternativa descartada: oferecer desfazer o estorno, que exigiria um segundo registro de auditoria e não está na HU.
+- Q: A listagem é paginada? → A: Não. A listagem traz todas as movimentações do dia de uma vez, porque um dia de um único caixa tem poucas dezenas de lançamentos. Decidido (confirmado pelo responsável em 02/12/2026). Alternativa descartada: paginar ou carregar mais ao rolar, que só se justifica com volume muito maior.
+- Q: O que acontece quando o estorno falha por rede ou por erro do servidor? → A: A tela avisa `Não foi possível estornar a movimentação.`, nada muda e a confirmação continua aberta, com `Confirmar estorno` habilitado de novo, para o operador tentar outra vez. Decidido (confirmado pelo responsável em 02/12/2026). Alternativa descartada: fechar a confirmação, o que obrigaria a reabri-la a cada tentativa.
 
 ## Cenários de Uso e Testes (obrigatório)
 

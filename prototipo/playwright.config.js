@@ -1,4 +1,12 @@
 import { defineConfig, devices } from '@playwright/test'
+import { loadEnv } from 'vite'
+
+// A credencial de demonstração vem de VITE_PROTOTIPO_SENHA (e, se houver, VITE_PROTOTIPO_USUARIO),
+// as mesmas variáveis que o protótipo lê. Vale o ambiente do terminal ou da esteira; na falta dele,
+// os arquivos .env.local ou .env do protótipo, como faz o Vite. O servidor do Vite herda o ambiente.
+for (const [nome, valor] of Object.entries(loadEnv('development', process.cwd(), 'VITE_PROTOTIPO_'))) {
+  if (process.env[nome] === undefined) process.env[nome] = valor
+}
 
 // Os testes montam datas no Node e o navegador as mostra no fuso de Belém. Sem fixar o fuso do
 // Node também, a esteira (em UTC) vê outra data perto da meia-noite e o teste do fechamento falha.

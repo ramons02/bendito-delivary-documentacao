@@ -32,5 +32,5 @@
 ## Observações
 
 - Especificação derivada da HU-016, da constituição (Artigos III, IV e VIII) e do protótipo validado (`CupomPedido.jsx` e a folha `@media print` de `estilos.css`), com os mesmos textos do cupom.
-- As decisões tomadas no modo automático estão nas Clarifications: as "A confirmar" vão ao responsável; a data e a hora completas e o preço unitário em toda linha estão decididos (confirmado pelo responsável em 01/12/2026), e o protótipo foi alinhado a eles.
+- As decisões tomadas no modo automático estão nas Clarifications: as que estavam em aberto foram confirmadas pelo responsável em 02/12/2026 ("Decidido"); a data e a hora completas e o preço unitário em toda linha estão decididos (confirmado pelo responsável em 01/12/2026), e o protótipo foi alinhado a eles.
 - O registro é da HU-015, o estorno da HU-007, a lista com o botão `Reimprimir` e o cancelamento da HU-017, a função e a folha de impressão da HU-011, a comanda das HU-020 e HU-022 e o WhatsApp da HU-021.

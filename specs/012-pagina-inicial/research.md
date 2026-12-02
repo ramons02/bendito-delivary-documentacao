@@ -1,6 +1,6 @@
 # Pesquisa e Decisões: Página inicial
 
-Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As marcadas "A confirmar" foram tomadas no modo automático e estão nas Clarifications da spec.
+Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As tomadas no modo automático foram confirmadas pelo responsável em 02/12/2026 e estão também nas Clarifications da spec.
 
 ## Como o sistema sabe se há sessão
 
@@ -10,13 +10,13 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## O que aparece durante a conferência
 
-- **Decisão**: tela de espera com a logo e `Carregando` (`role="status"`). A confirmar.
+- **Decisão**: tela de espera com a logo e `Carregando` (`role="status"`). Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: quem tem sessão nunca vê a página inicial (critério da HU), e quem não tem não vê dado do caixa.
 - **Alternativas consideradas**: mostrar a página inicial e trocar depois, que faz a página piscar para quem tem sessão.
 
 ## Falha e prazo da conferência
 
-- **Decisão**: rejeição, resposta inesperada ou mais de 10 segundos levam à página inicial, sem mensagem; resposta tardia é ignorada. O prazo fica em `PRAZO_CONFERENCIA_SESSAO_MS = 10000`, em `src/constants/paginaInicial.js`, e é aplicado por `conferirSessaoComPrazo` em `src/utils/telaDeEntrada.js`. A confirmar.
+- **Decisão**: rejeição, resposta inesperada ou mais de 10 segundos levam à página inicial, sem mensagem; resposta tardia é ignorada. O prazo fica em `PRAZO_CONFERENCIA_SESSAO_MS = 10000`, em `src/constants/paginaInicial.js`, e é aplicado por `conferirSessaoComPrazo` em `src/utils/telaDeEntrada.js`. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: a página inicial não tem dado financeiro, e o login da HU-013 trata a falha do servidor. A pessoa nunca fica parada numa tela sem saída.
 - **Alternativas consideradas**: tela de erro com `Tentar de novo`; esperar sem limite.
 

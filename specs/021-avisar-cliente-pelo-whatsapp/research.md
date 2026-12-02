@@ -29,13 +29,13 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 ## Grupo de opções da mensagem
 
 - **Decisão**: três `input type="radio"` nativos com o mesmo `name`, cada um com o rótulo visível da mensagem e aparência de pílula, dentro de um `fieldset` com a legenda `Mensagem para o cliente` visualmente oculta. O navegador dá o Tab pela opção escolhida e as setas.
-- **Justificativa**: Clarifications (A confirmar). Com rádios nativos, o teclado e o anúncio vêm prontos, e o Playwright encontra cada opção por `getByRole('radio', { name })`, como no protótipo.
+- **Justificativa**: Clarifications (Decidido, confirmado pelo responsável em 02/12/2026). Com rádios nativos, o teclado e o anúncio vêm prontos, e o Playwright encontra cada opção por `getByRole('radio', { name })`, como no protótipo.
 - **Alternativas consideradas**: botões com `role="radio"` do protótipo, sem setas.
 
 ## Quando a seção aparece e o foco inicial
 
 - **Decisão**: a `JanelaPedido` mostra a `AvisoWhatsApp` quando há pedido pronto e `cancelado` é falso, depois da área do cupom (ou do modelo escolhido, com a spec 020) e antes dos botões, com a classe `nao-imprimir`. Ganha a propriedade `focoInicial`, `padrao` (o da spec 016) ou `whatsapp`; com `whatsapp`, quando o pedido pronto aparece não cancelado, o foco vai para a opção escolhida (`Pedido recebido`); cancelado, para `Imprimir`. A `PedidosPage` passa `whatsapp` quando a janela é aberta pelo botão `WhatsApp` da linha.
-- **Justificativa**: Clarifications (A confirmar). Não muda o foco das aberturas pelo registro e por `Reimprimir`.
+- **Justificativa**: Clarifications (Decidido, confirmado pelo responsável em 02/12/2026). Não muda o foco das aberturas pelo registro e por `Reimprimir`.
 - **Alternativas consideradas**: rolar até a seção sem mover o foco, que não ajuda quem usa teclado.
 
 ## Tarefas condicionadas da spec 017

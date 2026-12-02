@@ -1,8 +1,14 @@
 import { useEffect, useState } from 'react'
 import { contagem } from '../utils.js'
 
-// Credencial fixa só para o protótipo. Na aplicação final a autenticação vem do back-end.
-export const ADMIN = { usuario: 'admin', senha: 'bendito2026' }
+// Credencial de demonstração só para o protótipo. Na aplicação final a autenticação vem do back-end.
+// A senha vem da variável de ambiente VITE_PROTOTIPO_SENHA e nunca é escrita no repositório.
+// Sem ela, nenhuma senha é aceita: o login recusa toda tentativa como credencial incorreta.
+// O usuário pode vir de VITE_PROTOTIPO_USUARIO; sem ela, vale `admin`.
+export const ADMIN = {
+  usuario: (import.meta.env.VITE_PROTOTIPO_USUARIO || 'admin').trim().toLowerCase(),
+  senha: import.meta.env.VITE_PROTOTIPO_SENHA || '',
+}
 
 const MAX_FALHAS = 5
 const BLOQUEIO_MS = 30 * 1000
@@ -95,7 +101,7 @@ export default function Login({ onEntrar, onVoltar }) {
       setErro('Informe o usuário e a senha.')
       return
     }
-    if (usuario.trim().toLowerCase() !== ADMIN.usuario || senha !== ADMIN.senha) {
+    if (!ADMIN.senha || usuario.trim().toLowerCase() !== ADMIN.usuario || senha !== ADMIN.senha) {
       const falhas = (bloqueio.ate && bloqueio.ate <= Date.now() ? 0 : bloqueio.falhas) + 1
       const novo = falhas >= MAX_FALHAS ? { falhas: 0, ate: Date.now() + BLOQUEIO_MS } : { falhas, ate: 0 }
       gravarBloqueio(novo)

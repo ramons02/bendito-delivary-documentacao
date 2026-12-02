@@ -1,17 +1,17 @@
 # Pesquisa: Cardápio para enviar ao cliente
 
-Fase 0 do plano. Não restou nenhuma dúvida técnica em aberto. As decisões marcadas "A confirmar" também estão nas Clarifications da spec.
+Fase 0 do plano. Não restou nenhuma dúvida técnica em aberto. As decisões tomadas no modo automático foram confirmadas pelo responsável em 02/12/2026 e também estão nas Clarifications da spec.
 
 ## 1. Origem dos itens da prévia
 
-- **Decisão**: a prévia usa a lista de itens que a `CardapioPage` da spec 014 já guarda no estado (`listar({ incluirInativos: true })`), filtrando os ativos na tela. Nenhuma leitura nova. **A confirmar.**
+- **Decisão**: a prévia usa a lista de itens que a `CardapioPage` da spec 014 já guarda no estado (`listar({ incluirInativos: true })`), filtrando os ativos na tela. Nenhuma leitura nova. **Decidido (confirmado pelo responsável em 02/12/2026).**
 - **Justificativa**: a lista da página já é atualizada sem nova leitura depois de cada cadastro, edição, inativação e reativação gravados (spec 014, FR-010, FR-015 e FR-017). Derivar a prévia do mesmo estado deixa os dois sempre iguais e cumpre os critérios da HU sem pedido ao servidor.
 - **Alternativas consideradas**: ler `GET /api/v1/itens-cardapio` sem parâmetro (só ativos), como a spec 014 previa, descartada por fazer duas leituras na mesma aba e exigir uma nova leitura depois de cada gravação para a prévia não ficar atrasada; uma rota que devolvesse o texto pronto, descartada porque o texto é apresentação e não regra do servidor.
 - **Efeito na spec 014**: as passagens que diziam que a HU-023 lê a relação de ativos (FR-024 e Assumptions da spec, contrato e modelo de dados) passam a dizer que ela usa a lista da aba. A rota não muda.
 
 ## 2. Seção durante o carregamento e a falha
 
-- **Decisão**: a `CardapioPage` só monta a seção quando a lista foi lida com sucesso; enquanto carrega (inclusive na nova leitura depois de `Item do cardápio não encontrado.`) e depois de uma falha, a seção não aparece. **A confirmar.**
+- **Decisão**: a `CardapioPage` só monta a seção quando a lista foi lida com sucesso; enquanto carrega (inclusive na nova leitura depois de `Item do cardápio não encontrado.`) e depois de uma falha, a seção não aparece. **Decidido (confirmado pelo responsável em 02/12/2026).**
 - **Justificativa**: a spec 014 já não mostra lista antiga durante a leitura nem na falha (FR-013). Uma prévia vazia nesse momento pareceria um cardápio sem itens e poderia ser enviada por engano.
 - **Alternativas consideradas**: mostrar a prévia só com o título, descartada pelo motivo acima; mostrar um aviso próprio na seção, descartada por acrescentar texto que o protótipo não tem.
 

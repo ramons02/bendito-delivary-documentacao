@@ -32,6 +32,6 @@
 ## Observações
 
 - Especificação derivada da HU-009 e da constituição do projeto, com foco na lista de dias encerrados, no filtro por período, nos atalhos e nos totais do período.
-- As decisões do modo automático estão na seção Clarifications, todas marcadas "A confirmar" e listadas no pedido de merge.
+- As decisões do modo automático estão na seção Clarifications, todas confirmadas pelo responsável em 02/12/2026 ("Decidido").
 - O histórico mínimo é da HU-002, a diferença do fechamento da HU-008, o estorno da HU-007, o detalhe da HU-010 e a exportação da HU-011.
 - A ação `Ver detalhes` depende da HU-010 e é entregue no pedido de merge dela.
