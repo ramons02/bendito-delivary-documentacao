@@ -31,7 +31,7 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 ## Cenário 4: registrar em PIX (História 2)
 
 1. Monte 2 `Marmita grande`, cliente `Maria`, `iFood`, `Cartão de Crédito`, e toque em `Registrar pedido`.
-2. Confira `Pedido 1 registrado.` e o formulário limpo.
+2. Confira `Pedido 1 registrado.` e o formulário limpo. Com a HU-016, confira a janela `Pedido 1` aberta e feche-a (spec 016).
 3. Vá à aba de vendas do dia: a primeira movimentação tem `Pedido 1, Maria`, `iFood · Cartão de Crédito` e `R$ 56,00`; `Total de entradas` e `Recebimentos digitais` subiram R$ 56,00.
 4. `API`: a resposta `201` traz `numero` 1, os itens com `precoUnitario` `"28.00"` e `subtotal` `"56.00"`, `total` `"56.00"`, `valorRecebido` e `troco` nulos; a venda `lancamentoId` tem `origem` `PEDIDO` e `descricao` `Pedido 1, Maria`.
 
@@ -91,7 +91,8 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 
 1. Registre pedidos para `Ana`, `Bia` e `Caio`: `Pedido 1 registrado.`, `Pedido 2 registrado.` e `Pedido 3 registrado.`.
 2. Feche o caixa, registre um pedido para `Duda`: `Pedido 1 registrado.`.
-3. `API`: um dia iniciado ontem e ainda em andamento continua a numeração dele.
+3. Com a HU-016, os números destes passos aparecem na janela `Pedido N`, fechada antes do registro seguinte (spec 016).
+4. `API`: um dia iniciado ontem e ainda em andamento continua a numeração dele.
 
 ## Cenário 14: duplo toque e limpar (História 4)
 

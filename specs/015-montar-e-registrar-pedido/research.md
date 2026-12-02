@@ -58,7 +58,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Depois do registro, antes da HU-016
 
-- **Decisão**: a tela limpa o formulário e a busca e mostra `Pedido N registrado.` em `role="status"`. A HU-016 acrescenta a pré-visualização do cupom no mesmo ponto, com o `PedidoDTO` da resposta.
+- **Decisão**: a tela limpa o formulário e a busca e mostra `Pedido N registrado.` em `role="status"`. A HU-016 acrescenta a pré-visualização do cupom no mesmo ponto, com o `PedidoDTO` da resposta, e retira o aviso (spec 016).
 - **Justificativa**: o atendente precisa do número para o cliente. A resposta já traz tudo o que o cupom usa, então a HU-016 não precisa de leitura nova para o pedido recém-registrado.
 - **Alternativas consideradas**: esperar a HU-016 para entregar a tela, o que prenderia esta história a outra sem necessidade.
 
