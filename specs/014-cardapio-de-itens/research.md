@@ -1,6 +1,6 @@
 # Pesquisa: Cardápio de itens
 
-Decisões de desenho tomadas a partir da HU-014, da constituição, do protótipo validado, das specs mescladas 001 a 011 e do código real do módulo `cardapio` em `bendito-delivary-api` (ramo `dev`). As decisões marcadas "A confirmar" estão também nas Clarifications da spec.
+Decisões de desenho tomadas a partir da HU-014, da constituição, do protótipo validado, das specs mescladas 001 a 011 e do código real do módulo `cardapio` em `bendito-delivary-api` (ramo `dev`). As decisões tomadas no modo automático foram confirmadas pelo responsável em 02/12/2026 e estão também nas Clarifications da spec.
 
 ## 1. Estender o módulo existente, sem recriar
 
@@ -8,7 +8,7 @@ Decisões de desenho tomadas a partir da HU-014, da constituição, do protótip
 - **Justificativa**: o módulo já cobre o cadastro, a alteração, a listagem e a situação, e é o molde que as specs 002 a 007 citam. Recriá-lo deixaria duas versões da mesma regra.
 - **Alternativas consideradas**: um módulo novo em `/api/v1/cardapio`, descartado por duplicar a tabela e as regras.
 
-## 2. Prefixo das rotas (A confirmar)
+## 2. Prefixo das rotas (Decidido, confirmado pelo responsável em 02/12/2026)
 
 - **Decisão**: `/api/v1/itens-cardapio`. O caminho `/api/itens-cardapio` deixa de existir.
 - **Justificativa**: a spec 002 (research, decisão do prefixo) fixou `/api/v1/dias` e deixou o ajuste do módulo `cardapio` para depois. O repositório do app está vazio, então ninguém usa o caminho antigo. O `CorsConfig` mapeia `/api/**` e cobre o caminho novo sem mudança.
@@ -20,19 +20,19 @@ Decisões de desenho tomadas a partir da HU-014, da constituição, do protótip
 - **Justificativa**: o `GenericController` recebe o `id` como `Long` (texto inválido vira erro de conversão e `500`, lição da HU-006), recebe `inativos` como `boolean` (mesmo problema, lição da HU-009) e expõe a troca de situação, que inverte o estado. Uma subclasse não consegue retirar as rotas herdadas, porque o Spring encontra as anotações do método da classe base. As specs 002, 003, 005, 006, 007 e 009 já fazem o mesmo nos controladores `DiaController` e `LancamentoController`. O `core/` não muda.
 - **Alternativas consideradas**: manter a herança e só acrescentar rotas, descartado porque deixaria a troca de situação e os `500` disponíveis.
 
-## 4. Inativar e reativar explícitos (A confirmar)
+## 4. Inativar e reativar explícitos (Decidido, confirmado pelo responsável em 02/12/2026)
 
 - **Decisão**: `PATCH /{id}/inativar` grava `ativo = false` e `PATCH /{id}/reativar` grava `ativo = true`, com `UPDATE ... SET ativo = ?`, e devolvem o item. Repetir a ação não é erro. Um novo método `definirAtivo(id, ativo)` no repositório; o `toggleStatus` do `AbstractRepository` continua no `core/`, sem uso por este módulo.
 - **Justificativa**: o resultado não depende do estado anterior, então uma tela desatualizada não inverte o item por engano.
 - **Alternativas consideradas**: `toggle-status`, descartado pelo motivo acima; uma rota única com corpo `{ "ativo": false }`, descartada por exigir mais uma validação de campo sem ganho.
 
-## 5. Erros de campo e mensagens (A confirmar)
+## 5. Erros de campo e mensagens (Decidido, confirmado pelo responsável em 02/12/2026)
 
 - **Decisão**: a validação lança `FieldValidationException` (`core/exceptions`), que o `GlobalExceptionHandler` devolve em `400` no formato `ErrorResponse`, com `[campo] mensagem`. As mensagens ficam na constante única `MensagensCardapio`. O nome repetido também é erro de campo, `[nome] Já existe um item com esse nome.`, tanto na conferência prévia quanto na violação do índice único.
 - **Justificativa**: é o formato das HU-003 e HU-005, e a tela identifica o campo pelo texto entre colchetes. As mensagens de nome vazio, preço maior que zero e nome repetido são as do protótipo.
 - **Alternativas consideradas**: `NegocioException` com `422`, como o módulo faz hoje, descartado porque não identifica o campo; usar o `executarComTratamentoDuplicidade` do `GenericService`, descartado porque devolve o texto genérico `Não foi possível salvar pois este registro já existe (Duplicidade detectada).` em `422`.
 
-## 6. Preço como texto, com teto e casas decimais (A confirmar)
+## 6. Preço como texto, com teto e casas decimais (Decidido, confirmado pelo responsável em 02/12/2026)
 
 - **Decisão**: o corpo traz `preco` como texto decimal, com a regra de formato do `valor` da HU-003: sinal de menos opcional, dígitos, ponto e dígitos opcionais, espaços das pontas removidos, sem notação científica e sem sinal de mais. Ordem das verificações do preço: formato, casas decimais, maior que zero, teto. A resposta devolve `preco` como texto com duas casas, como o `valor` da venda.
 - **Justificativa**: um texto no lugar de um número `BigDecimal` falharia na leitura do corpo e cairia no `500`. Com a mesma ordem da HU-003, `100000.00` recebe a mensagem do teto, `10.555` a das casas e `-5.00` a de maior que zero.
@@ -60,9 +60,9 @@ Decisões de desenho tomadas a partir da HU-014, da constituição, do protótip
 
 - **Decisão**: `V12__restringe_item_cardapio.sql` acrescenta `CHECK (preco <= 99999.99)` e `CHECK (nome = btrim(nome) AND nome <> '')` à tabela `item_cardapio`. Nenhuma coluna nova.
 - **Justificativa**: o banco garante o teto e o nome sem espaços nas pontas mesmo que um caminho futuro esqueça a validação, como a spec 008 faz com as restrições do fechamento. O `strip()` do serviço remove os espaços em branco das pontas, então o nome gravado sempre atende ao `btrim`.
-- **Alternativas consideradas**: sem migration, descartado porque a coluna `NUMERIC(10,2)` aceita até 99.999.999,99. A migration falha se houver linha que viole as restrições; nenhum ambiente tem cardápio de produção (o app ainda não existe), e o guia rápido confere a aplicação sobre uma base limpa.
+- **Alternativas consideradas**: sem migration, descartado porque a coluna `NUMERIC(10,2)` aceita até 99.999.999,99. A migration falha se houver linha que viole as restrições; nenhum ambiente tem cardápio de produção (o app ainda não existe), e o guia rápido confere a aplicação sobre uma base limpa. Decidido (confirmado pelo responsável em 02/12/2026): a V12 segue assim, sem corrigir dados. Alternativa descartada: a migration corrigir os dados (aparar o nome, limitar o preço) antes de criar as restrições, desnecessária sem cardápio em produção.
 
-## 11. Ordem da lista e onde ela é feita (A confirmar)
+## 11. Ordem da lista e onde ela é feita (Decidido, confirmado pelo responsável em 02/12/2026)
 
 - **Decisão**: o servidor devolve a relação por `id`, como o `AbstractRepository` já faz. A tela ordena: ativos primeiro e, em cada grupo, pelo nome com `Intl.Collator('pt-BR', { sensitivity: 'base' })`, empate pelo `id`.
 - **Justificativa**: a ordem alfabética do português depende da colação do banco, que não está fixada. O protótipo ordena na tela, com `localeCompare(..., 'pt-BR')`.

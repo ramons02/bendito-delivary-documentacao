@@ -32,4 +32,4 @@
 ## Notas
 
 - Os critérios de aceite da HU-023 estão nas Histórias 1 (critérios 1 e 2), 2 (critério 1) e 3 (critérios 1 e 3).
-- Decisões "A confirmar" nas Clarifications: origem da lista, seção oculta no carregamento e na falha, cópia disponível sem itens ativos.
+- Decisões confirmadas pelo responsável em 02/12/2026 nas Clarifications: origem da lista, seção oculta no carregamento e na falha, cópia disponível sem itens ativos.

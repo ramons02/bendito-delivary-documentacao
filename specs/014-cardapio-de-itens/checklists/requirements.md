@@ -33,5 +33,5 @@
 
 - Especificação derivada da HU-014, da constituição (Artigos II, VII e VIII) e do protótipo validado (`Cardapio.jsx`, `App.jsx` e o teste Playwright do cardápio), com os mesmos textos, mensagens e ordem da lista.
 - A seção "O que muda no módulo existente" cita rotas e códigos de resposta só para dizer o que muda em relação ao módulo `cardapio` que já existe na API, como pede o ponto de partida desta HU.
-- As decisões tomadas no modo automático estão nas Clarifications, todas "A confirmar".
+- As decisões tomadas no modo automático estão nas Clarifications, todas confirmadas pelo responsável em 02/12/2026 ("Decidido").
 - A montagem do pedido é da HU-015, o texto do cardápio para enviar é da HU-023 e o login é da HU-013.

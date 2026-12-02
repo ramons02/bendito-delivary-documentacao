@@ -4,13 +4,13 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico.
 
 ## Janela no lugar do aviso de registro
 
-- **Decisão**: no sucesso do registro (HU-015), a `PedidosPage` limpa o pedido e a busca e abre a `JanelaPedido` com o `PedidoDTO` da resposta `201`, sem nova leitura. O aviso `Pedido N registrado.` da spec 015 deixa de existir. A confirmar.
+- **Decisão**: no sucesso do registro (HU-015), a `PedidosPage` limpa o pedido e a busca e abre a `JanelaPedido` com o `PedidoDTO` da resposta `201`, sem nova leitura. O aviso `Pedido N registrado.` da spec 015 deixa de existir. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: o protótipo validado abre o cupom ao registrar e não mostra aviso. A resposta do registro já traz tudo o que o cupom usa (spec 015, pesquisa "Depois do registro"). O número fica no nome acessível da janela e no cupom.
 - **Alternativas consideradas**: manter o aviso atrás da janela, que acrescenta à tela um elemento que o protótipo não tem e repete a informação.
 
 ## Leitura de um pedido para a reimpressão
 
-- **Decisão**: rota nova `GET /api/v1/dias/{diaId}/pedidos/{pedidoId}`, no `PedidoController` da spec 015, com o `PedidoDTO` acrescido de `cancelado` e `canceladoEm`. A janela lê o pedido ao abrir pela reimpressão. A confirmar.
+- **Decisão**: rota nova `GET /api/v1/dias/{diaId}/pedidos/{pedidoId}`, no `PedidoController` da spec 015, com o `PedidoDTO` acrescido de `cancelado` e `canceladoEm`. A janela lê o pedido ao abrir pela reimpressão. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: o cupom precisa dos itens, dos valores da venda ligada e do estado atual. A janela não depende do formato da lista da HU-017 e mostra o estado atual mesmo quando o pedido foi cancelado em outra aba depois da última lista (decisão mantida na integração com a spec 017). O caminho é um sub-recurso do caminho de registro e não colide com a leitura da coleção da HU-017 (`GET /api/v1/dias/{diaId}/pedidos`).
 - **Alternativas consideradas**: `GET /api/v1/pedidos/{id}`, sem o dia, que foge do padrão das rotas do dia (`/dias/{diaId}/lancamentos/{lancamentoId}` da HU-007). Usar os dados da lista da HU-017, que prende o cupom ao formato dela.
 

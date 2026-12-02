@@ -33,5 +33,5 @@
 
 - Especificação derivada da HU-017, da constituição (Artigo VIII: cancelar é estornar a venda ligada) e do protótipo validado (`Pedidos.jsx` e `App.jsx`), com os mesmos textos de tela.
 - O cancelado é derivado do estorno da venda ligada (Visão geral, FR-004 e FR-011), o que mantém a lista de pedidos e o caixa sempre coerentes.
-- As decisões tomadas no modo automático estão nas Clarifications, todas "A confirmar".
+- As decisões tomadas no modo automático estão nas Clarifications, todas confirmadas pelo responsável em 02/12/2026 ("Decidido").
 - O registro é da HU-015, o estorno da HU-007, a janela do pedido da HU-016, as mensagens da HU-021, os itens vendidos da HU-018 e os pedidos de dias encerrados da HU-010.

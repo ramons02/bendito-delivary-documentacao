@@ -33,6 +33,6 @@
 
 - Especificação derivada da HU-010 e da constituição do projeto, com foco na leitura completa de um dia encerrado, somente leitura, aberta por cima do histórico.
 - Como nas specs anteriores, os requisitos citam a rota, os códigos de resposta e os papéis de acessibilidade, porque o projeto usa a spec como contrato entre o back-end e o front-end.
-- As decisões do modo automático estão em Clarifications; as marcadas "A confirmar" vão para o pedido de merge.
+- As decisões do modo automático estão em Clarifications; as que estavam em aberto foram confirmadas pelo responsável em 02/12/2026 ("Decidido").
 - A fronteira com a HU-009 é o botão `Ver detalhes` da linha; a exportação e a impressão do detalhe são da HU-011.
 - Pedidos e itens vendidos dependem da HU-015, da HU-017 e da HU-018, e entram, por referência, nos pedidos de merge da HU-018.

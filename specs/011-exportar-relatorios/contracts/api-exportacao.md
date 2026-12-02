@@ -28,6 +28,8 @@ Data;Início;Fechamento;Troco que estava na gaveta;Entradas;Despesas;Sangrias;Re
 Total do período (2 dias);;;;470,00;96,00;30,00;374,00;;;;
 ```
 
+Dia encerrado sem os valores da conferência (só possível antes da HU-008): as células de troco, esperado, contado e diferença saem vazias e a `Situação` sai `Sem conferência`, como na tela das HU-009 e HU-010, por exemplo `09/03/2026;08:00;20:30;;100,00;0,00;0,00;100,00;;;;Sem conferência`. O mesmo vale para as linhas do resumo do dia no detalhe (`Troco que estava na gaveta;`, `Esperado em gaveta;`, `Contado em gaveta;`, `Diferença;` e `Situação;Sem conferência`).
+
 Período sem dias encerrados: o cabeçalho e `Total do período (0 dias);;;;0,00;0,00;0,00;0,00;;;;`. A tela não pede esse caso, porque o botão fica indisponível.
 
 ## Exportar o detalhe de um dia

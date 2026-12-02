@@ -33,5 +33,5 @@
 
 - Especificação derivada da HU-011, da constituição e do protótipo validado (`Historico.jsx`, `Detalhe.jsx` e `utils.js`), com as mesmas colunas, nomes de arquivo e modos de impressão.
 - O FR-014 cita as leituras do histórico da HU-002 e do resumo da HU-006 só para fixar a igualdade dos valores, como a spec 006 faz.
-- As decisões tomadas no modo automático estão nas Clarifications, todas "A confirmar".
+- As decisões tomadas no modo automático estão nas Clarifications, todas confirmadas pelo responsável em 02/12/2026 ("Decidido").
 - O histórico é da HU-009, o detalhe da HU-010, o fechamento da HU-008, o estorno da HU-007 e a relação de itens vendidos da HU-018.

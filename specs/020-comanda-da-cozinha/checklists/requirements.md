@@ -33,5 +33,5 @@
 
 - Especificação derivada da HU-020, da constituição (Artigos II, III, IV e VIII) e do protótipo validado (`CupomPedido.jsx`, função `Comanda`, e a folha `@media print` de `estilos.css`), com os mesmos textos da comanda.
 - Os nomes de componentes citados nas Assumptions (`JanelaPedido`, `CupomPedido`, `PedidoDTO`) são das specs 015 e 016 e servem só para localizar a fronteira com elas.
-- As decisões tomadas no modo automático estão nas Clarifications: as "A confirmar" vão ao responsável; a data e a hora completas seguem a decisão do responsável de 01/12/2026, e o protótipo foi alinhado a ela.
+- As decisões tomadas no modo automático estão nas Clarifications: as que estavam em aberto foram confirmadas pelo responsável em 02/12/2026 ("Decidido"); a data e a hora completas seguem a decisão do responsável de 01/12/2026, e o protótipo foi alinhado a ela.
 - A janela, o cupom e a reimpressão são da HU-016, a lista com `Reimprimir` da HU-017, a função e a folha de impressão da HU-011, o WhatsApp da HU-021 e a comanda em texto da HU-022, que usa o conteúdo da comanda definido aqui.

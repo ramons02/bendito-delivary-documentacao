@@ -34,7 +34,7 @@ Conferido contra `.specify/memory/constitution.md`.
 - [x] Texto da interface sem emoji, sem travessão, sem código de história e com acentuação correta (Artigos III, IV e VII)
 - [x] Artefatos alinhados: o cardápio está no escopo do Artigo II e no protótipo; as divergências do protótipo estão registradas abaixo e não o alteram (Artigo IX)
 - [x] Migration versionada (V12) e revisada no pedido de merge (Artigo XII)
-- [x] Impacto de versão avaliado: proposta de MINOR. A mudança do caminho `/api/itens-cardapio` quebraria um cliente, mas nenhum existe; a decisão é do responsável (Artigo X)
+- [x] Impacto de versão avaliado: MINOR, decidido (confirmado pelo responsável em 02/12/2026). A mudança do caminho `/api/itens-cardapio` quebraria um cliente, mas nenhum existe (Artigo X). Alternativa descartada: MAJOR
 
 Observação sobre a base: o ramo parte da `dev`, com as specs 001 a 011. A implementação vem depois das HU-001 a HU-013, na ordem da numeração. Da HU-007 vem o `IdRotaFormato` (`business/dia`), reaproveitado para o `id` do item.
 

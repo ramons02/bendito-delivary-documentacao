@@ -1,22 +1,22 @@
 # Pesquisa e Decisões: Login do administrador
 
-Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As marcadas "A confirmar" foram tomadas no modo automático e estão nas Clarifications da spec. O Artigo VI deixa a forma de autenticação para o responsável: estas decisões são a recomendação e não emendam a constituição.
+Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As tomadas no modo automático foram confirmadas pelo responsável em 02/12/2026 e estão também nas Clarifications da spec. O Artigo VI deixa a forma de autenticação para o responsável: estas decisões eram a recomendação, foram confirmadas por ele em 02/12/2026 e não emendam a constituição.
 
 ## Forma da sessão
 
-- **Decisão**: sessão guardada no servidor, na tabela `sessao_admin`, identificada por um código aleatório de 32 bytes gerado com `SecureRandom` e codificado em Base64 para URL, sem preenchimento. O código viaja só no cookie `bf_sessao`, com `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/api` e `Max-Age` igual aos segundos que faltam para a sessão vencer. O servidor guarda só o resumo SHA-256 do código, em hexadecimal (`token_resumo`), e procura a sessão por ele. A confirmar.
+- **Decisão**: sessão guardada no servidor, na tabela `sessao_admin`, identificada por um código aleatório de 32 bytes gerado com `SecureRandom` e codificado em Base64 para URL, sem preenchimento. O código viaja só no cookie `bf_sessao`, com `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/api` e `Max-Age` igual aos segundos que faltam para a sessão vencer. O servidor guarda só o resumo SHA-256 do código, em hexadecimal (`token_resumo`), e procura a sessão por ele. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: o código da página não lê o cookie, então um texto malicioso exibido na tela não consegue levar a sessão. `Sair` encerra a sessão no servidor na hora, o que um token assinado não permite. O `Max-Age` faz o cookie sobreviver a fechar o navegador, como a HU pede. Guardar só o resumo impede que uma cópia do banco sirva para entrar.
 - **Alternativas consideradas**: token assinado (JWT) no armazenamento do navegador, legível pelo código da página e válido até vencer mesmo depois de `Sair`. Sessão HTTP em memória do servidor, perdida a cada reinício e sem sobreviver a mais de uma instância. Spring Security completo, descartado em "Biblioteca" abaixo.
 
 ## Biblioteca
 
-- **Decisão**: só o `spring-security-crypto`, com versão gerida pelo Spring Boot, para o `BCryptPasswordEncoder`. A conferência da sessão é um filtro próprio (`SessaoFiltro`, um `OncePerRequestFilter`) registrado na `SegurancaConfig`. A confirmar.
+- **Decisão**: só o `spring-security-crypto`, com versão gerida pelo Spring Boot, para o `BCryptPasswordEncoder`. A conferência da sessão é um filtro próprio (`SessaoFiltro`, um `OncePerRequestFilter`) registrado na `SegurancaConfig`. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: um único perfil, uma credencial e três rotas abertas não pedem o Spring Security inteiro, que traria a cadeia de filtros, a proteção contra falsificação de pedido por formulário e os cabeçalhos próprios dele, cada um com configuração e testes. O BCrypt é o resumo de senha recomendado e o `spring-security-crypto` não traz nada além dele.
 - **Alternativas consideradas**: `spring-boot-starter-security`, mais completo e mais pesado de configurar para este caso. Resumo SHA-256 da senha, rápido demais para resistir a tentativas em massa.
 
 ## Onde fica a credencial
 
-- **Decisão**: variáveis de ambiente `ADMIN_USUARIO` (não secreta) e `ADMIN_SENHA_HASH` (secreta, o resumo BCrypt da senha, começando por `$2a$`, `$2b$` ou `$2y$` e com 60 caracteres). A `CredencialAdministrador` lê as duas na subida e impede a API de iniciar quando faltam ou quando o resumo não tem esse formato. O usuário é guardado aparado e em minúsculas. O resumo é gerado fora do repositório, pelo responsável, com o comando do guia rápido. A confirmar.
+- **Decisão**: variáveis de ambiente `ADMIN_USUARIO` (não secreta) e `ADMIN_SENHA_HASH` (secreta, o resumo BCrypt da senha, começando por `$2a$`, `$2b$` ou `$2y$` e com 60 caracteres). A `CredencialAdministrador` lê as duas na subida e impede a API de iniciar quando faltam ou quando o resumo não tem esse formato. O usuário é guardado aparado e em minúsculas. O resumo é gerado fora do repositório, pelo responsável, com o comando do guia rápido. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: o Artigo XIII proíbe valor secreto em texto aberto em qualquer repositório, e o repositório de infra já prevê as variáveis de autenticação. Sem tabela de usuários, não há cadastro, como a HU pede.
 - **Alternativas consideradas**: tabela de usuários preenchida por migration, que gravaria o resumo da senha no repositório. Senha em texto na variável, comparada direto, que deixaria a senha legível em qualquer painel de configuração.
 
@@ -34,7 +34,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## Bloqueio de tentativas
 
-- **Decisão**: uma linha única na tabela `controle_login` (`id` 1) com `falhas_seguidas` e `bloqueado_ate`, lida com `SELECT ... FOR UPDATE` na transação de `SessaoService.entrar`, aberta nesse método de entrada. Ordem: conferir os campos (sem tocar no controle), travar o controle, recusar se `bloqueado_ate` for depois de agora, conferir a credencial, e então gravar `falhas_seguidas + 1` ou, na quinta, `falhas_seguidas = 0` e `bloqueado_ate = agora + 30 segundos`. No acerto, `falhas_seguidas = 0`. Ao fim do bloqueio, a contagem já está em zero. Global, para o sistema inteiro. A confirmar.
+- **Decisão**: uma linha única na tabela `controle_login` (`id` 1) com `falhas_seguidas` e `bloqueado_ate`, lida com `SELECT ... FOR UPDATE` na transação de `SessaoService.entrar`, aberta nesse método de entrada. Ordem: conferir os campos (sem tocar no controle), travar o controle, recusar se `bloqueado_ate` for depois de agora, conferir a credencial, e então gravar `falhas_seguidas + 1` ou, na quinta, `falhas_seguidas = 0` e `bloqueado_ate = agora + 30 segundos`. No acerto, `falhas_seguidas = 0`. Ao fim do bloqueio, a contagem já está em zero. Global, para o sistema inteiro. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: a trava da linha faz duas abas errando ao mesmo tempo contarem cada tentativa uma vez. Guardar no banco mantém o bloqueio depois de um reinício da API e com mais de uma instância. Zerar a contagem ao bloquear faz a primeira tentativa depois do bloqueio contar 1, como o protótipo.
 - **Alternativas consideradas**: contador em memória, perdido no reinício. Bloqueio por endereço de origem, que um atacante contorna trocando de rede. Bloqueio por usuário digitado, que revelaria qual usuário existe.
 
@@ -46,7 +46,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## Vencimento da sessão
 
-- **Decisão**: `expira_em = iniciada_em + 8 horas`, sem renovar com o uso. O filtro aceita a sessão quando `encerrada_em` é nulo e `expira_em` é depois de agora, pelo `Clock` injetado no fuso do restaurante, o mesmo das specs 001 e 002. As respostas de entrar e de confirmar levam `segundosRestantes`, e a tela agenda a ida à página inicial por esse número. A confirmar.
+- **Decisão**: `expira_em = iniciada_em + 8 horas`, sem renovar com o uso. O filtro aceita a sessão quando `encerrada_em` é nulo e `expira_em` é depois de agora, pelo `Clock` injetado no fuso do restaurante, o mesmo das specs 001 e 002. As respostas de entrar e de confirmar levam `segundosRestantes`, e a tela agenda a ida à página inicial por esse número. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: a HU fala em "até que passem 8 horas", como o protótipo. Contar pelo número do servidor evita o relógio do aparelho, como as specs anteriores fazem.
 - **Alternativas consideradas**: 8 horas sem uso, que deixaria a sessão aberta por dias num balcão movimentado.
 
@@ -58,7 +58,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## CORS e cookie
 
-- **Decisão**: o `CorsConfig` passa a liberar credenciais (`allowCredentials(true)`) para as origens de `CORS_ORIGENS`, que nunca pode ser `*`, e a expor `Retry-After`. A tela envia todo pedido com `credentials: 'include'`. A tela e a API ficam no mesmo site (mesmo domínio registrável), condição para o cookie `SameSite=Strict` seguir nos pedidos. A confirmar, depende da hospedagem (Artigo VI).
+- **Decisão**: o `CorsConfig` passa a liberar credenciais (`allowCredentials(true)`) para as origens de `CORS_ORIGENS`, que nunca pode ser `*`, e a expor `Retry-After`. A tela envia todo pedido com `credentials: 'include'`. A tela e a API ficam no mesmo site (mesmo domínio registrável), condição para o cookie `SameSite=Strict` seguir nos pedidos. Decidido (confirmado pelo responsável em 02/12/2026); a hospedagem escolhida precisa respeitar essa condição (Artigo VI).
 - **Justificativa**: sem `allowCredentials`, o navegador não envia o cookie para outra origem nem deixa a tela ler a resposta. O `SameSite=Strict` impede que uma página de outro site use a sessão.
 - **Alternativas consideradas**: `SameSite=None`, que permitiria hospedar tela e API em domínios diferentes, mas abriria a sessão a pedidos de terceiros e exigiria proteção extra contra falsificação de pedido.
 
@@ -70,19 +70,19 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## Encerramento e guarda das sessões
 
-- **Decisão**: `Sair` grava `encerrada_em` na sessão do cookie, se ela existir e estiver ativa, e devolve `204` com o cookie apagado (`Max-Age=0`) em qualquer caso. Entrar com um cookie de sessão ativa encerra essa sessão antes de abrir a nova. Nenhuma linha é apagada (Artigo XII). A limpeza das sessões antigas fica com o responsável. A confirmar.
+- **Decisão**: `Sair` grava `encerrada_em` na sessão do cookie, se ela existir e estiver ativa, e devolve `204` com o cookie apagado (`Max-Age=0`) em qualquer caso. Entrar com um cookie de sessão ativa encerra essa sessão antes de abrir a nova. Nenhuma linha é apagada (Artigo XII). A limpeza das sessões antigas fica com o responsável. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: a saída idempotente permite sair com a sessão vencida. Encerrar a sessão anterior do mesmo navegador evita deixar uma sessão válida sem cookie que a use.
 - **Alternativas consideradas**: apagar a linha ao sair, que é exclusão física sem decisão do responsável.
 
 ## Tela: confirmação de sessão e navegação
 
-- **Decisão**: a `App.jsx` começa no estado `confirmando`, com a tela de espera da HU-012 e sem tela do sistema nem página inicial, chama `sessaoService.confirmar()` (com o prazo de 10 segundos da HU-012) e vai para `sistema` com `200` ou para `inicio` com `401`, falha ou prazo vencido. Ela também chama de novo ao receber o evento `pageshow` com `persisted` verdadeiro (página restaurada da memória do navegador). O módulo `http.js` concentra os pedidos: envia `credentials: 'include'` e, ao receber `401` de qualquer rota que não seja `/api/v1/sessao`, chama o aviso de sessão perdida registrado pela `App.jsx`, que limpa os dados do caixa da memória e vai para `inicio`. A navegação entre página inicial, login e sistema é por estado, como no protótipo, sem rota de URL própria. A confirmar.
+- **Decisão**: a `App.jsx` começa no estado `confirmando`, com a tela de espera da HU-012 e sem tela do sistema nem página inicial, chama `sessaoService.confirmar()` (com o prazo de 10 segundos da HU-012) e vai para `sistema` com `200` ou para `inicio` com `401`, falha ou prazo vencido. Ela também chama de novo ao receber o evento `pageshow` com `persisted` verdadeiro (página restaurada da memória do navegador). O módulo `http.js` concentra os pedidos: envia `credentials: 'include'` e, ao receber `401` de qualquer rota que não seja `/api/v1/sessao`, chama o aviso de sessão perdida registrado pela `App.jsx`, que limpa os dados do caixa da memória e vai para `inicio`. A navegação entre página inicial, login e sistema é por estado, como no protótipo, sem rota de URL própria. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: confirmar antes de mostrar é o que impede o botão voltar de exibir o sistema depois de `Sair` (FR-011). Um único ponto de tratamento de `401` faz todas as telas das specs 001 a 011 obedecerem sem mudar cada uma.
 - **Alternativas consideradas**: guardar no navegador um indicador de sessão, como o protótipo, que o botão voltar e a memória do navegador não atualizam. Tratar o `401` em cada serviço, que repetiria o código em cada spec.
 
 ## Registro no log
 
-- **Decisão**: `SessaoService` registra com o `Logger` da classe, no nível `INFO`, `Entrada do administrador.`, `Saída do administrador.`, e no nível `WARN`, `Tentativa de acesso recusada.` e `Login bloqueado por S segundos.`, sem o usuário digitado, a senha ou o código da sessão. A confirmar.
+- **Decisão**: `SessaoService` registra com o `Logger` da classe, no nível `INFO`, `Entrada do administrador.`, `Saída do administrador.`, e no nível `WARN`, `Tentativa de acesso recusada.` e `Login bloqueado por S segundos.`, sem o usuário digitado, a senha ou o código da sessão. Decidido (confirmado pelo responsável em 02/12/2026).
 - **Justificativa**: dá ao responsável o sinal de tentativas de adivinhar a senha, sem gravar dado sensível.
 - **Alternativas consideradas**: tabela de auditoria de acessos, que cresce sem regra de limpeza.
 

@@ -181,6 +181,6 @@ Sem tarefa própria: a Preparação já cobre o que bloqueia as histórias. As H
 
 ## Estratégia de implementação
 
-- Antes de começar, o responsável confirma a forma de autenticação (Artigo VI) e os "A confirmar" das Clarifications.
+- A forma de autenticação (Artigo VI) e as decisões das Clarifications foram confirmadas pelo responsável em 02/12/2026. Antes de começar, o responsável cadastra os segredos `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA` no GitHub, no repositório `bendito-delivary-app`, para a esteira rodar o passo de preparação do Playwright (T013).
 - MVP: Preparação e Histórias 1 e 2, com as tarefas da spec 012, no primeiro pedido de merge, porque a proteção sem os ajustes quebraria a suíte das specs 001 a 011 e o login sem a proteção não protege nada.
 - Incremento: História 3 no segundo pedido de merge.

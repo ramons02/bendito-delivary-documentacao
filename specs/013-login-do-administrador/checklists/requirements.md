@@ -32,6 +32,6 @@
 ## Observações
 
 - Especificação derivada da HU-013, da constituição (Artigos VI, VII, VIII, XII e XIII) e do protótipo validado (`Login.jsx` e `App.jsx`), com os mesmos textos, o mesmo bloqueio e a mesma duração de sessão.
-- A forma de autenticação é decisão do responsável pelo Artigo VI: a recomendação está nas Clarifications, "A confirmar", sem emenda da constituição.
+- A forma de autenticação é decisão do responsável pelo Artigo VI: a recomendação está nas Clarifications e foi confirmada pelo responsável em 02/12/2026 ("Decidido"), sem emenda da constituição.
 - Os FR-010 e FR-016 citam `401`, cookie e cache só para fixar o comportamento de segurança que as specs 001 a 011 deixaram para esta história, como elas mesmas fazem.
 - A página inicial é da HU-012. As rotas do cardápio (HU-014) e dos pedidos (HU-015 em diante) ficam protegidas pela regra geral do FR-010.

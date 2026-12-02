@@ -33,4 +33,4 @@
 
 - Especificação derivada da HU-012, da constituição (Artigos II, III, IV e VII) e do protótipo validado (`Inicio.jsx`, `App.jsx` e as regras `ini-` de `estilos.css`), com os mesmos textos fixos, a mesma ordem de seções e a mesma reorganização em telas estreitas.
 - O FR-001 e o FR-014 citam a conferência da sessão e a tela de login da HU-013 só como dependência; a sessão é da HU-013.
-- As decisões tomadas no modo automático estão nas Clarifications; as três sem resposta do protótipo estão "A confirmar".
+- As decisões tomadas no modo automático estão nas Clarifications; as três sem resposta do protótipo foram confirmadas pelo responsável em 02/12/2026 ("Decidido").

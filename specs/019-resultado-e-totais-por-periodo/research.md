@@ -4,13 +4,13 @@ Fase 0 do plano. Não restou nenhuma dúvida técnica em aberto. As decisões ab
 
 ## 1. Sem rota, sem tabela, sem migration
 
-- **Decisão**: reaproveitar o resumo da HU-006, o histórico da HU-009 e o CSV da HU-011. **A confirmar** pelo responsável (está também nas Clarifications da spec).
+- **Decisão**: reaproveitar o resumo da HU-006, o histórico da HU-009 e o CSV da HU-011. **Decidido (confirmado pelo responsável em 02/12/2026)** (está também nas Clarifications da spec).
 - **Justificativa**: os cinco critérios da HU-019 já são cumpridos por essas leituras, com as fórmulas do Artigo VIII. Uma rota própria de apuração repetiria a leitura do histórico, a `HistoricoValidation` e as mensagens de data, e poderia dar dois totais para o mesmo período.
 - **Alternativas consideradas**: rota `GET /api/v1/resultados?dataInicial&dataFinal`, descartada pela duplicação; tabela de totais por dia gravada no fechamento, descartada porque o dia encerrado não muda e o cálculo a cada leitura já é exato.
 
 ## 2. Cor do cartão de totais
 
-- **Decisão**: o `TotaisPeriodo` da HU-009 aplica a cor de valor positivo a `Entradas`, a de valor negativo a `Despesas`, nenhuma a `Dias` e `Sangrias`, e a `Resultado` a cor de valor negativo quando o texto decimal recebido começa com `-` e a positiva nos demais casos, inclusive `"0.00"`. Sem texto de atenção no histórico. **A confirmar** a ausência do texto de atenção (Clarifications da spec).
+- **Decisão**: o `TotaisPeriodo` da HU-009 aplica a cor de valor positivo a `Entradas`, a de valor negativo a `Despesas`, nenhuma a `Dias` e `Sangrias`, e a `Resultado` a cor de valor negativo quando o texto decimal recebido começa com `-` e a positiva nos demais casos, inclusive `"0.00"`. Sem texto de atenção no histórico. **Decidido (confirmado pelo responsável em 02/12/2026)**: sem o texto de atenção (Clarifications da spec).
 - **Justificativa**: é o que o protótipo validado faz em `Historico.jsx` (classes `positivo` e `negativo` da `.resumo-grade`), e a spec 009 não define cor. O sinal do texto é a fonte, sem converter o valor para número, como a FR-022 da spec 009 pede para a formatação. O `BigDecimal` do servidor não produz `-0.00`.
 - **Alternativas consideradas**: texto `Atenção: o resultado do período está negativo.`, descartado por acrescentar elemento à tela validada; colorir também a coluna `Resultado do dia` da tabela, descartado porque o protótipo não colore.
 
