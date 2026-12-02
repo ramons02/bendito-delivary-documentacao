@@ -71,7 +71,7 @@
 ## Fase 4: Polimento
 
 - [ ] T014 Rodar as suítes Vitest e Playwright inteiras do app, inclusive as das specs 016, 017 e 021, e conferir por busca nos textos novos (`Copiar comanda em texto`, `Não foi possível copiar`, `COZINHA, PEDIDO`, `OBSERVAÇÃO:`) a ausência de emoji, travessão e código de história (Artigo IV), em `bendito-delivary-app/`, dependente de T009 a T013
-- [ ] T015 Alinhar o protótipo às divergências do plano, no pedido de merge de consolidação do lote 020 a 023 da documentação: `textoComanda` com a data e a hora `dd/mm/aaaa às hh:mm` (`dataEHora`); `BotaoCopiar` cancelando o prazo anterior a cada toque; `copiarTexto` com o campo temporário dentro da janela e o foco de volta ao botão; e o teste do bloco `Comanda em texto` conferindo a segunda linha `dd/mm/aaaa às hh:mm, iFood`, em `prototipo/src/utils.js`, `prototipo/src/componentes/BotaoCopiar.jsx` e `prototipo/tests/e2e/pedidos.spec.js`
+- [x] T015 Alinhar o protótipo às divergências do plano, no pedido de merge de consolidação do lote 020 a 023 da documentação: `textoComanda` com a data e a hora `dd/mm/aaaa às hh:mm` (`dataEHora`); `BotaoCopiar` cancelando o prazo anterior a cada toque; `copiarTexto` com o campo temporário dentro da janela e o foco de volta ao botão; e o teste do bloco `Comanda em texto` conferindo a segunda linha `dd/mm/aaaa às hh:mm, iFood`, em `prototipo/src/utils.js`, `prototipo/src/componentes/BotaoCopiar.jsx` e `prototipo/tests/e2e/pedidos.spec.js`
 
 ## Dependências e ordem
 

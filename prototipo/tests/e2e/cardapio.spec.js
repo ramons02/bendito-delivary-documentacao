@@ -137,6 +137,45 @@ test.describe('Cardápio para enviar', () => {
     expect(copiado).not.toContain('Prato antigo')
   })
 
+  test('o preço no texto do cardápio leva espaço comum depois de R$', async ({ page }) => {
+    await abrirSistema(page, dadosBase(), { aba: 'Cardápio' })
+    await expect(previa(page)).toContainText('Marmita grande: R$ 28,00')
+    await page.getByRole('button', { name: 'Copiar cardápio' }).click()
+    await expect(page.getByRole('button', { name: 'Copiado' })).toBeVisible()
+    const copiado = await page.evaluate(() => navigator.clipboard.readText())
+    expect(copiado).toContain('Marmita grande: R$ 28,00')
+    expect(copiado).not.toContain('\u00a0')
+  })
+
+  test('sem itens ativos o texto é só o título e o link não abre nada nem entra na tabulação', async ({ page }) => {
+    await abrirSistema(page, dadosBase({ cardapio: [{ id: 'x', nome: 'Velho', preco: 5, ativo: false }] }), { aba: 'Cardápio' })
+    await expect(previa(page)).toHaveText('Cardápio do Bendito Fogão')
+    const link = page.getByRole('link', { name: 'Abrir no WhatsApp' })
+    await expect(link).not.toHaveAttribute('href')
+    await expect(link).toHaveAttribute('aria-disabled', 'true')
+    await expect(link).toHaveClass(/desativado/)
+    let abas = 0
+    page.on('popup', () => { abas += 1 })
+    const endereco = page.url()
+    await link.dispatchEvent('click')
+    await page.waitForTimeout(300)
+    expect(abas).toBe(0)
+    expect(page.url()).toBe(endereco)
+    // Percorre a página pela tecla Tab até o botão de copiar: o link nunca recebe o foco.
+    const focados = []
+    for (let i = 0; i < 80; i++) {
+      await page.keyboard.press('Tab')
+      const atual = await page.evaluate(() => document.activeElement?.textContent?.trim() || '')
+      focados.push(atual)
+      if (atual === 'Copiar cardápio') break
+    }
+    expect(focados).toContain('Copiar cardápio')
+    expect(focados).not.toContain('Abrir no WhatsApp')
+    await page.getByRole('button', { name: 'Copiar cardápio' }).click()
+    const copiado = await page.evaluate(() => navigator.clipboard.readText())
+    expect(copiado).toBe('Cardápio do Bendito Fogão')
+  })
+
   test('sem itens ativos o link do WhatsApp fica desativado', async ({ page }) => {
     await abrirSistema(page, dadosBase({ cardapio: [{ id: 'x', nome: 'Velho', preco: 5, ativo: false }] }), { aba: 'Cardápio' })
     await expect(page.getByRole('link', { name: 'Abrir no WhatsApp' })).toHaveAttribute('aria-disabled', 'true')
