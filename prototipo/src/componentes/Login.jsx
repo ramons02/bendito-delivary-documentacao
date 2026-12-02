@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react'
 import { contagem } from '../utils.js'
+import { USUARIO_DEMONSTRACAO, SENHA_DEMONSTRACAO } from '../credencialDemonstracao.js'
 
 // Credencial de demonstração só para o protótipo. Na aplicação final a autenticação vem do back-end.
-// A senha vem da variável de ambiente VITE_PROTOTIPO_SENHA e nunca é escrita no repositório.
-// Sem ela, nenhuma senha é aceita: o login recusa toda tentativa como credencial incorreta.
-// O usuário pode vir de VITE_PROTOTIPO_USUARIO; sem ela, vale `admin`.
 export const ADMIN = {
-  usuario: (import.meta.env.VITE_PROTOTIPO_USUARIO || 'admin').trim().toLowerCase(),
-  senha: import.meta.env.VITE_PROTOTIPO_SENHA || '',
+  usuario: (import.meta.env.VITE_PROTOTIPO_USUARIO || USUARIO_DEMONSTRACAO).trim().toLowerCase(),
+  senha: import.meta.env.VITE_PROTOTIPO_SENHA || SENHA_DEMONSTRACAO,
 }
 
 const MAX_FALHAS = 5
