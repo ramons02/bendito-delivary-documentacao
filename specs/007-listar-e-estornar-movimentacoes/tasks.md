@@ -119,10 +119,10 @@ Nenhum módulo novo: a listagem e o estorno entram em `business/lancamento`, e a
 - [x] T042 [P] Registrar a funcionalidade no `CHANGELOG.md` do back-end, em `bendito-delivary-api/CHANGELOG.md`
 - [x] T043 [P] Registrar a funcionalidade no `CHANGELOG.md` do front-end, em `bendito-delivary-app/CHANGELOG.md`
 - [x] T044 Rodar a suíte completa dos dois repositórios: unitários, regressão, ponta a ponta de API, Vitest e Playwright nas duas larguras
-- [ ] T045 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
+- [x] T045 Executar os cenários do [quickstart.md](./quickstart.md) e registrar o resultado
 - [x] T046 [P] Conferir que nenhum texto de interface tem emoji, travessão ou código de história, conforme os Artigos III, IV e VII
 - [x] T047 [P] Conferir que os testes Playwright do protótipo `prototipo/tests/e2e/caixa-do-dia.spec.js`, `pedidos.spec.js`, `fechamento-e-historico.spec.js` e `redacao.spec.js` continuam passando, inclusive o teste da ordem da listagem acrescentado por esta especificação, no repositório de documentação
-- [ ] T048 [P] Ao especificar a HU-008, a HU-010, a HU-011, a HU-015 e a HU-017, partir do contrato desta história: a HU-008 usa o resumo que já exclui os estornados; a HU-010 pede a listagem do dia encerrado e mostra a data e a hora do estorno sem oferecer estorno; a HU-011 exporta `estornadoEm`; a HU-015 lança a venda com origem `PEDIDO`, que aparece na listagem; e a HU-017 deriva o cancelado do `estornado_em` da venda ligada e cancela chamando `LancamentoService.estornar`, sem estendê-lo; a listagem e o resumo são pedidos de novo ao voltar à aba de vendas do dia (spec 017)
+- [x] T048 [P] Ao especificar a HU-008, a HU-010, a HU-011, a HU-015 e a HU-017, partir do contrato desta história: a HU-008 usa o resumo que já exclui os estornados; a HU-010 pede a listagem do dia encerrado e mostra a data e a hora do estorno sem oferecer estorno; a HU-011 exporta `estornadoEm`; a HU-015 lança a venda com origem `PEDIDO`, que aparece na listagem; e a HU-017 deriva o cancelado do `estornado_em` da venda ligada e cancela chamando `LancamentoService.estornar`, sem estendê-lo; a listagem e o resumo são pedidos de novo ao voltar à aba de vendas do dia (spec 017). Conferido em 02/12/2026: as specs 008, 010, 011, 015 e 017 já partem deste contrato.
 
 ---
 
