@@ -1,16 +1,16 @@
 # Modelo de Dados: Copiar a comanda em texto
 
-Esta história não cria tabela, coluna nem migration, e não grava nada. A migration V20 reservada fica sem uso.
+Esta história não cria tabela, coluna nem migration, e não grava nada.
 
 ## Entrada: o pedido da janela
 
-O `PedidoDTO` da spec 015, com os campos da spec 016, que a `JanelaPedido` já tem (resposta do registro ou leitura de um pedido). Campos usados:
+O `PedidoDTO` da spec 015, com os campos da spec 016, que a `JanelaPedido` já tem (resposta do registro ou leitura de um pedido), passado por `montarComanda(pedido)` da spec 020. Campos usados:
 
 | Campo | Uso no texto |
 |---|---|
 | `numero` | `COZINHA, PEDIDO <numero>` |
-| `registradoEm` | Data e hora `dd/mm/aaaa às hh:mm`, por `dataHoraCupom` (spec 016), sem fuso do aparelho |
-| `canal` | Nome mostrado do canal, por `nomeCanal` (spec 016) |
+| `registradoEm` | Data e hora `dd/mm/aaaa às hh:mm`, o `dataHora` de `montarComanda` (por `dataHoraCupom` da spec 016), sem fuso do aparelho |
+| `canal` | Nome mostrado do canal, o `canal` de `montarComanda` (por `nomeCanal` da spec 016) |
 | `cliente` | `Cliente: <cliente>` |
 | `itens[].quantidade`, `itens[].nome` | `<quantidade> x <nome>`, na ordem de `itens`, nome gravado no pedido |
 | `observacao` | `OBSERVAÇÃO: <observacao>`, só quando não é nula nem vazia |

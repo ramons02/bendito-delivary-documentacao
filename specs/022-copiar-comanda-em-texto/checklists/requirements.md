@@ -34,4 +34,4 @@
 - Especificação derivada da HU-022, da constituição (Artigos II, IV e VIII) e do protótipo validado (`AvisoWhatsApp.jsx`, `BotaoCopiar.jsx`, `textoComanda` e `copiarTexto`), com os mesmos textos de botão.
 - Os nomes de componentes citados nas Assumptions servem só à rastreabilidade com o protótipo e com as specs vizinhas, como nas specs 016 e 017.
 - As decisões tomadas no modo automático estão nas Clarifications: as "A confirmar" vão ao responsável.
-- Dependências: spec 016 (janela, mesclada), HU-020 (conteúdo da comanda) e HU-021 (seção `WhatsApp` e componente de cópia), estas duas escritas em paralelo.
+- Dependências: spec 016 (janela), spec 020 (`montarComanda`, conteúdo da comanda) e spec 021 (seção `WhatsApp` e componente de cópia, dona única).

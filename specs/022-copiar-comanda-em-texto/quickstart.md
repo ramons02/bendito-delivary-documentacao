@@ -4,7 +4,7 @@ Roteiro para conferir a funcionalidade de ponta a ponta. Os testes automáticos 
 
 ## Preparação
 
-- API e app com as specs 001 a 017 e 021 implementadas e sessão de administrador (HU-013).
+- API e app com as specs 001 a 017, 020 e 021 implementadas e sessão de administrador (HU-013).
 - Cardápio com `Marmita grande` a R$ 28,00 e `Suco natural` a R$ 8,00, ativos.
 - Um dia em andamento sem pedidos.
 - Navegador com permissão de área de transferência (os testes Playwright a concedem no próprio arquivo).

@@ -4,10 +4,10 @@ Esta história não tem contrato de API: não cria rota e não chama nenhuma. O 
 
 ## `textoComanda(pedido)` em `src/utils/comandaTexto.js`
 
-Função pura. Recebe o `PedidoDTO` (spec 016) e devolve o texto, com as linhas separadas por `\n`, nesta ordem:
+Função pura. Recebe o `PedidoDTO` (spec 016), chama `montarComanda(pedido)` de `src/utils/comanda.js` (spec 020) e devolve o texto formatado a partir do resultado, com as linhas separadas por `\n`, nesta ordem:
 
 1. `COZINHA, PEDIDO <numero>`
-2. `<dataHoraCupom(registradoEm)>, <nomeCanal(canal)>`, por exemplo `01/12/2026 às 12:35, WhatsApp/Balcão`
+2. `<dataHora>, <canal>` da comanda (por `dataHoraCupom` e `nomeCanal` dentro de `montarComanda`), por exemplo `01/12/2026 às 12:35, WhatsApp/Balcão`
 3. `Cliente: <cliente>`
 4. linha vazia
 5. uma linha por item, na ordem de `itens`: `<quantidade> x <nome>`
@@ -15,17 +15,21 @@ Função pura. Recebe o `PedidoDTO` (spec 016) e devolve o texto, com as linhas 
 
 Sem espaço no fim de linha, sem `\n` no fim. Nunca traz `R$`, `total`, `formaPagamento`, `valorRecebido`, `troco`, `telefone` nem o lema. O mesmo pedido dá sempre o mesmo texto, em qualquer fuso do aparelho.
 
-## `copiarTexto(texto, recipiente)` em `src/utils/copiar.js` (da spec 021, nome provisório)
+## `copiarTexto(texto, recipiente)` em `src/utils/copiar.js` (da spec 021, sem mudança)
+
+Resumo do contrato da spec 021, dona única.
 
 Devolve uma promessa de booleano.
 
 1. Se `navigator.clipboard?.writeText` existe, chama-o; se a promessa cumpre, devolve `true`.
 2. Se não existe, ou se a promessa é recusada ou lança, usa o modo alternativo: `textarea` `readonly`, fora da vista, dentro de `recipiente` (o elemento da janela; sem ele, `document.body`), com o texto; `select()` e `setSelectionRange(0, texto.length)`; `document.execCommand('copy')`; remove o campo; devolve o foco ao elemento que o tinha antes. Devolve o resultado de `execCommand` como booleano, e `false` se ele lançar.
 
-## `BotaoCopiar` (da spec 021, nome provisório)
+## `BotaoCopiar` (da spec 021, sem mudança)
+
+Resumo do contrato da spec 021, dona única.
 
 - Propriedades: `texto`, `rotulo`.
-- `<button type="button">` com `aria-live="polite"` e a classe `nao-imprimir`, nunca desabilitado.
+- `<button type="button">` com a classe `nao-imprimir`, nunca desabilitado; o resultado é anunciado por um elemento `role="status"` visualmente oculto, sem mover o foco.
 - Ao tocar: chama `copiarTexto(texto, <elemento da janela>)`; com `true`, mostra `Copiado`; com `false`, `Não foi possível copiar`. Volta ao `rotulo` 2000 ms depois do último toque; um toque novo cancela o prazo anterior. Ao desmontar, cancela o prazo pendente.
 - O foco continua no botão depois da cópia.
 
@@ -50,5 +54,5 @@ Devolve uma promessa de booleano.
 
 - Spec 016: `JanelaPedido`, `PedidoDTO`, `dataHoraCupom` e `nomeCanal` em `src/utils/cupom.js`, a trava de foco e o Esc da janela.
 - Spec 017: `Reimprimir` e `WhatsApp` da lista, que abrem a janela.
-- Spec 021 (em paralelo): `AvisoWhatsApp`, `BotaoCopiar`, `copiarTexto`, `Copiar mensagem` e `Copiado`. Nomes provisórios.
-- HU-020 (em paralelo): mesmo conteúdo da comanda impressa, sem dependência de código.
+- Spec 021: `AvisoWhatsApp`, `BotaoCopiar`, `copiarTexto`, `Copiar mensagem`, `Copiado` e `Não foi possível copiar`.
+- Spec 020: `montarComanda(pedido)` em `src/utils/comanda.js`, o mesmo conteúdo da comanda impressa.

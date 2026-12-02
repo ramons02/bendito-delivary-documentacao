@@ -2,7 +2,7 @@
 
 **Entrada**: Documentos de desenho em `/specs/022-copiar-comanda-em-texto/`
 **Pré-requisitos**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/)
-**Dependência de história**: as HU-001 a HU-017 e a HU-021 implementadas. A HU-016 entrega a `JanelaPedido`, o `PedidoDTO` lido e `utils/cupom.js` (`dataHoraCupom`, `nomeCanal`); a HU-017 a lista com `Reimprimir` e `WhatsApp`; a HU-021 a seção `WhatsApp` (`AvisoWhatsApp`), o `BotaoCopiar` e o `copiarTexto` de `src/utils/copiar.js`, com nomes provisórios que seguem a spec 021 no merge. A HU-020 não é pré-requisito de código.
+**Dependência de história**: as HU-001 a HU-017, a HU-020 e a HU-021 implementadas. A HU-016 entrega a `JanelaPedido`, o `PedidoDTO` lido e `utils/cupom.js` (`dataHoraCupom`, `nomeCanal`); a HU-017 a lista com `Reimprimir` e `WhatsApp`; a HU-020 `montarComanda(pedido)` em `src/utils/comanda.js`, fonte única do conteúdo da comanda; a HU-021 a seção `WhatsApp` (`AvisoWhatsApp`), o `BotaoCopiar` e o `copiarTexto(texto, recipiente)` de `src/utils/copiar.js`, com o modo alternativo e o aviso de falha.
 
 **Testes**: Obrigatórios pelo Artigo XI da constituição, no mesmo pedido de merge do código que cobrem. Não há código de back-end, então não há teste de back-end.
 
@@ -19,16 +19,16 @@
 
 ---
 
-## Fase 1: Fundação, cópia com modo alternativo e aviso
+## Fase 1: Fundação, conferência da cópia da spec 021
 
-**Meta**: o componente de cópia da HU-021 com o comportamento dos FR-007 a FR-010, antes do botão da comanda, porque o botão o usa.
+**Meta**: conferir que o componente de cópia da spec 021, dono único, cumpre os FR-007 a FR-010 desta spec, antes do botão da comanda, porque o botão o usa. Sem código nem teste novo dessas peças nesta spec.
 
-- [ ] T001 [P] Teste Vitest de `copiarTexto(texto, recipiente)`: com `navigator.clipboard.writeText` simulado que cumpre, devolve `true` e não chama `document.execCommand`; com `navigator.clipboard` ausente, usa o modo alternativo; com `writeText` recusado, usa o modo alternativo; no modo alternativo, o `textarea` é `readonly`, criado dentro do `recipiente` com o texto inteiro selecionado (`selectionStart` 0 e `selectionEnd` igual ao tamanho), é removido depois e o foco volta ao elemento que o tinha; devolve `true` com `execCommand` verdadeiro, `false` com falso e `false` quando ele lança; sem `recipiente`, usa `document.body`, em `bendito-delivary-app/tests/unit/copiarTextoAlternativo.test.js`
-- [ ] T002 [P] Teste Vitest do `BotaoCopiar` com temporizadores simulados e `copiarTexto` simulado: mostra o `rotulo`; com cópia confirmada, `Copiado` e, 2000 ms depois, o `rotulo`; com cópia falha, `Não foi possível copiar` e, 2000 ms depois, o `rotulo`; continua habilitado nos dois avisos; segundo toque aos 1500 ms copia de novo e mantém o aviso até 2000 ms depois dele; desmontado durante o aviso, nenhum aviso de atualização depois de avançar o tempo; `aria-live="polite"` e classe `nao-imprimir`; o foco continua no botão depois da cópia, em `bendito-delivary-app/tests/unit/BotaoCopiarResultado.test.jsx`
-- [ ] T003 Completar `copiarTexto(texto, recipiente)` da spec 021 com o contrato `comanda-em-texto.md`: tentar `navigator.clipboard.writeText` só quando existe; na ausência, recusa ou exceção, o modo alternativo com `textarea` `readonly` fora da vista dentro do `recipiente`, `select()`, `setSelectionRange(0, texto.length)`, `document.execCommand('copy')`, remoção do campo e devolução do foco; devolver `true` só com cópia confirmada, em `bendito-delivary-app/src/utils/copiar.js`, dependente de T001
-- [ ] T004 Completar o `BotaoCopiar` da spec 021: `aria-live="polite"`, classe `nao-imprimir`, nunca desabilitado; `Copiado` ou `Não foi possível copiar` por 2000 ms a partir do último toque, cancelando o prazo anterior a cada toque e o pendente ao desmontar; passar a `copiarTexto` o elemento da janela mais próxima (`closest('[role="dialog"]')`) como `recipiente`, ou nenhum quando o botão não está numa janela (o campo temporário vai então para `document.body`), em `bendito-delivary-app/src/components/BotaoCopiar.jsx`, dependente de T002 e T003
+- [ ] T001 [P] Conferir que o teste Vitest de `copiarTexto(texto, recipiente)` da spec 021 (T002 dela) cobre o FR-008: área de transferência presente, ausente e recusada; campo temporário `readonly` dentro do `recipiente` com o texto inteiro selecionado, removido depois, com o foco de volta ao elemento que o tinha; `true` e `false` pelo resultado de `document.execCommand`, `false` quando ele lança; sem `recipiente`, `document.body`. Falta de caso vira ajuste no próprio teste da spec 021, em `bendito-delivary-app/tests/unit/copiar.test.js`
+- [ ] T002 [P] Conferir que o teste Vitest do `BotaoCopiar` da spec 021 (T005 dela) cobre os FR-007, FR-009 e FR-010: `Copiado` e `Não foi possível copiar` por 2000 ms; segundo toque recomeçando a contagem; botão habilitado nos dois avisos; nenhum aviso depois de desmontado; resultado em `role="status"`; classe `nao-imprimir`; foco no botão; a janela mais próxima passada a `copiarTexto` como `recipiente`. Falta de caso vira ajuste no próprio teste da spec 021, em `bendito-delivary-app/tests/unit/BotaoCopiar.test.jsx`
+- [ ] T003 Conferir que `copiarTexto(texto, recipiente)` da spec 021 (T004 dela) está como no contrato `comanda-em-texto.md`, sem mudança nesta spec, em `bendito-delivary-app/src/utils/copiar.js`, dependente de T001
+- [ ] T004 Conferir que o `BotaoCopiar` da spec 021 (T009 dela) está como no contrato `comanda-em-texto.md`, sem mudança nesta spec, em `bendito-delivary-app/src/components/BotaoCopiar.jsx`, dependente de T002 e T003
 
-**Checkpoint**: `Copiar mensagem` da HU-021 passa a ter o modo alternativo e o aviso de falha, sem mudar o texto copiado.
+**Checkpoint**: o componente de cópia da spec 021 conferido contra os FR-007 a FR-010, sem mudança.
 
 ---
 
@@ -45,11 +45,11 @@
 
 ### Implementação da História 1
 
-- [ ] T007 [US1] Criar `textoComanda(pedido)`, função pura do contrato, com `dataHoraCupom` e `nomeCanal` de `src/utils/cupom.js` (spec 016), em `bendito-delivary-app/src/utils/comandaTexto.js`, dependente de T005
+- [ ] T007 [US1] Criar `textoComanda(pedido)`, função pura do contrato, que formata o resultado de `montarComanda(pedido)` de `src/utils/comanda.js` (spec 020), sem repetir a montagem do conteúdo, em `bendito-delivary-app/src/utils/comandaTexto.js`, dependente de T005
 - [ ] T008 [US1] Acrescentar à seção `WhatsApp`, na linha de ações, depois de `Copiar mensagem`, o `BotaoCopiar` com `texto` igual a `textoComanda(pedido)` e `rotulo` `Copiar comanda em texto`, com alvo de toque grande e quebra da linha de botões em largura de celular, sem rolagem horizontal, em `bendito-delivary-app/src/components/AvisoWhatsApp.jsx`, dependente de T004, T006 e T007
 - [ ] T009 [P] [US1] Teste Playwright em computador dos cenários 1 a 6 do guia rápido, com a API real, `context.grantPermissions(['clipboard-read', 'clipboard-write'])` no próprio arquivo e o texto lido por `navigator.clipboard.readText()`: texto linha a linha com a data e a hora do registro; sem observação; `Copiado` e a volta ao rótulo; foco no botão; dois toques sem requisição à API (registro de `page.on('request')` entre antes e depois dos toques) e totais, movimentações e lista iguais; mesmo texto pela reimpressão e pelo `WhatsApp` da lista depois de mudar o nome do item no cardápio; cancelado sem o botão; leitura em andamento e com falha (interceptação da rota de leitura) sem o botão; janela fechada durante o aviso e reaberta com o rótulo; comparação de valores do painel por diferença antes e depois, em `bendito-delivary-app/tests/e2e/comanda-texto-desktop.spec.js`, dependente de T008
 - [ ] T010 [P] [US1] Teste Playwright em largura de celular dos mesmos casos de T009, conferindo também que a janela e a linha de botões da seção não têm rolagem horizontal, em `bendito-delivary-app/tests/e2e/comanda-texto-mobile.spec.js`, dependente de T008
-- [ ] T011 [US1] Ajustar os testes Vitest e Playwright da spec 021 que listam, contam ou conferem a ordem dos botões da seção `WhatsApp`, para incluir `Copiar comanda em texto` depois de `Copiar mensagem`, e os que conferem o resultado de `Copiar mensagem` (simulado de `copiarTexto` sem o segundo argumento, prazo do aviso, texto da falha), para o comportamento das T003 e T004, sem mudar o que verificam; os nomes dos arquivos seguem a spec 021 e são listados no pedido de merge, em `bendito-delivary-app/tests/`, dependente de T008
+- [ ] T011 [US1] Ajustar os testes Vitest e Playwright da spec 021 que listam, contam ou conferem a ordem dos botões da seção `WhatsApp`, para incluir `Copiar comanda em texto` depois de `Copiar mensagem`, sem mudar o que verificam: `AvisoWhatsApp.test.jsx`, `JanelaPedidoWhatsApp.test.jsx`, `whatsapp-pedido-desktop.spec.js` e `whatsapp-pedido-mobile.spec.js` da spec 021, em `bendito-delivary-app/tests/`, dependente de T008
 
 **Checkpoint**: a comanda é copiada em texto na janela do pedido.
 

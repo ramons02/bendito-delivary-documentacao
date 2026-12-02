@@ -20,8 +20,8 @@ A janela do pedido, o cupom, a leitura de um pedido e a marca de cancelado são 
 | Parte da HU | Dono | Onde |
 |---|---|---|
 | Janela do pedido, pedido lido, cancelado | Spec 016 | `JanelaPedido`, `PedidoDTO` |
-| Conteúdo da comanda sem preços | HU-020 (em paralelo) | Mesmo conteúdo, montado em texto por esta spec |
-| Seção `WhatsApp` e o botão de cópia com `Copiado` | HU-021 (em paralelo) | Componente de cópia reaproveitado por esta spec |
+| Conteúdo da comanda sem preços | Spec 020 | Mesmo conteúdo, formatado em texto por esta spec |
+| Seção `WhatsApp` e o botão de cópia com `Copiado` | Spec 021 | Componente de cópia reaproveitado por esta spec, sem mudança |
 | Texto da comanda, botão `Copiar comanda em texto`, comportamento sem área de transferência | Esta spec | FR-001 a FR-012 |
 
 ## Clarifications
@@ -131,8 +131,8 @@ Como responsável pelo caixa, quero saber quando a cópia não deu certo, para n
 ## Assumptions
 
 - A janela do pedido (`JanelaPedido`), o pedido lido (`PedidoDTO`, com `cancelado`), a data e a hora recortadas sem fuso do aparelho e os nomes mostrados de canal são da spec 016, mesclada. Esta história não cria rota, tabela nem migration.
-- A comanda impressa e o seu conteúdo sem preços são da HU-020, especificada em paralelo. Esta história reproduz em texto o mesmo conteúdo, pela própria HU, sem depender do componente da comanda impressa.
-- A seção `WhatsApp` da janela, o botão `Copiar mensagem` e o componente de cópia com `Copiado` são da HU-021, especificada em paralelo e implementada antes desta, pela ordem numérica. Os nomes técnicos que vêm dela são provisórios e o integrador os alinha no merge. O comportamento sem área de transferência definido aqui vale para o mesmo componente; se a spec 021 o definir de outro modo, vale a dona do componente (021) e esta spec se alinha.
+- A comanda impressa e o seu conteúdo sem preços são da HU-020 (spec 020), que monta o conteúdo num único lugar (FR-005 dela). Esta história formata em texto esse mesmo conteúdo, sem depender do componente da comanda impressa.
+- A seção `WhatsApp` da janela, o botão `Copiar mensagem` e o componente de cópia com `Copiado` são da HU-021 (spec 021), implementada antes desta, pela ordem numérica. A spec 021 é a dona do componente de cópia e já define o comportamento sem área de transferência pedido aqui (FR-008 a FR-010), com os mesmos textos e prazos; esta história o reaproveita sem mudá-lo.
 - A observação tem no máximo 100 caracteres, em uma linha, e chega aparada (spec 015).
 - O cardápio em texto para enviar é da HU-023, que também copia texto; o comportamento de cópia é o mesmo.
 - Existe um único caixa, um único restaurante e um único perfil, o de administrador.
