@@ -67,7 +67,7 @@ Como visitante ou administrador, quero que o sistema me leve à tela certa ao se
 5. **Dado** que não foi possível conferir a sessão em até 10 segundos, por falha de rede, erro do servidor ou demora, **quando** olho a tela, **então** vejo a página inicial.
 6. **Dado** que estou na tela de login, **quando** escolho voltar, **então** retorno à página inicial (comportamento da HU-013, que esta história recebe).
 
-**Entrega**: esta história entra no mesmo pedido de merge da História 1. Esse pedido é aberto depois do pedido da HU-013 que entrega a conferência da sessão e a tela de login, porque sem eles a página inicial não tem para onde levar nem como saber se mostra.
+**Entrega**: esta história entra no mesmo pedido de merge da História 1, que é o primeiro pedido de merge da HU-013: a página inicial precisa da conferência da sessão e da tela de login, e a HU-013 precisa da página inicial para levar quem não tem sessão, quem sai e quem tem a sessão vencida.
 
 ---
 
@@ -132,7 +132,7 @@ Como visitante ou administrador, quero que o sistema me leve à tela certa ao se
 
 ## Assumptions
 
-- A conferência da sessão, a tela de login, o `Voltar para o início` do login, a validade de 8 horas, o bloqueio por tentativas e o `Sair` são da HU-013. Esta história só usa a conferência e a ida ao login. Os nomes técnicos da conferência e da tela de login seguem a spec 013, escrita em paralelo; o nome provisório está no plano.
+- A conferência da sessão, a tela de login, o `Voltar para o início` do login, a validade de 8 horas, o bloqueio por tentativas e o `Sair` são da HU-013. Esta história só usa a conferência e a ida ao login. Os nomes técnicos da conferência (`sessaoService.confirmar()` e `GET /api/v1/sessao`) e da tela de login (`LoginPage`) são os da spec 013.
 - A tela das vendas do dia é a da HU-001. Esta história só decide mostrá-la quando há sessão.
 - O protótipo validado (`Inicio.jsx`, `App.jsx` e as regras `ini-` de `estilos.css`) é a referência dos textos, das cores, da ordem das seções e da reorganização em telas estreitas. A produção copia os textos fixos dele.
 - Divergência registrada, sem alteração do protótipo: o protótipo não reserva espaço para o topo fixo ao rolar até uma seção, e o título dela pode ficar escondido atrás do topo. A produção segue o FR-007.
@@ -140,4 +140,4 @@ Como visitante ou administrador, quero que o sistema me leve à tela certa ao se
 - O "campo de acesso em destaque" da HU é o bloco do protótipo validado: uma faixa em pílula com o texto `Acesse o caixa do Bendito Fogão` e o botão `Entrar`, sem campo de digitação. O usuário e a senha são digitados na tela de login.
 - Os contatos do rodapé são os do protótipo validado e do material da marmitaria. Mudar um contato é mudança de texto fixo, sem regra de negócio.
 - Cadastro de usuários, cardápio, preços e qualquer conteúdo comercial estão fora do escopo, conforme a HU.
-- Esta história não cria tabela nem migration. A V10, reservada para ela no lote, não é usada.
+- Esta história não cria tabela nem migration.

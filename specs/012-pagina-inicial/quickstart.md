@@ -10,11 +10,11 @@ Guia para provar que o sistema abre na tela certa e que a página inicial aprese
 
 ## Cenário 1: sem sessão, a página inicial
 
-1. Abra o sistema sem sessão (conferência devolve `{ ativa: false }`).
+1. Abra o sistema sem sessão (conferência responde `401`).
 2. Confira a tela de espera com `Carregando` enquanto a conferência não responde, e depois a página inicial.
 3. Confira, de cima para baixo: o topo com `Bendito Fogão`, `O que você controla`, `Canais` e `Entrar`; o lema, o título `Seu caixa de delivery, simples como pedir uma marmita.`, o texto e o bloco `Acesse o caixa do Bendito Fogão` com `Entrar`; a logo `Bendito Fogão Marmitaria Delivery`; `O que você controla` com `Vendas`, `Saídas`, `Troco`, `Fechamento`, `Histórico` e `Relatórios`; os cartões `Venda registrada em segundos`, `A gaveta sempre conta a verdade` e `Fechamento sem susto`; `Todos os seus canais, um só caixa` com `WhatsApp/Balcão`, `Telefone`, `iFood`, `App Próprio` e `Rappi/Outros`; `Pronto para o movimento?` com `Entrar no sistema`; o rodapé com `WhatsApp 62 99400-7655`, `WhatsApp 62 99323-9352` e `@benditofogaocaseiro2026`.
 
-4. Repita com a sessão expirada da HU-013, que a conferência devolve como `{ ativa: false }`, e confira a mesma página inicial.
+4. Repita com a sessão expirada da HU-013, que a conferência responde com `401`, e confira a mesma página inicial.
 
 Resultado esperado: a página do contrato, na ordem do contrato, com um único título principal.
 
@@ -33,7 +33,7 @@ Resultado esperado: os links levam às seções da própria página, sem sair de
 2. Repita com o `Entrar` do bloco de acesso e com `Entrar no sistema` da chamada final.
 3. Escolha o link `Canais` (no celular, role até a chamada final), escolha `Entrar no sistema` e, depois de voltar do login, confira a página inicial no topo; no computador, isso vale mesmo com `#canais` no endereço.
 4. Dê um clique duplo em `Entrar no sistema` e confira uma única tela de login, que volta à página inicial com um único `voltar`.
-5. Com a página inicial aberta, faça a conferência passar a responder `{ ativa: true }` (sessão aberta em outra aba) e confira que a página não troca sozinha e que nenhuma conferência nova sai.
+5. Com a página inicial aberta, faça a conferência passar a responder `200` com a sessão (sessão aberta em outra aba) e confira que a página não troca sozinha e que nenhuma conferência nova sai.
 
 Resultado esperado: cada acesso leva ao login com um toque, e a página inicial volta sempre no topo.
 
@@ -58,7 +58,7 @@ Resultado esperado: a página se reorganiza sem rolagem horizontal.
 
 ## Cenário 6: com sessão, direto às vendas do dia
 
-1. Abra o sistema com sessão ativa (conferência devolve `{ ativa: true }`), observando a página desde o primeiro desenho.
+1. Abra o sistema com sessão ativa (conferência responde `200` com a sessão), observando a página desde o primeiro desenho.
 2. Confira a tela de espera e depois as vendas do dia da HU-001.
 3. Confira que o título `Seu caixa de delivery` nunca apareceu, inclusive durante a espera.
 4. Confira que nenhum dado do caixa foi pedido antes da resposta da conferência.
@@ -69,7 +69,7 @@ Resultado esperado: quem tem sessão não passa pela página inicial.
 
 1. Abra o sistema com a conferência falhando por rede e confira a página inicial, sem mensagem de erro.
 2. Repita com resposta de erro `500` e com uma resposta inesperada, e confira a página inicial.
-3. Repita com a conferência demorando 15 segundos e respondendo `{ ativa: true }`: confira a tela de espera até 10 segundos, a página inicial em seguida, e que a resposta tardia não troca a tela.
+3. Repita com a conferência demorando 15 segundos e respondendo `200` com a sessão: confira a tela de espera até 10 segundos, a página inicial em seguida, e que a resposta tardia não troca a tela.
 
 Resultado esperado: a pessoa nunca fica presa na espera e nunca vê dado do caixa sem sessão confirmada.
 

@@ -4,7 +4,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 
 ## Como o sistema sabe se há sessão
 
-- **Decisão**: ao ser aberto, o `App` chama `conferirSessao()` da HU-013 e decide a tela pela resposta, pela função pura `decidirTelaDeEntrada`. Nome provisório, alinhado à spec 013 no merge.
+- **Decisão**: ao ser aberto, o `App` chama `sessaoService.confirmar()` da HU-013 e decide a tela pela resposta, pela função pura `decidirTelaDeEntrada`.
 - **Justificativa**: na produção a sessão é do servidor (Artigo VII: "na aplicação final, a autenticação é feita no back-end"). A tela não guarda credencial nem decide sozinha.
 - **Alternativas consideradas**: ler um marcador no armazenamento do navegador, como o protótipo, que não vale na produção. Tentar ler o dia e tratar o `401`, que pediria um dado do caixa antes de saber se há sessão, contra o FR-015.
 
@@ -23,7 +23,7 @@ Fase 0 do plano. Cada decisão resolve uma incógnita do contexto técnico. As m
 ## Navegação entre as telas de entrada
 
 - **Decisão**: troca de tela por estado no `App`, sem roteador e sem endereço próprio por tela, como o protótipo e como as specs 001 e 002 fazem com as abas. Os links de seção usam âncoras da própria página (`#recursos`, `#canais`, `#inicio`).
-- **Justificativa**: o Artigo VII descreve uma aplicação de página única com apresentação, login e sistema; nenhuma spec anterior introduz roteador. Se a HU-013 adotar endereço próprio para o login, a troca de tela da ida ao login passa a ser a dela, sem mudar o comportamento desta.
+- **Justificativa**: o Artigo VII descreve uma aplicação de página única com apresentação, login e sistema; nenhuma spec anterior introduz roteador. A HU-013 também não dá endereço próprio ao login: página inicial, login e sistema são estados da mesma página.
 - **Alternativas consideradas**: biblioteca de rotas com `/` e `/login`, que é dependência nova e decisão da HU-013.
 
 ## Textos fixos e ícones

@@ -4,14 +4,14 @@ Esta história não cria rota de API. O contrato descreve a tela, os textos fixo
 
 ## Interface usada da HU-013
 
-Nomes provisórios, alinhados à spec 013 no merge, sem mudar comportamento:
+Nomes da spec 013:
 
-| Nome provisório | Onde | O que esta história espera |
+| Nome | Onde | O que esta história espera |
 |---|---|---|
-| `conferirSessao()` | `bendito-delivary-app/src/services/sessaoService.js` | Promessa que resolve `{ ativa: true }` com sessão de administrador válida e `{ ativa: false }` sem sessão ou com sessão expirada, e que rejeita em falha de rede ou resposta de erro. Não cria nem renova sessão. |
+| `sessaoService.confirmar()` | `bendito-delivary-app/src/services/sessaoService.js` | Consulta `GET /api/v1/sessao`. Resolve a sessão `{ usuario, segundosRestantes }` com sessão de administrador válida (`200`) e `null` sem sessão ou com sessão expirada (`401`), e rejeita em falha de rede ou outra resposta. Não cria nem renova sessão. |
 | `LoginPage` | `bendito-delivary-app/src/pages/LoginPage.jsx` | Tela de login. Recebe `aoVoltar`, que esta história liga à página inicial. |
 
-A chamada ao servidor por trás de `conferirSessao()` e o código de resposta sem sessão são da HU-013.
+A rota `GET /api/v1/sessao` e o código de resposta sem sessão são da HU-013 (`contracts/api-sessao.md` da spec 013).
 
 ## Tela de entrada
 
@@ -20,15 +20,15 @@ O `App` decide a tela ao ser aberto, nesta ordem:
 | Situação | Tela |
 |---|---|
 | Conferência em andamento (até 10 segundos) | Espera |
-| `conferirSessao()` resolveu `{ ativa: true }` | Vendas do dia (`DiaPage`, HU-001) |
-| `conferirSessao()` resolveu `{ ativa: false }` | Página inicial |
-| `conferirSessao()` rejeitou, resolveu outro valor ou passou de 10 segundos | Página inicial |
+| `sessaoService.confirmar()` resolveu a sessão `{ usuario, segundosRestantes }` | Vendas do dia (`DiaPage`, HU-001) |
+| `sessaoService.confirmar()` resolveu `null` | Página inicial |
+| `sessaoService.confirmar()` rejeitou, resolveu outro valor ou passou de 10 segundos | Página inicial |
 
 Depois da decisão, uma resposta atrasada é ignorada. Nenhum dado do caixa é pedido antes da decisão `Vendas do dia`.
 
 `PaginaInicialPage` recebe `aoEntrar` e `abrirNaAncora`, este verdadeiro só quando a página vem da primeira decisão.
 
-Transições desta história: qualquer um dos três acessos leva de `Página inicial` a `Login`; o `aoVoltar` do login leva de `Login` a `Página inicial`. As demais transições (login aceito, `Sair`, sessão expirada) são da HU-013.
+Transições desta história: qualquer um dos três acessos leva de `Página inicial` a `Login`; o `aoVoltar` do login leva de `Login` a `Página inicial`. As demais transições (login aceito, `Sair`, sessão expirada) são da HU-013. Os estados do `App` são os da spec 013 (`confirmando`, `inicio`, `login` e `sistema`); a tela de espera é a do estado `confirmando`.
 
 ## Tela de espera
 
