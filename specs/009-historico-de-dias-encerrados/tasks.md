@@ -123,9 +123,9 @@
 
 **Meta**: `Ver detalhes` abre o detalhe da HU-010 por cima do histórico, sem desfazer filtro, lista e rolagem. Executada no pedido de merge da HU-010, que cita estas tarefas por referência.
 
-- [ ] T038 [P] [US4] [condicionado HU-010] Teste Vitest: `Ver detalhes` em cada linha, abertura do detalhe com o `id` da linha, filtro e lista mantidos com o detalhe aberto e a `HistoricoPage` sem novo pedido nem desmontagem, em `bendito-delivary-app/tests/unit/HistoricoDetalhe.test.jsx`
-- [ ] T039 [P] [US4] [condicionado HU-010] Testes Playwright em computador e em largura de celular do cenário 18 do guia rápido, em `bendito-delivary-app/tests/e2e/historico-detalhe-desktop.spec.js` e `bendito-delivary-app/tests/e2e/historico-detalhe-mobile.spec.js`
-- [ ] T040 [US4] [condicionado HU-010] Acrescentar `Ver detalhes` a cada linha da `TabelaHistorico` e, na `HistoricoPage`, o estado do dia aberto e a exibição da `DetalheFechamento` da HU-010 por cima, sem desmontar a página, recebendo dele o aviso de fechar, em `bendito-delivary-app/src/components/TabelaHistorico.jsx` e `bendito-delivary-app/src/pages/HistoricoPage.jsx`, dependente de T031 (e de T037 só se o segundo pedido já tiver sido mesclado, porque os dois mexem na `HistoricoPage`)
+- [X] T038 [P] [US4] [condicionado HU-010] Teste Vitest: `Ver detalhes` em cada linha, abertura do detalhe com o `id` da linha, filtro e lista mantidos com o detalhe aberto e a `HistoricoPage` sem novo pedido nem desmontagem, em `bendito-delivary-app/tests/unit/HistoricoDetalhe.test.jsx`
+- [X] T039 [P] [US4] [condicionado HU-010] Testes Playwright em computador e em largura de celular do cenário 18 do guia rápido, em `bendito-delivary-app/tests/e2e/historico-detalhe-desktop.spec.js` e `bendito-delivary-app/tests/e2e/historico-detalhe-mobile.spec.js`
+- [X] T040 [US4] [condicionado HU-010] Acrescentar `Ver detalhes` a cada linha da `TabelaHistorico` e, na `HistoricoPage`, o estado do dia aberto e a exibição da `DetalheFechamento` da HU-010 por cima, sem desmontar a página, recebendo dele o aviso de fechar, em `bendito-delivary-app/src/components/TabelaHistorico.jsx` e `bendito-delivary-app/src/pages/HistoricoPage.jsx`, dependente de T031 (e de T037 só se o segundo pedido já tiver sido mesclado, porque os dois mexem na `HistoricoPage`)
 
 ---
 
