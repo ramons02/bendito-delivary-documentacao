@@ -110,7 +110,7 @@ As duas são lançadas como `FieldValidationException`, que responde `400` no fo
 
 ## Garantias
 
-- A rota nunca altera dia nem lançamento. `POST`, `PUT`, `PATCH` e `DELETE` sobre `/api/v1/dias/encerrados` são recusados com resposta de erro (nunca `2xx`), sem executar nenhuma ação, e o teste confere que nada mudou.
+- A rota nunca altera dia nem lançamento. `POST`, `PUT`, `PATCH` e `DELETE` sobre `/api/v1/dias/encerrados` são recusados com resposta de erro (nunca `2xx`), sem executar nenhuma ação: desde a correção do tratador global (api #32) a recusa é `405` com o cabeçalho `Allow: GET`, e o teste confere o `405` e que nada mudou.
 - O dia em andamento nunca aparece na lista nem nos totais.
 - A lista, os totais, `historicoVazio` e `hoje` vêm do mesmo instante.
 - Sem parâmetros, a resposta tem todos os campos da HU-002 em `itens`, com os mesmos valores.

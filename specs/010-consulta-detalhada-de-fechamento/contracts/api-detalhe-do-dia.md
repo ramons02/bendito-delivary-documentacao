@@ -144,7 +144,7 @@ A rota não recebe corpo, então não tem `400`. Nenhuma alteração no `core/` 
 
 ## Garantias
 
-- A rota nunca altera dia, lançamento nem pedido. `POST`, `PUT`, `PATCH` e `DELETE` sobre `/api/v1/dias/{diaId}/detalhe` são recusados com resposta de erro (nunca `2xx`), sem executar nenhuma ação. O `GlobalExceptionHandler` real devolve `500` ao que não tem rota, então o contrato exige só a recusa sem efeito, e o teste confere que nada mudou.
+- A rota nunca altera dia, lançamento nem pedido. `POST`, `PUT`, `PATCH` e `DELETE` sobre `/api/v1/dias/{diaId}/detalhe` são recusados com resposta de erro (nunca `2xx`), sem executar nenhuma ação. Desde a correção do tratador global (api #32) a recusa é `405` com o cabeçalho `Allow: GET` e a mensagem `Método não permitido neste endereço.`, e o teste confere o `405` e que nada mudou.
 - Todos os blocos da resposta vêm da mesma leitura.
 - `resumo` é igual ao que `GET /api/v1/dias/{diaId}/resumo` devolve para o mesmo dia, e `movimentacoes` é igual aos `itens` de `GET /api/v1/dias/{diaId}/lancamentos`.
 - `resumo.totalEntradas`, `resumo.despesas`, `resumo.sangrias` e `resumo.resultado` são iguais a `totalEntradas`, `totalDespesas`, `totalSangrias` e `resultado` do mesmo dia em `GET /api/v1/dias/encerrados` (HU-002, estendido pela HU-009).
