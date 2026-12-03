@@ -66,7 +66,7 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 - [x] T017 [P] [US1] Teste de regressão de duas tentativas de encerramento simultâneas, conferindo uma resposta `200`, uma recusa e apenas um dia novo, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaEncerramentoConcorrenteIT.java`
 - [x] T017B [P] [US1] Teste de regressão da aba desatualizada: encerra o dia A, lança no novo dia B, tenta encerrar com o `diaId` do dia A e confere recusa `422` com o dia B intacto e em andamento, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaAbaDesatualizadaRegressaoIT.java`
 - [x] T018 [P] [US1] Teste unitário do fuso do restaurante, conferindo que a data e a hora do novo dia vêm do relógio e do fuso do servidor, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaFusoTest.java`
-- [ ] T019 [P] [US1] Teste Vitest de `diaService.encerrarDia(diaId)`, em `bendito-delivary-app/tests/unit/diaService.test.js`
+- [X] T019 [P] [US1] Teste Vitest de `diaService.encerrarDia(diaId)`, em `bendito-delivary-app/tests/unit/diaService.test.js` (coberta em `bendito-delivary-app/src/services/diaService.test.js`)
 - [x] T020 [P] [US1] Teste Vitest da tela do dia depois do fechamento, com totais zerados e formulários disponíveis, em `bendito-delivary-app/tests/unit/DiaPage.test.jsx`
 - [x] T021 [P] [US1] Teste Playwright de tela em computador do fechamento e do dia novo, em `bendito-delivary-app/tests/e2e/fechamento-desktop.spec.js`
 - [x] T022 [P] [US1] Teste Playwright de tela em largura de celular do fechamento e do dia novo, em `bendito-delivary-app/tests/e2e/fechamento-mobile.spec.js`
@@ -93,7 +93,7 @@ O módulo `dia` segue o padrão real do módulo `cardapio`: `DiaModel`, `DiaDTO`
 - [x] T027 [P] [US2] Teste unitário da guarda que recusa lançamento, estorno e cancelamento em dia encerrado ou que não é mais o dia em andamento, recusa dia inexistente ou id inválido com `DIA_NAO_ENCONTRADO`, e confere que as mensagens fixas coincidem com as do contrato (o caso de estorno é `[condicionado HU-007]`), em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaLancamentoGuardTest.java`
 - [x] T028 [P] [US2] Teste de regressão de ponta a ponta de API que lança antes do fechamento, encerra, tenta lançar de novo, inclusive em dia inexistente, e confere que nada é gravado, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaLancamentoGuardIT.java`
 - [x] T029 [P] [US2] Teste de imutabilidade que confere que o recurso do dia não expõe rota de escrita além do encerramento e que os valores do dia encerrado não mudam depois das tentativas de escrita (a tentativa de estorno é `[condicionado HU-007]`), em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaImutabilidadeIT.java`
-- [ ] T030 [P] [US2] Teste Vitest do tratamento da mensagem de dia encerrado e de dia não encontrado e da recarga do dia atual, em `bendito-delivary-app/tests/unit/diaEncerrado.test.jsx`
+- [X] T030 [P] [US2] Teste Vitest do tratamento da mensagem de dia encerrado e de dia não encontrado e da recarga do dia atual, em `bendito-delivary-app/tests/unit/diaEncerrado.test.jsx` (feita em 03/12/2026)
 - [x] T031 [P] [US2] Teste Playwright em computador da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/dia-encerrado-desktop.spec.js`
 - [x] T032 [P] [US2] Teste Playwright em largura de celular da aba aberta antes do fechamento, em `bendito-delivary-app/tests/e2e/dia-encerrado-mobile.spec.js`
 

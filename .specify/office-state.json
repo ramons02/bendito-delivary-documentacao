@@ -2,7 +2,7 @@
   "project": "bendito-fogao",
   "active_agent": "idle",
   "current_feature": "009-historico-de-dias-encerrados",
-  "last_updated": "2026-12-03T00:22:19Z",
+  "last_updated": "2026-12-03T14:36:19Z",
   "agents": {
     "constitution": {
       "name": "Agente Constituição",
@@ -32,11 +32,11 @@
     "implement": {
       "name": "Agente Executor",
       "status": "completed",
-      "task": "008 concluída (47/47). Próxima: 009, amanhã"
+      "task": "001 e 002: 6 tarefas fechadas; T046 da 001 fica para a 013"
     }
   },
   "metrics": {
     "tasks_total": 895,
-    "tasks_completed": 396
+    "tasks_completed": 402
   }
 }
