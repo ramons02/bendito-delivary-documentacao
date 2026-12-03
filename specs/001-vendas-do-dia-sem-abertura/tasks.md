@@ -32,7 +32,7 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 
 - [X] T001 [P] Criar os módulos `dia` e `lancamento` em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/dia/` e `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/lancamento/`
 - [x] T002 [P] Criar o serviço de API e a pasta da tela do dia em `bendito-delivary-app/src/services/` e `bendito-delivary-app/src/pages/`
-- [ ] T003 [P] Configurar formatação e análise estática em `bendito-delivary-api/pom.xml` e em `bendito-delivary-app/package.json`, conforme o padrão já existente em cada repositório
+- [X] T003 [P] Configurar formatação e análise estática em `bendito-delivary-api/pom.xml` e em `bendito-delivary-app/package.json`, conforme o padrão já existente em cada repositório (feita em 03/12/2026: ESLint e Prettier no app, com `npm run lint` e `npm run format:check`; Spotless e `-Xlint` na API, dentro do `mvn verify`; os dois no CI)
 
 ---
 
@@ -40,7 +40,7 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 
 **Propósito**: pré-requisitos que bloqueiam todas as histórias. Nenhuma história começa antes desta fase.
 
-- [ ] T004 [P] Trazer as verificações automáticas do protótipo para `bendito-delivary-app/tests/e2e/` como testes Playwright, conforme a disposição transitória do Artigo XI, antes de seguir com funcionalidade nova
+- [X] T004 [P] Trazer as verificações automáticas do protótipo para `bendito-delivary-app/tests/e2e/` como testes Playwright, conforme a disposição transitória do Artigo XI, antes de seguir com funcionalidade nova (feita em 03/12/2026: `tests/e2e/prototipo-caixa-do-dia.spec.js` e `tests/e2e/prototipo-fechamento.spec.js`, 37 testes, com o adaptador `tests/e2e/apoio/prototipo.js`; o restante do protótipo, de histórico em diante, entra com as specs 009 a 017)
 - [X] T005 Criar a migration `V2` das tabelas `dia` e `lancamento` (ids `BIGSERIAL`, colunas do `BaseModel`), com a restrição de unicidade do dia em andamento, em `bendito-delivary-api/src/main/resources/db/migration/V2__cria_dia_e_lancamento.sql`
 - [X] T006 [P] Disponibilizar o `core/` genérico da skill `java-arquitetura` em `bendito-delivary-api/src/main/java/br/com/beneditofogao/core/`, sem reescrevê-lo por módulo
 - [X] T007 [P] Configurar o `GlobalExceptionHandler` e o tratamento de erro único em `bendito-delivary-api/src/main/java/br/com/beneditofogao/core/exceptions/`
@@ -100,7 +100,7 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 - [x] T030 [P] [US2] Teste Playwright de computador do título e do horário de início para um dia iniciado hoje em `bendito-delivary-app/tests/e2e/dia-topo-hoje.spec.js`
 - [x] T031 [P] [US2] Teste Playwright de computador do título com a data real para um dia iniciado em data anterior em `bendito-delivary-app/tests/e2e/dia-topo-data-anterior.spec.js`
 - [x] T032 [P] [US2] Teste Playwright em largura de celular do título e do horário de início nos dois casos, dia iniciado hoje e dia iniciado em data anterior, em `bendito-delivary-app/tests/e2e/dia-topo-celular.spec.js`
-- [ ] T033 [P] [US2] Teste Vitest do componente de topo da tela do dia em `bendito-delivary-app/src/pages/DiaPageTopo.test.jsx`
+- [X] T033 [P] [US2] Teste Vitest do componente de topo da tela do dia em `bendito-delivary-app/src/pages/DiaPageTopo.test.jsx` (coberta em `bendito-delivary-app/src/pages/DiaPage.test.jsx`, teste da data e do horário reais de início)
 
 ### Implementação da História 2
 
@@ -124,7 +124,7 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 - [X] T038 [P] [US3] Teste `IT` de ponta a ponta de API com um dia iniciado ontem verificando `iniciadoEmDataAnterior` em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/dia/DiaApiDiaAnteriorIT.java`
 - [x] T039 [P] [US3] Teste Playwright de computador do aviso com a data de início e do lançamento não bloqueado em `bendito-delivary-app/tests/e2e/dia-aviso-dia-anterior.spec.js`
 - [x] T040 [P] [US3] Teste Playwright em largura de celular do aviso com a data de início e do lançamento não bloqueado em `bendito-delivary-app/tests/e2e/dia-aviso-dia-anterior-celular.spec.js`
-- [ ] T041 [P] [US3] Teste Vitest do componente de aviso de dia anterior em `bendito-delivary-app/src/pages/DiaPageAviso.test.jsx`
+- [X] T041 [P] [US3] Teste Vitest do componente de aviso de dia anterior em `bendito-delivary-app/src/pages/DiaPageAviso.test.jsx` (coberta em `bendito-delivary-app/src/pages/DiaPage.test.jsx`, teste do aviso de dia em data anterior)
 
 ### Implementação da História 3
 
@@ -141,7 +141,7 @@ Os caminhos abaixo são relativos à raiz de cada repositório.
 
 **Propósito**: melhorias que afetam as três histórias.
 
-- [ ] T046 Integrar a proteção da rota por sessão de administrador, com retorno `401` sem sessão, dependência externa da HU-013, executada por referência pela T039 da spec 013, com o filtro em `business/sessao/SessaoFiltro.java` e registrado em `config/SegurancaConfig.java` (o `core/` não pode depender do `business/`)
+- [ ] T046 Integrar a proteção da rota por sessão de administrador, com retorno `401` sem sessão, dependência externa da HU-013, executada por referência pela T039 da spec 013, com o filtro em `business/sessao/SessaoFiltro.java` e registrado em `config/SegurancaConfig.java` (o `core/` não pode depender do `business/`) (pendente: feita pela T039 da spec 013, que depende do serviço de sessão da T027 de lá; marcar junto com ela)
 - [x] T047 [P] Executar a validação do [quickstart.md](./quickstart.md) de ponta a ponta
 - [x] T048 [P] Revisar a redação da interface, sem emoji, sem travessão e sem código de história, em `bendito-delivary-app/src/`, conforme os Artigos III e IV
 - [X] T049 [P] Atualizar `docs/RASTREABILIDADE.md` com a ligação entre a história e a implementação
