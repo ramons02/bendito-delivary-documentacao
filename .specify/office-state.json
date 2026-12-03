@@ -1,0 +1,42 @@
+{
+  "project": "bendito-fogao",
+  "active_agent": "idle",
+  "current_feature": "009-historico-de-dias-encerrados",
+  "last_updated": "2026-12-03T00:22:19Z",
+  "agents": {
+    "constitution": {
+      "name": "Agente Constituição",
+      "status": "completed",
+      "task": "Constituição em .specify/memory/constitution.md"
+    },
+    "specify": {
+      "name": "Agente Especificador",
+      "status": "completed",
+      "task": "Specs 001-023 escritas (23 HUs)"
+    },
+    "plan": {
+      "name": "Agente Arquiteto",
+      "status": "completed",
+      "task": "Planos 001-023 prontos"
+    },
+    "tasks": {
+      "name": "Agente Planejador",
+      "status": "completed",
+      "task": "tasks.md 001-023 prontos"
+    },
+    "analyze": {
+      "name": "Agente Auditor",
+      "status": "completed",
+      "task": "Analyze zerado em 001-023"
+    },
+    "implement": {
+      "name": "Agente Executor",
+      "status": "completed",
+      "task": "008 concluída (47/47). Próxima: 009, amanhã"
+    }
+  },
+  "metrics": {
+    "tasks_total": 895,
+    "tasks_completed": 396
+  }
+}

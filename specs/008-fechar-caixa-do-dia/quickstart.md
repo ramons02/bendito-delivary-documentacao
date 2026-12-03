@@ -116,3 +116,12 @@ Os comandos exatos são os dos repositórios de código, conforme o Artigo XI da
 - Tela: Playwright em computador e em largura de celular.
 
 Este guia não substitui a suíte do repositório.
+
+## Resultado da execução
+
+Executado em 02/12/2026 sobre os ramos `feature/fechar-caixa-do-dia` da API e do app, com a API e o app rodando localmente sobre um PostgreSQL novo, com as migrations até a V9. A tela foi conferida no navegador em largura de computador (1280) e de celular (390).
+
+- Cenários de API (1 a 4, 6, 7, 8 e 10): 34 verificações, todas aprovadas. A conferência não gravou nada no dia, as quatro colunas ficaram gravadas no dia encerrado e nulas no novo dia, o campo inválido veio antes do dia inexistente, a venda em dinheiro entre a conferência e a confirmação recusou como conferência desatualizada e a nova conferência mostrou o esperado de `85.00`, a venda por PIX no mesmo ponto não impediu o encerramento, e as duas confirmações simultâneas deram um `200`, uma recusa de dia já encerrado e um único dia encerrado.
+- Cenários de tela (1 a 10): 20 verificações em cada largura, todas aprovadas, inclusive as duas abas no cenário 8, a confirmação de estorno fechada ao abrir a janela, a falha da recarga com `Tentar de novo`, as falhas de rede por interceptação, a confirmação gravada com a resposta perdida e o clique duplo com um único pedido.
+- Passo 4 do cenário 6, a aba de pedidos: não executado, depende da HU-015.
+- Proteção das rotas por sessão de administrador: não executada, depende da HU-013.
