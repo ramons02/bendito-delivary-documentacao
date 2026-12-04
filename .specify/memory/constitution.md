@@ -7,7 +7,8 @@ Emenda 1.5.0: entra no escopo a configuração do sistema, pedida pelo responsá
   contas do administrador passam a ficar no banco: as variáveis de ambiente só criam as contas iniciais
   quando o banco ainda não tem nenhuma. Dentro do sistema, o administrador troca o próprio usuário e a
   própria senha e cria, desativa, reativa e redefine a senha das outras contas, todas com o mesmo
-  perfil, ainda sem níveis de permissão. A parametrização permite trocar a logo, o nome da marca, o
+  perfil, ainda sem níveis de permissão. A leitura da identidade da marca passa a ser a única rota de
+  dados aberta sem sessão, porque a página inicial e o login a mostram. A parametrização permite trocar a logo, o nome da marca, o
   lema, os contatos e a cor principal; os valores atuais da marca são o padrão. Artigos alterados: II
   (escopo), III (identidade visual), VI (autenticação), VII (protótipo) e VIII (acesso). Artefatos
   dependentes: HU-024 e spec 024, na entrega seguinte. Spec 013 e HU-013 continuam válidas como estão
@@ -148,7 +149,7 @@ A arquitetura do back-end segue a skill `java-arquitetura`, o padrão modular `c
 
 * Um único perfil, o de administrador, com uma ou mais contas, todas com o mesmo acesso. As contas ficam no banco. As variáveis de ambiente (a conta principal e, se houver, até dez contas adicionais) só criam as contas iniciais quando o banco ainda não tem nenhuma conta; depois disso, as contas se mantêm pela configuração do sistema. A senha de cada conta é guardada só como resumo BCrypt, nunca em texto aberto. Sempre existe ao menos uma conta ativa. Decisões do responsável em 04/12/2026.
 * Sessão guardada no servidor e identificada por um cookie `HttpOnly`, `Secure` e `SameSite=Strict`. O banco guarda só o resumo do código da sessão. A sessão vale oito horas a partir da entrada e não se renova com o uso.
-* Toda rota da API exige sessão, exceto as da própria sessão, e a falta de sessão é recusada antes de qualquer outra verificação.
+* Toda rota da API exige sessão, exceto as da própria sessão e a leitura da identidade da marca (logo, nome, lema, contatos e cor principal), que a página inicial e o login mostram antes da entrada. A falta de sessão é recusada antes de qualquer outra verificação. Alterar a identidade da marca exige sessão.
 * Depois de cinco tentativas erradas seguidas, o login fica bloqueado por 30 segundos para o sistema todo.
 * A tela e a API ficam no mesmo domínio.
 

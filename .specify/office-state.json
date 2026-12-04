@@ -1,8 +1,8 @@
 {
   "project": "bendito-fogao",
-  "active_agent": "implement",
-  "current_feature": "013-login-do-administrador",
-  "last_updated": "2026-12-04T18:13:09Z",
+  "active_agent": "idle",
+  "current_feature": "013-login-administrador",
+  "last_updated": "2026-12-04T20:24:47Z",
   "agents": {
     "constitution": {
       "name": "Agente Constituição",
@@ -31,12 +31,12 @@
     },
     "implement": {
       "name": "Agente Executor",
-      "status": "working",
-      "task": "Correção pedida: mensagem própria para corpo ilegível no login (api #47 no CI)"
+      "status": "completed",
+      "task": "013 fechada: T066 e T071 concluídas na homologação (docs #97)"
     }
   },
   "metrics": {
-    "tasks_total": 895,
-    "tasks_completed": 894
+    "tasks_total": 900,
+    "tasks_completed": 900
   }
 }
