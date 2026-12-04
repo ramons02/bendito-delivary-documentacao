@@ -1,8 +1,8 @@
 {
   "project": "bendito-fogao",
-  "active_agent": "implement",
+  "active_agent": "idle",
   "current_feature": "013-login-do-administrador",
-  "last_updated": "2026-12-04T18:03:47Z",
+  "last_updated": "2026-12-04T18:08:31Z",
   "agents": {
     "constitution": {
       "name": "Agente Constituição",
@@ -31,8 +31,8 @@
     },
     "implement": {
       "name": "Agente Executor",
-      "status": "working",
-      "task": "020 a 023 entregues (app #31 a #34); só falta a T066 da 013: roteiro contra a API real em andamento"
+      "status": "completed",
+      "task": "001 a 023 implementadas; roteiro da 013 contra a API real: 21/21 passou; T066 aberta só para homologação"
     }
   },
   "metrics": {

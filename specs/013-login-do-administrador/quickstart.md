@@ -97,7 +97,7 @@ Resultado esperado: cada aparelho tem a sua sessão.
 
 ## Cenário 11: rotas sem sessão
 
-1. Sem cookie, chame cada rota protegida da tabela do plano (todas as rotas das specs 001 a 011 e `/api/itens-cardapio`) com um corpo válido, e confira `401` com `Faça o login para continuar.` em todas.
+1. Sem cookie, chame cada rota protegida da tabela do plano (todas as rotas das specs 001 a 011 e as do cardápio, hoje em `/api/v1/itens-cardapio` desde a HU-014) com um corpo válido, e confira `401` com `Faça o login para continuar.` em todas.
 2. Confira que nenhum dia, lançamento, estorno, fechamento ou item foi criado ou alterado, contando as linhas antes e depois.
 3. Repita com o cookie de uma sessão encerrada, com o de uma sessão vencida e com um código inventado.
 4. Chame uma rota com corpo inválido sem sessão e confira `401`, não `400`.
