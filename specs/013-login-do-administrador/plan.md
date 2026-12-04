@@ -28,7 +28,7 @@ Conferido contra `.specify/memory/constitution.md`.
 - [x] Sem rastro de IA em commits, pedidos de merge, ramos, tags, comentários e documentos (Artigos IV e X)
 - [x] Trabalho em ramo próprio a partir de `dev`, entregue por pedido de merge mesclado só pelo responsável (Artigo X)
 - [x] Back-end Java 25 com Spring Boot 4.1 na arquitetura `core/` mais `business/`, com SOLID e sem JPA; o `core/` não muda (Artigos VI e XII)
-- [x] Forma de autenticação: o Artigo VI a deixa para o responsável antes do código de produção. Esta spec traz a recomendação (sessão no servidor com cookie HttpOnly, senha guardada só como resumo BCrypt em variável de ambiente, bloqueio global depois de 5 erros e sessão de 8 horas sem renovar), confirmada pelo responsável em 02/12/2026, e não emenda a constituição. Antes de a implementação começar, o responsável cadastra os segredos `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA` no GitHub (T013)
+- [x] Forma de autenticação: o Artigo VI a deixa para o responsável antes do código de produção. Esta spec traz a recomendação (sessão no servidor com cookie HttpOnly, senha guardada só como resumo BCrypt em variável de ambiente, bloqueio global depois de 5 erros e sessão de 8 horas sem renovar), confirmada pelo responsável em 02/12/2026, e não emenda a constituição. Na entrega, a esteira do app roda os testes de tela contra uma API simulada e não usa os segredos `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA` (T013); a prova contra a API real é a T066
 - [x] Plano de testes: unitários, regressão, ponta a ponta de API com PostgreSQL real e Playwright em computador e em largura de celular, com Vitest no front-end (Artigo XI)
 - [x] Regras do Artigo VIII: 8 horas, 5 tentativas e 30 segundos, configuráveis com esses padrões; um único perfil, sem cadastro
 - [x] Segredos: a senha só como resumo, em variável secreta, nunca em repositório; o repositório de infra recebe os nomes e os modelos sem valor real (Artigo XIII)
@@ -172,7 +172,8 @@ bendito-delivary-app/
     │   ├── AppSessao.test.jsx
     │   └── AppSessaoProtecao.test.jsx
     └── e2e/
-        ├── apoio/sessao.setup.js
+        ├── apoio.js (API simulada)
+        ├── apoio/sessao.js
         ├── login-desktop.spec.js
         ├── login-mobile.spec.js
         ├── sessao-protecao-desktop.spec.js
