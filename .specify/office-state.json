@@ -1,8 +1,8 @@
 {
   "project": "bendito-fogao",
   "active_agent": "implement",
-  "current_feature": "019-resultado-e-totais-por-periodo",
-  "last_updated": "2026-12-04T16:42:47Z",
+  "current_feature": "020-comanda-da-cozinha",
+  "last_updated": "2026-12-04T16:56:00Z",
   "agents": {
     "constitution": {
       "name": "Agente Constituição",
@@ -32,11 +32,11 @@
     "implement": {
       "name": "Agente Executor",
       "status": "working",
-      "task": "018 entregue (api #45, app #29); 019: api #46 mesclada, app em andamento"
+      "task": "019 entregue (api #46, app #30); 020 em andamento (app)"
     }
   },
   "metrics": {
     "tasks_total": 895,
-    "tasks_completed": 824
+    "tasks_completed": 829
   }
 }
