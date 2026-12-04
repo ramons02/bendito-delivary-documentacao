@@ -28,7 +28,7 @@ Conferido contra `.specify/memory/constitution.md`.
 - [x] Sem rastro de IA em commits, pedidos de merge, ramos, tags, comentários e documentos (Artigos IV e X)
 - [x] Trabalho em ramo próprio a partir de `dev`, entregue por pedido de merge mesclado só pelo responsável (Artigo X)
 - [x] Back-end Java 25 com Spring Boot 4.1 na arquitetura `core/` mais `business/`, com SOLID e sem JPA; o `core/` não muda (Artigos VI e XII)
-- [x] Forma de autenticação: o Artigo VI a deixa para o responsável antes do código de produção. Esta spec traz a recomendação (sessão no servidor com cookie HttpOnly, senha guardada só como resumo BCrypt em variável de ambiente, bloqueio global depois de 5 erros e sessão de 8 horas sem renovar), confirmada pelo responsável em 02/12/2026, e não emenda a constituição. Antes de a implementação começar, o responsável cadastra os segredos `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA` no GitHub (T013)
+- [x] Forma de autenticação: o Artigo VI a deixa para o responsável antes do código de produção. Esta spec traz a recomendação (sessão no servidor com cookie HttpOnly, senha guardada só como resumo BCrypt em variável de ambiente, bloqueio global depois de 5 erros e sessão de 8 horas sem renovar), confirmada pelo responsável em 02/12/2026, e não emenda a constituição. Na entrega, a esteira do app roda os testes de tela contra uma API simulada e não usa os segredos `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA` (T013); a prova contra a API real é a T066
 - [x] Plano de testes: unitários, regressão, ponta a ponta de API com PostgreSQL real e Playwright em computador e em largura de celular, com Vitest no front-end (Artigo XI)
 - [x] Regras do Artigo VIII: 8 horas, 5 tentativas e 30 segundos, configuráveis com esses padrões; um único perfil, sem cadastro
 - [x] Segredos: a senha só como resumo, em variável secreta, nunca em repositório; o repositório de infra recebe os nomes e os modelos sem valor real (Artigo XIII)
@@ -39,7 +39,7 @@ Conferido contra `.specify/memory/constitution.md`.
 
 Observação sobre a base: o ramo parte da `dev` com as specs 001 a 011 mescladas. Esta história usa a migration `V11`. A HU-012 não cria migration e não existe `V10`; o Flyway aceita a lacuna.
 
-Observação sobre o filtro e a T046 da spec 001: a spec 001 previu a proteção em `core/security/` (T046). O filtro depende do `ISessaoService` do `business/sessao`, e o `core/` não pode depender do `business/` nem mudar por causa de um módulo (Artigo XII). Por isso o `SessaoFiltro` fica em `business/sessao` e é registrado na `SegurancaConfig`, em `config/`, ao lado do `CorsConfig`. A T039 desta spec executa a T046 da spec 001 por referência, e a spec 001 passou a citá-la.
+Observação sobre o filtro e a T046 da spec 001: a spec 001 previu a proteção em `core/security/` (T046). O filtro depende do `ISessaoService` do `business/sessao`, e o `core/` não pode depender do `business/` nem mudar por causa de um módulo (Artigo XII). Por isso o `SessaoFiltro` fica em `business/sessao` e é registrado na `SegurancaConfig`, em `config/`, ao lado do `CorsConfig`. A T039 desta spec executa a T046 da spec 001 por referência, e a spec 001 passou a citá-la. Na entrega, o `CorsConfig` deixou de ser `WebMvcConfigurer` e passou a registrar um `CorsFilter` que roda antes do `SessaoFiltro`, para o `401` escrito pelo filtro sair com `Access-Control-Allow-Origin`; segue com `allowCredentials(true)` e expõe `Content-Disposition` e `Retry-After`.
 
 Observação sobre o formato de erro: o `401` do filtro, o `401` da credencial e o `429` do bloqueio saem no formato `ApiResponse.erro`, montados pelo filtro e pelo controlador sem exceção nova, porque o `GlobalExceptionHandler` não tem tratador para eles e o `core/` não muda. O `400` dos campos usa a `FieldValidationException` existente, com o prefixo do campo, como as specs anteriores.
 
@@ -115,7 +115,7 @@ bendito-delivary-api/
 ├── pom.xml (alterado: spring-security-crypto)
 ├── src/main/resources/db/migration/V11__cria_sessao_e_controle_login.sql
 ├── src/main/java/br/com/beneditofogao/config/
-│   ├── CorsConfig.java (alterado: credenciais e Retry-After)
+│   ├── CorsConfig.java (alterado: passou de `WebMvcConfigurer` a um `CorsFilter` que roda antes do `SessaoFiltro`, com credenciais e expondo `Content-Disposition` e `Retry-After`)
 │   └── SegurancaConfig.java
 ├── src/main/java/br/com/beneditofogao/business/sessao/
 │   ├── MensagensSessao.java
@@ -172,7 +172,8 @@ bendito-delivary-app/
     │   ├── AppSessao.test.jsx
     │   └── AppSessaoProtecao.test.jsx
     └── e2e/
-        ├── apoio/sessao.setup.js
+        ├── apoio.js (API simulada)
+        ├── apoio/sessao.js
         ├── login-desktop.spec.js
         ├── login-mobile.spec.js
         ├── sessao-protecao-desktop.spec.js
