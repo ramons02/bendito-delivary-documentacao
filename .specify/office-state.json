@@ -1,8 +1,8 @@
 {
   "project": "bendito-fogao",
   "active_agent": "implement",
-  "current_feature": "016-imprimir-e-reimprimir-pedido",
-  "last_updated": "2026-12-04T15:44:13Z",
+  "current_feature": "018-itens-vendidos",
+  "last_updated": "2026-12-04T16:21:03Z",
   "agents": {
     "constitution": {
       "name": "Agente Constituição",
@@ -32,11 +32,11 @@
     "implement": {
       "name": "Agente Executor",
       "status": "working",
-      "task": "015 entregue (api #42, app #26); iniciando 016"
+      "task": "017 entregue (api #44, app #28); 018 em andamento (api e app)"
     }
   },
   "metrics": {
     "tasks_total": 895,
-    "tasks_completed": 716
+    "tasks_completed": 785
   }
 }
