@@ -176,6 +176,6 @@ Resultado esperado: o acerto zera as tentativas.
 ## Cenário 21: tentativas simultâneas
 
 1. Com `falhas_seguidas` em 0, envie 10 tentativas erradas ao mesmo tempo.
-2. Confira exatamente 4 respostas `401` e 6 respostas `429`, uma delas com `Retry-After: 30` vinda da quinta, e um único início de bloqueio no log.
+2. Confira exatamente 4 respostas `401` e 6 respostas `429`, todas com `Retry-After` entre 1 e 30 (as que chegam logo depois da quinta também arredondam para 30), e um único início de bloqueio no log.
 
 Resultado esperado: cada tentativa conta uma vez, mesmo em paralelo.
