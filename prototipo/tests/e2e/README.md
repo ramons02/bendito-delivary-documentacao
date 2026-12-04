@@ -27,7 +27,7 @@ O protótipo é publicado na Vercel (projeto `bendito-fogao-caixa`) pela linha d
 
 ## Como os testes funcionam
 
-* Os dados são semeados no `localStorage` antes de a página carregar, pelas mesmas chaves que o protótipo usa (`bendito-fogao-caixa` para os dados e `bendito-fogao-sessao` para a sessão). Por isso quase todos os testes entram direto no sistema, sem passar pelo login, e partem de um estado conhecido. Veja `apoio.js`.
+* Os dados são semeados no `localStorage` antes de a página carregar, pelas mesmas chaves que o protótipo usa (`bendito-fogao-caixa` para os dados, `bendito-fogao-sessao` para a sessão, `bf_contas` para as contas do administrador e `bf_marca` para a identidade da marca). Por isso quase todos os testes entram direto no sistema, sem passar pelo login, e partem de um estado conhecido. Veja `apoio.js`.
 * O bloqueio do login depois de 5 tentativas erradas é verificado com o relógio do Playwright, sem esperar os 30 segundos de verdade.
 * A impressão é verificada por um espião no `window.print`, que registra o modo pedido, e pela emulação da mídia de impressão. O diálogo do navegador não é aberto.
 * As exportações em CSV são baixadas e o conteúdo do arquivo é conferido.
@@ -40,4 +40,5 @@ O protótipo é publicado na Vercel (projeto `bendito-fogao-caixa`) pela linha d
 * `fechamento-e-historico.spec.js`: fechamento com conferência cega, novo dia, histórico, detalhe, CSV e impressão.
 * `cardapio.spec.js`: itens do cardápio e texto do cardápio para enviar.
 * `pedidos.spec.js`: pedido, número sequencial, cancelamento, preço gravado, cupom, comanda, telefone e WhatsApp.
+* `configuracao.spec.js`: tela Configuração, com Minha conta, Contas e Identidade da marca, e a identidade aplicada na página inicial, no login, no topo e no cupom.
 * `redacao.spec.js`: regras de redação nas telas.

@@ -1,32 +1,7 @@
 import { useEffect, useState } from 'react'
 import { contagem } from '../utils.js'
-import { USUARIO_DEMONSTRACAO, SENHA_DEMONSTRACAO } from '../credencialDemonstracao.js'
-
-// Credencial de demonstração só para o protótipo. Na aplicação final a autenticação vem do back-end.
-export const ADMIN = {
-  usuario: (import.meta.env.VITE_PROTOTIPO_USUARIO || USUARIO_DEMONSTRACAO).trim().toLowerCase(),
-  senha: import.meta.env.VITE_PROTOTIPO_SENHA || SENHA_DEMONSTRACAO,
-}
-
-const MAX_FALHAS = 5
-const BLOQUEIO_MS = 30 * 1000
-const CHAVE_BLOQUEIO = 'bendito-fogao-bloqueio'
-
-function lerBloqueio() {
-  try {
-    return JSON.parse(localStorage.getItem(CHAVE_BLOQUEIO)) || { falhas: 0, ate: 0 }
-  } catch {
-    return { falhas: 0, ate: 0 }
-  }
-}
-
-function gravarBloqueio(b) {
-  try {
-    localStorage.setItem(CHAVE_BLOQUEIO, JSON.stringify(b))
-  } catch {
-    // sem armazenamento, o bloqueio vale só enquanto a tela estiver aberta
-  }
-}
+import { altLogo, urlLogo, useMarca } from '../marca.js'
+import { contaAtivaPorUsuario, lerBloqueio, lerContas, gravarContas, registrarFalha, zerarFalhas } from '../contas.js'
 
 const icone = {
   viewBox: '0 0 24 24',
@@ -76,6 +51,7 @@ const OlhoFechado = () => (
 const DESTAQUES = ['Vendas do dia com troco na hora', 'Saídas e gaveta sempre em dia', 'Fechamento e histórico guardados']
 
 export default function Login({ onEntrar, onVoltar }) {
+  const marca = useMarca()
   const [usuario, setUsuario] = useState('')
   const [senha, setSenha] = useState('')
   const [mostrar, setMostrar] = useState(false)
@@ -99,24 +75,25 @@ export default function Login({ onEntrar, onVoltar }) {
       setErro('Informe o usuário e a senha.')
       return
     }
-    if (!ADMIN.senha || usuario.trim().toLowerCase() !== ADMIN.usuario || senha !== ADMIN.senha) {
-      const falhas = (bloqueio.ate && bloqueio.ate <= Date.now() ? 0 : bloqueio.falhas) + 1
-      const novo = falhas >= MAX_FALHAS ? { falhas: 0, ate: Date.now() + BLOQUEIO_MS } : { falhas, ate: 0 }
-      gravarBloqueio(novo)
+    const conta = contaAtivaPorUsuario(usuario)
+    if (!conta || !conta.senha || senha !== conta.senha) {
+      const novo = registrarFalha(bloqueio)
       setBloqueio(novo)
       setAgora(Date.now())
       setErro('Usuário ou senha incorretos.')
       return
     }
-    gravarBloqueio({ falhas: 0, ate: 0 })
-    onEntrar()
+    zerarFalhas()
+    const agoraIso = new Date().toISOString()
+    gravarContas(lerContas().map((c) => (c.id === conta.id ? { ...c, ultimoAcesso: agoraIso } : c)))
+    onEntrar(conta)
   }
 
   return (
     <div className="login">
       <aside className="login-lado">
-        <img className="login-logo" src="/logo.jpeg" alt="Bendito Fogão Marmitaria Delivery" />
-        <p className="login-lema">Feito no dia, feito com amor!</p>
+        <img className="login-logo" src={urlLogo(marca)} alt={altLogo(marca)} />
+        <p className="login-lema">{marca.lema}</p>
         <p className="login-frase">O caixa da marmitaria, simples como a cozinha precisa.</p>
         <ul className="login-destaques">
           {DESTAQUES.map((d) => (
@@ -202,7 +179,7 @@ export default function Login({ onEntrar, onVoltar }) {
           <button type="submit" className="botao botao-principal botao-grande" disabled={bloqueado}>
             Entrar
           </button>
-          <p className="login-nota">Acesso exclusivo do administrador do Bendito Fogão.</p>
+          <p className="login-nota">Acesso exclusivo do administrador do {marca.nome}.</p>
         </form>
       </section>
     </div>

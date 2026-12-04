@@ -1,3 +1,5 @@
+import { altLogo, contatosDaMarca, urlLogo, useMarca } from '../marca.js'
+
 const tracos = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }
 
 const ICONES = {
@@ -52,13 +54,16 @@ const CATEGORIAS = [
 const CANAIS = ['WhatsApp/Balcão', 'Telefone', 'iFood', 'App Próprio', 'Rappi/Outros']
 
 export default function Inicio({ onEntrar }) {
+  const marca = useMarca()
+  const logo = urlLogo(marca)
+  const contatos = contatosDaMarca(marca)
   return (
     <div className="ini">
       <header className="ini-topo">
         <div className="ini-miolo ini-topo-linha">
-          <a className="ini-marca" href="#inicio" aria-label="Bendito Fogão, início">
-            <img src="/logo.jpeg" alt="" />
-            <span>Bendito Fogão</span>
+          <a className="ini-marca" href="#inicio" aria-label={`${marca.nome}, início`}>
+            <img src={logo} alt="" />
+            <span>{marca.nome}</span>
           </a>
           <nav className="ini-nav" aria-label="Seções da página">
             <a href="#recursos">O que você controla</a>
@@ -74,7 +79,7 @@ export default function Inicio({ onEntrar }) {
         <section className="ini-hero">
           <div className="ini-miolo ini-hero-grade">
             <div className="ini-hero-texto">
-              <p className="ini-lema">Feito no dia, feito com amor!</p>
+              <p className="ini-lema">{marca.lema}</p>
               <h1>
                 Seu caixa de delivery, <span>simples</span> como pedir uma marmita.
               </h1>
@@ -82,14 +87,14 @@ export default function Inicio({ onEntrar }) {
                 Vendas, saídas, troco e fechamento do dia em um só lugar, pensado para o balcão e para o celular.
               </p>
               <div className="ini-busca">
-                <span className="ini-busca-texto">Acesse o caixa do Bendito Fogão</span>
+                <span className="ini-busca-texto">Acesse o caixa do {marca.nome}</span>
                 <button type="button" className="ini-botao" onClick={onEntrar}>
                   Entrar
                 </button>
               </div>
             </div>
             <div className="ini-hero-imagem">
-              <img src="/logo.jpeg" alt="Bendito Fogão Marmitaria Delivery" />
+              <img src={logo} alt={altLogo(marca)} />
             </div>
           </div>
         </section>
@@ -160,17 +165,19 @@ export default function Inicio({ onEntrar }) {
       <footer className="ini-rodape">
         <div className="ini-miolo ini-rodape-linha">
           <div className="ini-marca ini-marca-rodape">
-            <img src="/logo.jpeg" alt="" />
+            <img src={logo} alt="" />
             <div>
-              <strong>Bendito Fogão</strong>
-              <span>Feito no dia, feito com amor!</span>
+              <strong>{marca.nome}</strong>
+              <span>{marca.lema}</span>
             </div>
           </div>
-          <div className="ini-contatos">
-            <span>WhatsApp 62 99400-7655</span>
-            <span>WhatsApp 62 99323-9352</span>
-            <span>@benditofogaocaseiro2026</span>
-          </div>
+          {contatos.length > 0 && (
+            <div className="ini-contatos">
+              {contatos.map((c) => (
+                <span key={c}>{c}</span>
+              ))}
+            </div>
+          )}
         </div>
       </footer>
     </div>

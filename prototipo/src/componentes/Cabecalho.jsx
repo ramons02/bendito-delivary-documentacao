@@ -1,10 +1,13 @@
+import { altLogo, urlLogo, useMarca } from '../marca.js'
+
 export default function Cabecalho({ aba, onAba, onSair }) {
+  const marca = useMarca()
   return (
     <header className="cabecalho">
       <div className="cabecalho-marca">
-        <img className="cabecalho-logo" src="/logo.jpeg" alt="Bendito Fogão Marmitaria Delivery" />
+        <img className="cabecalho-logo" src={urlLogo(marca)} alt={altLogo(marca)} />
         <div>
-          <div className="marca-nome">Bendito Fogão</div>
+          <div className="marca-nome">{marca.nome}</div>
           <div className="marca-sub">Controle de caixa</div>
         </div>
       </div>
@@ -36,6 +39,16 @@ export default function Cabecalho({ aba, onAba, onSair }) {
           onClick={() => onAba('historico')}
         >
           Histórico
+        </button>
+        <button
+          type="button"
+          className={`aba ${aba === 'configuracao' ? 'ativa' : ''}`}
+          aria-current={aba === 'configuracao' ? 'page' : undefined}
+          onClick={() => {
+            if (aba !== 'configuracao') onAba('configuracao')
+          }}
+        >
+          Configuração
         </button>
         <span className="usuario">Administrador</span>
         <button type="button" className="botao botao-contorno botao-mini" onClick={onSair}>

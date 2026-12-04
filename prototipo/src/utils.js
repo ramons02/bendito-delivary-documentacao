@@ -1,5 +1,7 @@
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
+import { MARCA_PADRAO } from './marca.js'
+
 export const brl = (n) => moeda.format(n || 0)
 
 export const arred = (n) => Math.round((n + Number.EPSILON) * 100) / 100
@@ -267,18 +269,19 @@ export const ETAPAS_WHATSAPP = [
 
 const listaItens = (pedido) => pedido.itens.map((i) => `${i.qtd} x ${i.nome}`).join('\n')
 
-export function mensagemPedido(pedido, etapa) {
+// O nome e o lema vêm da identidade da marca (spec 024), com a mesma preposição de antes.
+export function mensagemPedido(pedido, etapa, marca = MARCA_PADRAO) {
   const nome = pedido.cliente
-  const fim = 'Feito no dia, feito com amor!'
+  const fim = marca.lema
   if (etapa === 'entrega') {
-    return `Olá, ${nome}! O seu pedido ${pedido.numero} do Bendito Fogão saiu para entrega. Bom apetite!\n\n${fim}`
+    return `Olá, ${nome}! O seu pedido ${pedido.numero} do ${marca.nome} saiu para entrega. Bom apetite!\n\n${fim}`
   }
   if (etapa === 'retirada') {
-    return `Olá, ${nome}! O seu pedido ${pedido.numero} do Bendito Fogão está pronto para retirada no balcão.\n\n${fim}`
+    return `Olá, ${nome}! O seu pedido ${pedido.numero} do ${marca.nome} está pronto para retirada no balcão.\n\n${fim}`
   }
   const obs = pedido.observacao ? `\nObservação: ${pedido.observacao}` : ''
   return (
-    `Olá, ${nome}! Recebemos o seu pedido ${pedido.numero} no Bendito Fogão.\n\n` +
+    `Olá, ${nome}! Recebemos o seu pedido ${pedido.numero} no ${marca.nome}.\n\n` +
     `${listaItens(pedido)}${obs}\n\nTotal: ${brl(pedido.total)}\nPagamento: ${pedido.pagamento}\n\n${fim}`
   )
 }
@@ -292,11 +295,12 @@ export function textoComanda(pedido) {
 }
 
 // Sem item ativo, o texto é só o título. O preço leva espaço comum depois de "R$" (spec 023).
-export function textoCardapio(cardapio) {
+export function textoCardapio(cardapio, marca = MARCA_PADRAO) {
+  const titulo = `Cardápio do ${marca.nome}`
   const ativos = cardapio.filter((i) => i.ativo).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'))
-  if (ativos.length === 0) return 'Cardápio do Bendito Fogão'
+  if (ativos.length === 0) return titulo
   const linhas = ativos.map((i) => `${i.nome}: ${brl(i.preco).replace(/\u00a0/g, ' ')}`).join('\n')
-  return `Cardápio do Bendito Fogão\n\n${linhas}\n\nFeito no dia, feito com amor!`
+  return `${titulo}\n\n${linhas}\n\n${marca.lema}`
 }
 
 // Cópia pela área de transferência e, sem ela, pelo modo alternativo por seleção. O campo

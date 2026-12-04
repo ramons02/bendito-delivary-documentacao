@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { brl, dataEHora, imprimir } from '../utils.js'
 import AvisoWhatsApp from './AvisoWhatsApp.jsx'
+import { linhasWhatsApp, useMarca } from '../marca.js'
 
 function Cupom({ pedido }) {
+  const marca = useMarca()
   return (
     <article className="cupom cupom-doc">
       <header className="cupom-topo">
-        <strong className="cupom-marca">Bendito Fogão</strong>
+        <strong className="cupom-marca">{marca.nome}</strong>
         <span>Marmitaria delivery</span>
       </header>
       <div className="cupom-linha-forte">
@@ -59,7 +61,14 @@ function Cupom({ pedido }) {
           Observação: <strong>{pedido.observacao}</strong>
         </p>
       )}
-      <footer className="cupom-rodape">Feito no dia, feito com amor!</footer>
+      {linhasWhatsApp(marca).length > 0 && (
+        <ul className="cupom-contatos">
+          {linhasWhatsApp(marca).map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+      )}
+      <footer className="cupom-rodape">{marca.lema}</footer>
     </article>
   )
 }
