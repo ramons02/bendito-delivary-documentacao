@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { CHAVE_BLOQUEIO, CHAVE_SESSAO, SENHA, USUARIO, semear } from './apoio.js'
+import { CHAVE_BLOQUEIO, CHAVE_CONTAS, CHAVE_SESSAO, SENHA, USUARIO, semear } from './apoio.js'
 
 async function irParaLogin(page) {
   await page.goto('/')
@@ -131,6 +131,18 @@ test.describe('Login do administrador', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Seu caixa de delivery')
     const sessao = await page.evaluate((c) => localStorage.getItem(c), CHAVE_SESSAO)
     expect(sessao).toBeNull()
+  })
+
+  test('a conta inicial é a de demonstração, guardada nas contas do navegador', async ({ page }) => {
+    await irParaLogin(page)
+    await tentar(page, USUARIO, SENHA)
+    await expect(page.getByRole('navigation', { name: 'Seções', exact: true })).toBeVisible()
+    const contas = await page.evaluate((c) => JSON.parse(localStorage.getItem(c)), CHAVE_CONTAS)
+    expect(contas).toHaveLength(1)
+    expect(contas[0]).toMatchObject({ id: 1, usuario: USUARIO, ativa: true })
+    expect(contas[0].ultimoAcesso).toBeTruthy()
+    const sessao = await page.evaluate((c) => JSON.parse(localStorage.getItem(c)), CHAVE_SESSAO)
+    expect(sessao).toMatchObject({ contaId: 1, usuario: USUARIO })
   })
 
   test('o nome de usuário não diferencia maiúsculas de minúsculas', async ({ page }) => {

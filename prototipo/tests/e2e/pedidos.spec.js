@@ -344,6 +344,26 @@ test.describe('Cupom e comanda da cozinha', () => {
     await expect(cupom(page).locator('article.comanda')).toBeHidden()
   })
 
+  test('o cupom traz uma linha por WhatsApp da marca, logo acima do lema', async ({ page }) => {
+    await pedidoComTudo(page)
+    const c = cupom(page).locator('article.cupom:not(.comanda)')
+    await expect(c.locator('.cupom-contatos li')).toHaveText(['WhatsApp 62 99400-7655', 'WhatsApp 62 99323-9352'])
+    const seguinte = await c.locator('.cupom-contatos').evaluate((e) => e.nextElementSibling.className)
+    expect(seguinte).toBe('cupom-rodape')
+    await expect(c).not.toContainText('@benditofogaocaseiro2026')
+    expect(await cupom(page).locator('article.comanda').textContent()).not.toMatch(/WhatsApp 62|Bendito Fogão|Feito no dia/)
+  })
+
+  test('sem WhatsApp na identidade da marca, o cupom não tem a linha', async ({ page }) => {
+    const marca = { nome: 'Sabor da Vila', lema: 'Comida de casa', whatsapp1: null, whatsapp2: null, instagram: 'sabor', cor: 'LARANJA', logo: null }
+    await abrirSistema(page, dadosBase(), { aba: 'Pedidos', marca })
+    await montarEEnviar(page)
+    const c = cupom(page).locator('article.cupom:not(.comanda)')
+    await expect(c.locator('.cupom-marca')).toHaveText('Sabor da Vila')
+    await expect(c.locator('.cupom-contatos')).toHaveCount(0)
+    await expect(c.locator('.cupom-rodape')).toHaveText('Comida de casa')
+  })
+
   test('Reimprimir reabre o pedido e as impressões usam o modo certo', async ({ page }) => {
     await abrirSistema(page, dadosBase(), { aba: 'Pedidos', impressao: true })
     await montarEEnviar(page)

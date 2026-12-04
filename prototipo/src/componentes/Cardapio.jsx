@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { brl, linkWhatsApp, parseValor, textoCardapio } from '../utils.js'
 import BotaoCopiar from './BotaoCopiar.jsx'
 import CampoValor from './CampoValor.jsx'
+import { useMarca } from '../marca.js'
 
 const igual = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase()
 
 export default function Cardapio({ cardapio, onSalvar, onAlternar }) {
+  const marca = useMarca()
   const [nome, setNome] = useState('')
   const [preco, setPreco] = useState('')
   const [erros, setErros] = useState({})
@@ -147,18 +149,18 @@ export default function Cardapio({ cardapio, onSalvar, onAlternar }) {
       <section className="cartao whats-cardapio">
         <h2 className="titulo-secao">Cardápio para enviar</h2>
         <p className="texto-suave">Lista só os itens ativos, com preço, pronta para colar na conversa ou no status do WhatsApp.</p>
-        <pre className="whats-previa">{textoCardapio(cardapio)}</pre>
+        <pre className="whats-previa">{textoCardapio(cardapio, marca)}</pre>
         <div className="whats-acoes">
           {/* Sem item ativo, o link fica sem endereço: não abre nada nem pelo teclado e sai da tabulação (spec 023). */}
           <a
             className={`botao botao-mini botao-principal ${temAtivo ? '' : 'desativado'}`}
             {...(temAtivo
-              ? { href: linkWhatsApp('', textoCardapio(cardapio)), target: '_blank', rel: 'noopener noreferrer' }
+              ? { href: linkWhatsApp('', textoCardapio(cardapio, marca)), target: '_blank', rel: 'noopener noreferrer' }
               : { role: 'link', 'aria-disabled': 'true' })}
           >
             Abrir no WhatsApp
           </a>
-          <BotaoCopiar texto={textoCardapio(cardapio)} rotulo="Copiar cardápio" />
+          <BotaoCopiar texto={textoCardapio(cardapio, marca)} rotulo="Copiar cardápio" />
         </div>
       </section>
     </div>

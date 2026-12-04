@@ -150,6 +150,12 @@ HU-023 Cardápio para enviar ao cliente
 * Spec: `specs/023-cardapio-para-enviar/`
 * Validação: Em validação
 
+HU-024 Configuração do sistema
+* Tela: Configuração, aberta pelo botão do topo, com as seções Minha conta, Contas e Identidade da marca; a identidade aparece na página inicial, no login, no topo, no cupom, nas mensagens do WhatsApp e no cardápio para enviar
+* Componentes: `Configuracao.jsx` (Minha conta, Contas e Identidade da marca), `marca.js` (identidade em `bf_marca`, lista de cores, padrão e contexto da marca), `contas.js` (contas em `bf_contas`, com a conta de demonstração como inicial, e bloqueio compartilhado com o login), `App.jsx` (sessão ligada à conta, cor e título da aba), `Cabecalho.jsx` (botão Configuração), `Inicio.jsx`, `Login.jsx` (entrada pelas contas ativas), `CupomPedido.jsx` (linhas dos WhatsApp acima do lema), `AvisoWhatsApp.jsx`, `Cardapio.jsx`, `utils.js` (nome e lema nas mensagens e no cardápio), `estilos.css` (cor de ação pelas variáveis)
+* Spec: `specs/024-configuracao-do-sistema/`
+* Validação: Em validação
+
 ## Documentos de origem
 
 O arquivo `escopo do projeto` é o documento original do cliente. Onde ele diverge da `CONSTITUICAO.md`, vale a constituição.

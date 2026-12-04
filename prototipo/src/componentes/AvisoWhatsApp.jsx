@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { ETAPAS_WHATSAPP, formatarTelefone, linkWhatsApp, mensagemPedido, textoComanda } from '../utils.js'
 import BotaoCopiar from './BotaoCopiar.jsx'
+import { useMarca } from '../marca.js'
 
 export default function AvisoWhatsApp({ pedido }) {
+  const marca = useMarca()
   const [etapa, setEtapa] = useState('recebido')
-  const texto = mensagemPedido(pedido, etapa)
+  const texto = mensagemPedido(pedido, etapa, marca)
 
   return (
     <section className="whats nao-imprimir" aria-label="WhatsApp">

@@ -5,6 +5,8 @@ import { USUARIO_DEMONSTRACAO, SENHA_DEMONSTRACAO } from '../../src/credencialDe
 export const CHAVE = 'bendito-fogao-caixa'
 export const CHAVE_SESSAO = 'bendito-fogao-sessao'
 export const CHAVE_BLOQUEIO = 'bendito-fogao-bloqueio'
+export const CHAVE_CONTAS = 'bf_contas'
+export const CHAVE_MARCA = 'bf_marca'
 
 // A credencial do administrador é a de demonstração do protótipo; as mesmas variáveis opcionais que o
 // protótipo lê podem trocá-la (o servidor do Vite herda o ambiente do Playwright).
@@ -67,15 +69,17 @@ export function dadosBase({ dia, historico = [], cardapio = CARDAPIO_BASE } = {}
 
 // Semeia o localStorage antes de a página carregar, pelas mesmas chaves do protótipo.
 // Só semeia na primeira carga, para que recarregar a página mantenha o que o protótipo gravou.
-export async function semear(page, { dados, logado = true } = {}) {
+// A identidade da marca (bf_marca) também pode ser semeada.
+export async function semear(page, { dados, logado = true, marca } = {}) {
   await page.addInitScript(
-    ({ chave, chaveSessao, dados: d, logado: l, usuario: u }) => {
+    ({ chave, chaveSessao, chaveMarca, dados: d, logado: l, usuario: u, marca: m }) => {
       if (localStorage.getItem('__semeado_e2e')) return
       localStorage.setItem('__semeado_e2e', '1')
       if (d) localStorage.setItem(chave, JSON.stringify(d))
       if (l) localStorage.setItem(chaveSessao, JSON.stringify({ usuario: u, ate: Date.now() + 3600 * 1000 }))
+      if (m) localStorage.setItem(chaveMarca, JSON.stringify(m))
     },
-    { chave: CHAVE, chaveSessao: CHAVE_SESSAO, dados, logado, usuario: USUARIO }
+    { chave: CHAVE, chaveSessao: CHAVE_SESSAO, chaveMarca: CHAVE_MARCA, dados, logado, usuario: USUARIO, marca }
   )
 }
 
@@ -87,9 +91,9 @@ export async function espiarImpressao(page) {
   })
 }
 
-export async function abrirSistema(page, dados, { aba, impressao = false } = {}) {
+export async function abrirSistema(page, dados, { aba, impressao = false, marca } = {}) {
   if (impressao) await espiarImpressao(page)
-  await semear(page, { dados, logado: true })
+  await semear(page, { dados, logado: true, marca })
   await page.goto('/')
   await expect(page.getByRole('navigation', { name: 'Seções', exact: true })).toBeVisible()
   if (aba) await irParaAba(page, aba)

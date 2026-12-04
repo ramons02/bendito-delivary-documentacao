@@ -97,6 +97,37 @@ test.describe('Regras de redação do Artigo IV nas telas', () => {
     conferirRedacao(await textosVisiveis(page), 'consulta detalhada')
   })
 
+  test('configuração, com erros, avisos e confirmações abertos', async ({ page }) => {
+    await abrirSistema(page, dadosBase())
+    await page.getByRole('navigation', { name: 'Seções', exact: true }).getByRole('button', { name: 'Configuração', exact: true }).click()
+    conferirRedacao(await textosVisiveis(page), 'configuração')
+
+    for (const nome of ['Trocar usuário', 'Trocar senha', 'Nova conta']) {
+      await page.getByRole('form', { name: nome, exact: true }).getByRole('button').last().click()
+    }
+    const identidade = page.getByRole('region', { name: 'Identidade da marca', exact: true })
+    await identidade.getByLabel('Nome da marca').fill('')
+    await identidade.getByLabel('WhatsApp 1 (opcional)').fill('1')
+    await identidade.getByRole('button', { name: 'Salvar identidade' }).click()
+    await identidade.locator('input[type="file"]').setInputFiles({ name: 'x.png', mimeType: 'image/png', buffer: Buffer.from('x') })
+    await expect(identidade.getByText('Envie uma imagem PNG, JPEG ou WebP.')).toBeVisible()
+    conferirRedacao(await textosVisiveis(page), 'configuração com erros')
+
+    const nova = page.getByRole('form', { name: 'Nova conta', exact: true })
+    await nova.getByLabel('Usuário', { exact: true }).fill('yure')
+    await nova.getByLabel('Senha inicial').fill('senha-do-yure')
+    await nova.getByLabel('Confirmar senha').fill('senha-do-yure')
+    await nova.getByRole('button', { name: 'Criar conta' }).click()
+    const contas = page.getByRole('region', { name: 'Contas', exact: true })
+    await expect(contas.getByRole('status')).toHaveText('Conta criada.')
+    conferirRedacao(await textosVisiveis(page), 'configuração com aviso')
+    await contas.getByRole('button', { name: 'Desativar yure', exact: true }).click()
+    await identidade.getByRole('button', { name: 'Restaurar padrão' }).click()
+    conferirRedacao(await textosVisiveis(page), 'configuração com confirmações')
+    await contas.getByRole('button', { name: 'Redefinir senha de yure', exact: true }).click()
+    conferirRedacao(await textosVisiveis(page), 'configuração com redefinição de senha')
+  })
+
   test('o título da página e o texto da sessão não citam história de usuário', async ({ page }) => {
     await page.goto('/')
     const titulo = await page.title()
