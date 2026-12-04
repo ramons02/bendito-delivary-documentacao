@@ -21,7 +21,7 @@ Ordem das verificações, cada uma só roda se a anterior passou:
 3. Credencial: usuário aparado, em minúsculas, igual ao configurado, e senha conferida pelo BCrypt, sempre chamado uma vez. Usuário com mais de 60 caracteres ou senha com mais de 72 bytes valem como errados. Errada: `401` `CREDENCIAIS_INVALIDAS`, ou `429` `LOGIN_BLOQUEADO` quando é a quinta seguida.
 4. Sucesso: encerra a sessão do cookie recebido, se houver uma ativa, abre a nova e zera a contagem.
 
-Corpo ausente ou que não é JSON legível: recusado com resposta de erro, nunca `2xx`, sem contar tentativa e sem abrir sessão.
+Corpo ausente: tratado como usuário e senha ausentes (`400` `CREDENCIAIS_OBRIGATORIAS` no campo `usuario`). Corpo que não é JSON legível, ou de tipo não suportado: `400` com `CORPO_INVALIDO` (`Não foi possível ler o pedido de entrada.`), sem prefixo de campo. Nos dois casos, nunca `2xx`, sem contar tentativa e sem abrir sessão.
 
 ### Resposta de sucesso
 
@@ -59,6 +59,7 @@ Toda resposta de caminho `/api/` leva `Cache-Control: no-store`.
 | Código | Código de erro | Rota | Situação |
 |---|---|---|---|
 | `400` | `CREDENCIAIS_OBRIGATORIAS` | entrar | Usuário aparado ou senha vazio |
+| `400` | `CORPO_INVALIDO` | entrar | Corpo que não é JSON legível ou de tipo não suportado |
 | `401` | `CREDENCIAIS_INVALIDAS` | entrar | Usuário ou senha não confere |
 | `429` | `LOGIN_BLOQUEADO` | entrar | Bloqueio em andamento, ou quinta tentativa errada seguida |
 | `401` | `NAO_AUTENTICADO` | confirmar e todas as rotas protegidas | Sem sessão válida |
