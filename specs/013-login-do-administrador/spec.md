@@ -142,6 +142,7 @@ Como administrador, quero que o login seja bloqueado por 30 segundos depois de 5
 ### Requisitos Funcionais
 
 - **FR-001**: O sistema MUST ter um único perfil, o de administrador, com um único usuário e uma única senha, configurados no servidor. MUST NOT existir cadastro de usuários, troca nem recuperação de senha, nem níveis de permissão.
+  - Nota da spec 024 (04/12/2026): as contas passam a ficar no banco, e a tela `Configuração` permite trocar o próprio usuário e a própria senha e criar, redefinir a senha, desativar e reativar as outras contas, ainda sem níveis de permissão. O texto acima fica como registro do que foi entregue (spec 024, FR-001 e FR-009 a FR-024).
 - **FR-002**: A tela de login MUST mostrar os campos `Usuário` e `Senha`, o botão `Entrar` e o botão `Voltar para o início`, com o título `Acesso ao caixa`, como no protótipo. O foco inicial fica no campo `Usuário`.
 - **FR-003**: IF o usuário, depois de aparar os espaços das pontas, ou a senha estiver vazio, THEN a tela MUST mostrar `Informe o usuário e a senha.` sem enviar o pedido. O servidor MUST recusar o mesmo caso, se pedido direto, com `[usuario] Informe o usuário e a senha.` ou `[senha] Informe o usuário e a senha.`, conferindo primeiro o usuário, e MUST NOT contar a tentativa.
 - **FR-004**: O usuário MUST ser comparado sem os espaços das pontas e sem diferenciar maiúsculas de minúsculas. A senha MUST ser comparada exatamente como digitada.
@@ -158,6 +159,7 @@ Como administrador, quero que o login seja bloqueado por 30 segundos depois de 5
 - **FR-015**: Cada entrada MUST abrir uma sessão própria. `Sair` MUST encerrar só a sessão do aparelho em que foi escolhido.
 - **FR-016**: O identificador da sessão MUST ser imprevisível, MUST NOT ficar legível pelo código da página, MUST viajar só em conexão segura no ambiente publicado e MUST NOT ser enviado por pedidos que partam de outro site. O servidor MUST guardar só um resumo do identificador, nunca o identificador em si.
 - **FR-017**: A senha do administrador MUST ficar no servidor só como resumo criptográfico de mão única, vindo de configuração secreta do ambiente, e MUST NOT ser gravada em texto aberto em nenhum repositório, registro de log ou resposta. IF o usuário ou o resumo da senha não estiver configurado, ou o resumo for inválido, THEN o servidor MUST NOT iniciar.
+  - Nota da spec 024 (04/12/2026): o resumo da senha de cada conta fica no banco. As variáveis do ambiente só criam as contas iniciais quando o banco não tem nenhuma conta; com contas no banco, elas são ignoradas e o servidor sobe sem elas (spec 024, FR-002 e FR-003).
 - **FR-018**: Depois de 5 tentativas erradas seguidas, contadas no servidor para o sistema inteiro, o login MUST ficar bloqueado por 30 segundos a partir da quinta. A resposta da quinta tentativa já MUST ser a do bloqueio. Durante o bloqueio, toda tentativa MUST ser recusada com `Muitas tentativas erradas. Tente de novo em instantes.` e os segundos que faltam, MUST NOT conferir a senha, MUST NOT contar como erro e MUST NOT estender o bloqueio.
 - **FR-019**: A contagem de tentativas erradas MUST recomeçar do zero ao fim do bloqueio e a cada entrada correta. Tentativa com campo em branco MUST NOT contar.
 - **FR-020**: Durante o bloqueio, a tela MUST mostrar `Muitas tentativas erradas. O login está bloqueado por N segundos.`, ou `por 1 segundo.` quando N é 1, com N diminuindo a cada segundo a partir dos segundos informados pelo servidor, anunciado a leitor de tela, e o botão `Entrar` MUST ficar indisponível. Ao chegar a zero, a mensagem some e o botão volta a ficar disponível.
@@ -169,12 +171,15 @@ Como administrador, quero que o login seja bloqueado por 30 segundos depois de 5
 - **FR-026**: As sessões encerradas ou vencidas MUST ficar guardadas com o momento do encerramento, sem exclusão física.
 - **FR-027**: O servidor MUST registrar no log da aplicação cada tentativa recusada por credencial, cada início de bloqueio, cada entrada e cada saída, com data e hora, e MUST NOT registrar o usuário digitado, a senha nem o identificador da sessão.
 - **FR-029**: O sistema MUST aceitar, além da conta principal, até dez contas de administrador em `ADMIN_CONTAS_EXTRAS`, todas com o mesmo acesso. Conta fora da regra (sem usuário, usuário acima de 60 caracteres, resumo fora do formato BCrypt) ou usuário repetido entre as contas MUST impedir a subida da API, com mensagem que diz a variável e a posição da conta, sem o valor. A senha MUST continuar conferida uma única vez por tentativa, com o resumo da conta do usuário digitado ou com o da conta principal quando o usuário não existe.
+  - Nota da spec 024 (04/12/2026): `ADMIN_CONTAS_EXTRAS` só vale para criar as contas iniciais com o banco vazio. Depois disso, as contas são mantidas pela tela `Configuração`, até 50 no total, contando as desativadas (spec 024, FR-002, FR-003 e FR-017). A entrada confere o usuário e a senha com as contas do banco, e a conta desativada é tratada como credencial errada (spec 024, FR-004).
 - **FR-030**: A sessão MUST guardar o usuário da conta que entrou, e a entrada e a confirmação MUST devolver esse usuário. Sessões abertas antes dessa regra são atribuídas à conta principal.
+  - Nota da spec 024 (04/12/2026): a sessão fica ligada à conta e só vale com a conta ativa. As sessões abertas antes dessa mudança são encerradas pela migração, e não mais atribuídas à conta principal (spec 024, FR-005 e FR-006).
 - **FR-028**: Os valores de 8 horas, 5 tentativas e 30 segundos MUST vir da configuração do servidor, com esses valores como padrão, para a confirmação prevista pela HU na fase do back-end não exigir mudança de código.
 
 ### Entidades-Chave
 
 - **Administrador**: o único perfil. Tem usuário e o resumo da senha, vindos da configuração do ambiente. Não é gravado em tabela.
+  - Nota da spec 024 (04/12/2026): cada conta do administrador é gravada no banco, com usuário único, resumo da senha e situação ativa ou desativada, e nunca é apagada (spec 024, Entidades-Chave).
 - **Sessão**: uma entrada do administrador num aparelho. Tem o resumo do identificador, o momento da entrada, o momento em que vence (8 horas depois) e o momento em que foi encerrada por `Sair`, quando houver.
 - **Controle de tentativas**: o estado único do bloqueio do login: quantas tentativas erradas seguidas houve e até quando o login fica bloqueado.
 

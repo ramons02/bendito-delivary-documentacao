@@ -28,3 +28,6 @@ Como administrador, quero entrar com usuário e senha, para acessar o caixa com 
 
 ## Fora do escopo desta história
 Recuperação de senha, troca de senha, múltiplos usuários e perfis de permissão.
+
+## Nota de mudança
+Nota da spec 024 (04/12/2026): as contas do administrador passaram a ficar no banco. As da configuração do ambiente só criam as contas iniciais quando o banco ainda não tem nenhuma conta, e a troca de usuário e de senha e a manutenção das outras contas são feitas na tela `Configuração`, sem níveis de permissão (HU-024, `specs/024-configuracao-do-sistema/`). As regras acima ficam como registro do que foi entregue.
