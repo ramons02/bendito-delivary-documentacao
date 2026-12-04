@@ -6,7 +6,7 @@ Guia para provar, de ponta a ponta, que só o administrador entra, que a sessão
 
 - Back-end `bendito-delivary-api` com PostgreSQL, as migrations das HU-001 a HU-011 e a `V11` aplicadas. Front-end `bendito-delivary-app` instalado.
 - Credencial configurada na API: `ADMIN_USUARIO=admin` e `ADMIN_SENHA_HASH` com o resumo BCrypt da senha de teste, gerado fora do repositório, por exemplo com `htpasswd -bnBC 12 "" 'senha-de-teste' | tr -d ':\n'`. A senha nunca é escrita em arquivo do repositório.
-- Para a tela: `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA` no ambiente de quem roda o Playwright, com a mesma credencial. Na esteira, o responsável cadastra os dois como segredos no GitHub, no repositório `bendito-delivary-app`, quando a implementação desta história começar.
+- Para a tela: `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA`, com a mesma credencial, valem só para quem roda este guia à mão contra a API real. A esteira do app não usa esses segredos: roda os testes de tela contra a API simulada (`tests/e2e/apoio.js` e `tests/e2e/apoio/sessao.js`).
 - Um dia em andamento com ao menos uma venda, criado pelas rotas das HU-001 e HU-003 com sessão.
 - Os testes de API usam a credencial de teste própria do `AbstractIntegrationTest`, válida só no banco descartável.
 - Cada pedido de merge executa só os cenários que entrega: primeiro pedido, cenários 1 a 16; segundo, 17 a 21.

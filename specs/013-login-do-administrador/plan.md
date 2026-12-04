@@ -39,7 +39,7 @@ Conferido contra `.specify/memory/constitution.md`.
 
 Observação sobre a base: o ramo parte da `dev` com as specs 001 a 011 mescladas. Esta história usa a migration `V11`. A HU-012 não cria migration e não existe `V10`; o Flyway aceita a lacuna.
 
-Observação sobre o filtro e a T046 da spec 001: a spec 001 previu a proteção em `core/security/` (T046). O filtro depende do `ISessaoService` do `business/sessao`, e o `core/` não pode depender do `business/` nem mudar por causa de um módulo (Artigo XII). Por isso o `SessaoFiltro` fica em `business/sessao` e é registrado na `SegurancaConfig`, em `config/`, ao lado do `CorsConfig`. A T039 desta spec executa a T046 da spec 001 por referência, e a spec 001 passou a citá-la.
+Observação sobre o filtro e a T046 da spec 001: a spec 001 previu a proteção em `core/security/` (T046). O filtro depende do `ISessaoService` do `business/sessao`, e o `core/` não pode depender do `business/` nem mudar por causa de um módulo (Artigo XII). Por isso o `SessaoFiltro` fica em `business/sessao` e é registrado na `SegurancaConfig`, em `config/`, ao lado do `CorsConfig`. A T039 desta spec executa a T046 da spec 001 por referência, e a spec 001 passou a citá-la. Na entrega, o `CorsConfig` deixou de ser `WebMvcConfigurer` e passou a registrar um `CorsFilter` que roda antes do `SessaoFiltro`, para o `401` escrito pelo filtro sair com `Access-Control-Allow-Origin`; segue com `allowCredentials(true)` e expõe `Content-Disposition` e `Retry-After`.
 
 Observação sobre o formato de erro: o `401` do filtro, o `401` da credencial e o `429` do bloqueio saem no formato `ApiResponse.erro`, montados pelo filtro e pelo controlador sem exceção nova, porque o `GlobalExceptionHandler` não tem tratador para eles e o `core/` não muda. O `400` dos campos usa a `FieldValidationException` existente, com o prefixo do campo, como as specs anteriores.
 
@@ -115,7 +115,7 @@ bendito-delivary-api/
 ├── pom.xml (alterado: spring-security-crypto)
 ├── src/main/resources/db/migration/V11__cria_sessao_e_controle_login.sql
 ├── src/main/java/br/com/beneditofogao/config/
-│   ├── CorsConfig.java (alterado: credenciais e Retry-After)
+│   ├── CorsConfig.java (alterado: passou de `WebMvcConfigurer` a um `CorsFilter` que roda antes do `SessaoFiltro`, com credenciais e expondo `Content-Disposition` e `Retry-After`)
 │   └── SegurancaConfig.java
 ├── src/main/java/br/com/beneditofogao/business/sessao/
 │   ├── MensagensSessao.java
