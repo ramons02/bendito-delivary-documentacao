@@ -196,3 +196,13 @@ Lista dos tipos de achado que as rodadas do `analyze` já encontraram. A skill `
 - Duas irmãs com funções de mesmo resultado (link `wa.me` sem número, montagem do conteúdo da comanda): fique com a da dona, com parâmetro opcional se preciso, sem mudar a saída; a outra cita "da spec N".
 - Condição de ordem de implementação escrita em paralelo ("se a HU-021 for implementada antes desta, ajuste também..."): com a ordem numérica fixada no merge, a condição vira afirmação ou some.
 - Tarefa de alinhamento do protótipo prevista para "outro pedido de merge da documentação": nomeie desde o plano o pedido de merge de consolidação do lote, para não sobrar texto de um pedido que não existe.
+
+## Aprendido na HU-024
+
+- Banco compartilhado por toda a suíte de integração e regra com limite global de linhas (50 contas): dê a cada classe de teste um prefixo próprio e um teto de linhas, com a soma abaixo do limite, e diga que nenhuma classe altera o registro comum.
+- Teste que prova "com sessão não recebe `401`" numa rota que grava ou conta tentativa: mande usar corpo que é recusado antes de qualquer efeito, para o teste não mudar dados nem contar para o bloqueio.
+- Uma classe de teste do Spring tem um único contexto: dois cenários de configuração diferentes (banco vazio com e sem variáveis) vão em classes separadas ou em teste unitário.
+- Cabeçalho posto pelo filtro e de novo pela resposta (`Cache-Control`) sai duplicado: diga qual escreve e com que método substitui o anterior.
+- Recusa que precisa gravar algo (tentativa errada no bloqueio) não pode ser exceção dentro da transação, que desfaz a gravação: devolva um resultado e monte a resposta fora do serviço.
+- Rota protegida que recusa uma senha conferida: não responda `401`, que a tela trata como sessão perdida; use `400` no campo.
+- Constante ou variante de tipo citada no modelo de dados, no contrato e nas tarefas: confira o lugar e o intervalo ("de X a Y") contra a tabela de origem, contando as linhas.
