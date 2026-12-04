@@ -23,7 +23,7 @@ Uma por dia encerrado do período, lida pelo `ExportacaoDiaRepositoryImpl`.
 
 Os nomes dos campos do fechamento (`trocoInicial`, `valorEsperado`, `valorContado`, `diferenca`) e das colunas que os guardam seguem a spec 008, que os grava nas colunas `troco_inicial`, `valor_esperado`, `valor_contado` e `diferenca` (V9). Quando um dia não tem os campos do fechamento (só possível antes da HU-008), as quatro células de valor deles saem vazias e a `Situação` sai `Sem conferência`, como na tela das HU-009 e HU-010.
 
-Ordem: `data_inicio` decrescente, depois `hora_inicio` decrescente, depois `id` decrescente, a mesma do histórico da HU-009.
+Ordem: `encerrado_em` decrescente, depois `id` decrescente, a mesma do histórico da HU-009 (que ordena pelo encerramento). Nos dados normais coincide com a ordem pela data e hora de início.
 
 Filtro: `data_inicio` entre `dataInicial` e `dataFinal`, inclusive, cada ponta só quando informada.
 
