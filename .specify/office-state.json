@@ -1,8 +1,8 @@
 {
   "project": "bendito-fogao",
   "active_agent": "implement",
-  "current_feature": "015-montar-e-registrar-pedido",
-  "last_updated": "2026-12-04T15:21:39Z",
+  "current_feature": "016-imprimir-e-reimprimir-pedido",
+  "last_updated": "2026-12-04T15:44:13Z",
   "agents": {
     "constitution": {
       "name": "Agente Constituição",
@@ -32,11 +32,11 @@
     "implement": {
       "name": "Agente Executor",
       "status": "working",
-      "task": "014 entregue (api #39-41, app #23-25); iniciando 015"
+      "task": "015 entregue (api #42, app #26); iniciando 016"
     }
   },
   "metrics": {
     "tasks_total": 895,
-    "tasks_completed": 654
+    "tasks_completed": 716
   }
 }
