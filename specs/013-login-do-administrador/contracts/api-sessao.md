@@ -50,7 +50,7 @@ Grava `encerrada_em` na sessão do cookie, se ela existir e estiver ativa. Respo
 
 ## Proteção das demais rotas
 
-Toda rota cujo caminho começa com `/api/`, salvo as três acima e o método `OPTIONS`, exige sessão válida. Isso inclui todas as rotas das specs 001 a 011 (`/api/v1/dias/...`), a rota atual do cardápio `/api/itens-cardapio` e as que vierem das HU-014 em diante. Sem sessão válida, o `SessaoFiltro` responde `401` `NAO_AUTENTICADO` antes do controlador e antes de qualquer outra verificação das specs de origem (corpo, formato de id, existência do dia), sem ler nem gravar nada.
+Toda rota cujo caminho começa com `/api/`, salvo as três acima e o método `OPTIONS`, exige sessão válida. Isso inclui todas as rotas das specs 001 a 011 (`/api/v1/dias/...`), as rotas do cardápio (`/api/itens-cardapio` quando esta spec foi escrita, `/api/v1/itens-cardapio` desde a HU-014) e as que vierem das HU-014 em diante. Sem sessão válida, o `SessaoFiltro` responde `401` `NAO_AUTENTICADO` antes do controlador e antes de qualquer outra verificação das specs de origem (corpo, formato de id, existência do dia), sem ler nem gravar nada.
 
 Toda resposta de caminho `/api/` leva `Cache-Control: no-store`.
 

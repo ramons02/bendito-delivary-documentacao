@@ -86,6 +86,8 @@ Observação sobre as rotas protegidas: o `RotasProtegidasIT` (T033) percorre es
 | `GET`, `PUT` | `/api/itens-cardapio/{id}` | cardápio atual |
 | `PATCH` | `/api/itens-cardapio/{id}/toggle-status` | cardápio atual |
 
+Observação posterior: a HU-014 trocou o caminho do cardápio para `/api/v1/itens-cardapio` e o `toggle-status` por `PATCH /{id}/inativar` e `/{id}/reativar`; essas rotas nascem protegidas e entraram no `RotasProtegidasIT` pela spec 014. O caminho antigo responde `404` com sessão.
+
 Observação sobre os testes de tela e o bloqueio global: o bloqueio vale para o sistema inteiro, então os testes Playwright do bloqueio rodam num projeto próprio, em série e depois de todos os outros (T058), para não bloquear a entrada do passo de preparação. Nos testes de API, o `AbstractIntegrationTest` restaura `controle_login` depois de cada teste e cria a sessão direto na tabela, sem passar pela entrada.
 
 Observação sobre a entrega: são dois pedidos de merge, cada um com os testes do código que leva. O primeiro leva a Preparação, a História 1, a História 2 e os ajustes das specs 001 a 011, juntas porque a tela e a API passam a exigir sessão no mesmo pedido em que os testes antigos são ajustados (cenários 1 a 16 do guia rápido). O segundo leva a História 3 e o polimento (cenários 17 a 21).
