@@ -1,8 +1,8 @@
 {
   "project": "bendito-fogao",
-  "active_agent": "idle",
-  "current_feature": "013-login-do-administrador",
-  "last_updated": "2026-12-04T14:47:56Z",
+  "active_agent": "implement",
+  "current_feature": "015-montar-e-registrar-pedido",
+  "last_updated": "2026-12-04T15:21:39Z",
   "agents": {
     "constitution": {
       "name": "Agente Constituição",
@@ -31,12 +31,12 @@
     },
     "implement": {
       "name": "Agente Executor",
-      "status": "completed",
-      "task": "012 e 013 entregues (api #37 #38, app #21 #22, infra #5); T066 aguarda homologação"
+      "status": "working",
+      "task": "014 entregue (api #39-41, app #23-25); iniciando 015"
     }
   },
   "metrics": {
     "tasks_total": 895,
-    "tasks_completed": 598
+    "tasks_completed": 654
   }
 }
