@@ -169,8 +169,8 @@
 
 **Teste independente**: cenário 14 do guia rápido.
 
-- [ ] T035 [P] [US4] [condicionado HU-021] Testes do botão `WhatsApp`: no Vitest, a linha não cancelada tem `WhatsApp`, que abre a `JanelaPedido` como `Reimprimir`, e a cancelada não tem; no Playwright, o cenário 14 do guia rápido em computador e em largura de celular, em `bendito-delivary-app/tests/unit/ListaPedidosWhatsApp.test.jsx`, `bendito-delivary-app/tests/e2e/pedido-whatsapp-lista-desktop.spec.js` e `bendito-delivary-app/tests/e2e/pedido-whatsapp-lista-mobile.spec.js`
-- [ ] T036 [US4] [condicionado HU-021] Acrescentar à `ListaPedidos` o botão `WhatsApp` nas linhas não canceladas, que abre a janela do pedido pela mesma ação de `Reimprimir`, e à função `botoesDaLinha` a regra dele, ajustando o teste de T016, em `bendito-delivary-app/src/components/ListaPedidos.jsx`, `bendito-delivary-app/src/utils/listaPedidos.js` e `bendito-delivary-app/tests/unit/listaPedidos.test.js`, dependente de T029
+- [X] T035 [P] [US4] [condicionado HU-021] Testes do botão `WhatsApp`: no Vitest, a linha não cancelada tem `WhatsApp`, que abre a `JanelaPedido` como `Reimprimir`, e a cancelada não tem; no Playwright, o cenário 14 do guia rápido em computador e em largura de celular, em `bendito-delivary-app/tests/unit/ListaPedidosWhatsApp.test.jsx`, `bendito-delivary-app/tests/e2e/pedido-whatsapp-lista-desktop.spec.js` e `bendito-delivary-app/tests/e2e/pedido-whatsapp-lista-mobile.spec.js`
+- [X] T036 [US4] [condicionado HU-021] Acrescentar à `ListaPedidos` o botão `WhatsApp` nas linhas não canceladas, que abre a janela do pedido pela mesma ação de `Reimprimir`, e à função `botoesDaLinha` a regra dele, ajustando o teste de T016, em `bendito-delivary-app/src/components/ListaPedidos.jsx`, `bendito-delivary-app/src/utils/listaPedidos.js` e `bendito-delivary-app/tests/unit/listaPedidos.test.js`, dependente de T029
 
 ---
 
