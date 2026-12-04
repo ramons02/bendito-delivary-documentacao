@@ -1,8 +1,8 @@
 {
   "project": "bendito-fogao",
   "active_agent": "idle",
-  "current_feature": "011-exportar-relatorios",
-  "last_updated": "2026-12-04T12:25:01Z",
+  "current_feature": "013-login-do-administrador",
+  "last_updated": "2026-12-04T14:47:56Z",
   "agents": {
     "constitution": {
       "name": "Agente Constituição",
@@ -32,11 +32,11 @@
     "implement": {
       "name": "Agente Executor",
       "status": "completed",
-      "task": "011 entregue (api #36, app #20); T027 e T032 aguardam a HU-018"
+      "task": "012 e 013 entregues (api #37 #38, app #21 #22, infra #5); T066 aguarda homologação"
     }
   },
   "metrics": {
     "tasks_total": 895,
-    "tasks_completed": 514
+    "tasks_completed": 598
   }
 }
