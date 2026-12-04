@@ -2,6 +2,20 @@
 
 <!--
 Relatório de impacto da sincronização
+Mudança de versão: 1.4.0 para 1.5.0 (MINOR)
+Emenda 1.5.0: entra no escopo a configuração do sistema, pedida pelo responsável em 04/12/2026. As
+  contas do administrador passam a ficar no banco: as variáveis de ambiente só criam as contas iniciais
+  quando o banco ainda não tem nenhuma. Dentro do sistema, o administrador troca o próprio usuário e a
+  própria senha e cria, desativa, reativa e redefine a senha das outras contas, todas com o mesmo
+  perfil, ainda sem níveis de permissão. A leitura da identidade da marca passa a ser a única rota de
+  dados aberta sem sessão, porque a página inicial e o login a mostram. A parametrização permite trocar a logo, o nome da marca, o
+  lema, os contatos e a cor principal; os valores atuais da marca são o padrão. Artigos alterados: II
+  (escopo), III (identidade visual), VI (autenticação), VII (protótipo) e VIII (acesso). Artefatos
+  dependentes: HU-024 e spec 024, na entrega seguinte. Spec 013 e HU-013 continuam válidas como estão
+  até a spec 024 ser implementada, quando ganham nota apontando a mudança da origem das contas. Modelos
+  do SpecKit sem mudança necessária.
+
+Histórico da versão 1.4.0
 Mudança de versão: 1.3.1 para 1.4.0 (MINOR)
 Emenda 1.4.0: o Artigo VI deixa de prever um único administrador e passa a aceitar mais de uma conta
   de administrador, todas com o mesmo perfil e definidas por variável de ambiente, a pedido do
@@ -80,6 +94,7 @@ Dentro do escopo:
 * Relação dos itens vendidos no dia e resultado por período no histórico.
 * Listagem cronológica das movimentações, com estorno em caso de erro.
 * Página inicial de apresentação e login com um único perfil, o de administrador.
+* Configuração do sistema, dentro do sistema e só com sessão: as contas do administrador (trocar o próprio usuário e a própria senha, criar, desativar, reativar e redefinir a senha de outras contas) e a parametrização da marca (logo, nome, lema, contatos e cor principal). Entrou no escopo em 04/12/2026, por decisão do responsável.
 * Histórico de dias encerrados, consulta detalhada e exportação em CSV ou impressão.
 
 Fora do escopo desta versão:
@@ -103,6 +118,7 @@ O protótipo segue a identidade da logo da marca, que está em `prototipo/public
 * A logo aparece com cantos arredondados e sombra suave, no topo e nas telas de apresentação e de login.
 * Fonte manuscrita grossa para o nome da marca e para títulos de seção de destaque, fonte sem serifa legível para o restante.
 * Tom de comunicação caseiro e direto. Lema da marca: "Feito no dia, feito com amor!".
+* A logo, o nome da marca, o lema, os contatos e a cor principal podem ser trocados na configuração do sistema. Os valores deste artigo são o padrão, usados enquanto nada for trocado e quando a configuração for restaurada. A cor escolhida precisa manter contraste legível com o texto e com o fundo creme; o tema claro, as fontes e o formato dos componentes não mudam.
 
 ### Artigo IV. Regras de redação
 
@@ -131,9 +147,9 @@ A aplicação final usa:
 
 A arquitetura do back-end segue a skill `java-arquitetura`, o padrão modular `core/` mais `business/`, descrito no Artigo XII. A autenticação foi decidida pelo responsável em 02/12/2026 e está detalhada na spec 013:
 
-* Um único perfil, o de administrador, com uma ou mais contas definidas por variável de ambiente em cada ambiente: a conta principal e, se houver, até dez contas adicionais, todas com o mesmo acesso. A senha de cada conta é guardada só como resumo BCrypt, nunca em texto aberto. Decisão do responsável em 04/12/2026.
+* Um único perfil, o de administrador, com uma ou mais contas, todas com o mesmo acesso. As contas ficam no banco. As variáveis de ambiente (a conta principal e, se houver, até dez contas adicionais) só criam as contas iniciais quando o banco ainda não tem nenhuma conta; depois disso, as contas se mantêm pela configuração do sistema. A senha de cada conta é guardada só como resumo BCrypt, nunca em texto aberto. Sempre existe ao menos uma conta ativa. Decisões do responsável em 04/12/2026.
 * Sessão guardada no servidor e identificada por um cookie `HttpOnly`, `Secure` e `SameSite=Strict`. O banco guarda só o resumo do código da sessão. A sessão vale oito horas a partir da entrada e não se renova com o uso.
-* Toda rota da API exige sessão, exceto as da própria sessão, e a falta de sessão é recusada antes de qualquer outra verificação.
+* Toda rota da API exige sessão, exceto as da própria sessão e a leitura da identidade da marca (logo, nome, lema, contatos e cor principal), que a página inicial e o login mostram antes da entrada. A falta de sessão é recusada antes de qualquer outra verificação. Alterar a identidade da marca exige sessão.
 * Depois de cinco tentativas erradas seguidas, o login fica bloqueado por 30 segundos para o sistema todo.
 * A tela e a API ficam no mesmo domínio.
 
@@ -144,7 +160,7 @@ A hospedagem ainda não foi decidida e entra como decisão do responsável do pr
 * Navegável, em React com Vite, e representa o front-end da aplicação final.
 * Estado com `useState` e `useReducer` do próprio React. Sem bibliotecas de estado global.
 * Como o protótipo ainda não tem back-end Java nem banco, os dados ficam no `localStorage` do navegador para sobreviver ao fechamento da aba. Isso vale só para o protótipo e será trocado por chamadas à API Java com PostgreSQL.
-* Aplicação de página única com apresentação, login e o sistema, que tem quatro abas: vendas do dia, pedidos, cardápio e histórico. Responsiva, pensada para uso rápido no balcão em computador, tablet e celular. O conteúdo usa a largura disponível, sem faixas vazias nas laterais em monitores largos. Alvos de toque grandes e campos de valor com teclado numérico.
+* Aplicação de página única com apresentação, login e o sistema, que tem quatro abas: vendas do dia, pedidos, cardápio e histórico, e a configuração do sistema, aberta pelo topo. Responsiva, pensada para uso rápido no balcão em computador, tablet e celular. O conteúdo usa a largura disponível, sem faixas vazias nas laterais em monitores largos. Alvos de toque grandes e campos de valor com teclado numérico.
 * No protótipo, a credencial do administrador é fixa, de demonstração, e validada no próprio navegador. Ela não é segredo, porque o protótipo não guarda dados reais, e por isso pode ficar no repositório (decisão do responsável em 02/12/2026). Ela nunca é usada na aplicação final, onde a autenticação é feita no back-end, como descreve o Artigo VI.
 * O cardápio e os pedidos do protótipo também ficam no armazenamento do navegador, inclusive o telefone opcional do cliente. O cardápio vem com itens de exemplo, com preços fictícios, para o responsável ajustar.
 * O protótipo traz alguns dias encerrados de exemplo, para que o histórico possa ser explorado desde a primeira abertura.
@@ -182,7 +198,7 @@ A hospedagem ainda não foi decidida e entra como decisão do responsável do pr
 * Se o dinheiro em gaveta ficar negativo, o painel destaca o problema e pede para conferir os lançamentos. O lançamento não é bloqueado.
 * O estorno registra a data e a hora em que foi feito, e isso aparece na listagem, no detalhe e nas exportações.
 * A sessão do administrador expira em 8 horas e, depois de 5 tentativas de acesso erradas, o login fica bloqueado por 30 segundos. Esses valores valem para o protótipo e para a aplicação final, como confirma o Artigo VI.
-* O acesso ao sistema exige login. Existe um único perfil, o de administrador. Sem cadastro de usuários nem níveis de permissão nesta versão.
+* O acesso ao sistema exige login. Existe um único perfil, o de administrador. As contas são mantidas pelos próprios administradores na configuração do sistema, todas com o mesmo acesso, sem níveis de permissão nesta versão.
 
 ### Artigo IX. Alinhamento dos artefatos
 
@@ -268,4 +284,4 @@ O projeto é dividido em quatro repositórios, todos na conta `ramons02` do GitH
 * Todo pedido de merge confere a conformidade com os Artigos IV, X, XI, XII e XIII. Complexidade fora do padrão precisa de justificativa escrita no próprio pedido.
 * Orientação para o dia a dia: `docs/RASTREABILIDADE.md` liga cada história ao protótipo, e a skill `java-arquitetura` guia o back-end.
 
-**Versão**: 1.4.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-04
+**Versão**: 1.5.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-04
