@@ -137,9 +137,9 @@
 
 **Meta**: provar, quando a montagem do pedido existir, que o preço gravado no pedido não muda e que o item inativo some da montagem. Entram nos pedidos de merge da HU-015, que as cita por referência: T051 no primeiro (API) e T052 e T053 no segundo (app).
 
-- [ ] T051 [P] [US2] [condicionado HU-015] Teste de ponta a ponta de API do cenário 9 e do passo 3 do cenário 11: pedido registrado com o preço antigo continua com ele, e com o mesmo total, depois de `PUT` no item; pedido novo usa o preço novo; pedido antigo com item inativado continua com o item, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioPedidoIT.java`
-- [ ] T052 [P] [US3] [condicionado HU-015] Teste Playwright em computador dos cenários 9 e 11 do guia rápido, com a montagem do pedido da HU-015, em `bendito-delivary-app/tests/e2e/cardapio-pedido-desktop.spec.js`
-- [ ] T053 [P] [US3] [condicionado HU-015] Teste Playwright em largura de celular dos mesmos casos de T052, em `bendito-delivary-app/tests/e2e/cardapio-pedido-mobile.spec.js`
+- [X] T051 [P] [US2] [condicionado HU-015] Teste de ponta a ponta de API do cenário 9 e do passo 3 do cenário 11: pedido registrado com o preço antigo continua com ele, e com o mesmo total, depois de `PUT` no item; pedido novo usa o preço novo; pedido antigo com item inativado continua com o item, em `bendito-delivary-api/src/test/java/br/com/beneditofogao/business/cardapio/ItemCardapioPedidoIT.java`
+- [X] T052 [P] [US3] [condicionado HU-015] Teste Playwright em computador dos cenários 9 e 11 do guia rápido, com a montagem do pedido da HU-015, em `bendito-delivary-app/tests/e2e/cardapio-pedido-desktop.spec.js`
+- [X] T053 [P] [US3] [condicionado HU-015] Teste Playwright em largura de celular dos mesmos casos de T052, em `bendito-delivary-app/tests/e2e/cardapio-pedido-mobile.spec.js`
 
 ---
 
