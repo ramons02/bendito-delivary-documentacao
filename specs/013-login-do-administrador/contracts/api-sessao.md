@@ -33,7 +33,7 @@ Código `200`, com `Set-Cookie: bf_sessao=...; Max-Age=28800; Path=/api; Secure;
 
 | Campo | Tipo | Descrição |
 |---|---|---|
-| `usuario` | texto | O usuário configurado, em minúsculas |
+| `usuario` | texto | O usuário da conta que entrou, em minúsculas (FR-030) |
 | `segundosRestantes` | inteiro | Segundos até a sessão vencer, arredondados para baixo |
 
 ## Confirmar a sessão

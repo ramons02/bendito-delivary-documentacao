@@ -17,7 +17,7 @@ Esta funcionalidade entrega a entrada do administrador, a sessão de 8 horas que
 - **Tipo de projeto**: aplicação web com back-end e front-end separados, nos repositórios `bendito-delivary-api` e `bendito-delivary-app`, e as variáveis em `bendito-delivary-infra`.
 - **Metas de desempenho**: a entrada leva o tempo de uma comparação BCrypt de custo 12, algumas centenas de milissegundos; a conferência da sessão em cada pedido é uma busca por índice único. Sem meta numérica.
 - **Restrições**: senha nunca em texto aberto em repositório, log ou resposta; sessão guardada só como resumo; 8 horas desde a entrada, sem renovar; bloqueio global sob trava de linha; `401` antes de qualquer outra verificação; sem exclusão física; tela sem dado de sessão no armazenamento do navegador.
-- **Escala e âmbito**: um único caixa, um único restaurante e um único administrador, com uma sessão por aparelho.
+- **Escala e âmbito**: um único caixa, um único restaurante e um único perfil de administrador (uma ou mais contas desde 04/12/2026, FR-029), com uma sessão por aparelho.
 
 ## Verificação da Constituição
 

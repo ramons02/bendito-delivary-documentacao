@@ -7,7 +7,8 @@ O caixa tem dados financeiros e só deve ser usado por quem tem acesso. Nesta ve
 Como administrador, quero entrar com usuário e senha, para acessar o caixa com segurança e sair quando terminar.
 
 ## Regras de negócio
-* Existe um único perfil, o de administrador. Não há cadastro de outros usuários nem níveis de permissão.
+* Existe um único perfil, o de administrador. Não há cadastro de usuários pela tela nem níveis de permissão.
+* Pode haver mais de uma conta de administrador, cada uma com o seu usuário e a sua senha, definidas na configuração do ambiente, todas com o mesmo acesso.
 * O acesso exige usuário e senha.
 * A mensagem de erro não revela se foi o usuário ou a senha que falhou.
 * A senha pode ser mostrada ou ocultada durante a digitação.

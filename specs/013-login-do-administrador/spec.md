@@ -40,6 +40,10 @@ Decisões tomadas sem o responsável, no modo automático, pela opção recomend
 - Q: Como fica a senha de demonstração do protótipo, que estava em texto aberto no `Login.jsx`? → A: A credencial de demonstração do protótipo não é segredo: o protótipo valida o login no navegador e não guarda dados reais (Artigo VII). Ela fica fixa em `prototipo/src/credencialDemonstracao.js`, sem cadastro no GitHub nem na Vercel; as variáveis `VITE_PROTOTIPO_USUARIO` e `VITE_PROTOTIPO_SENHA` são opcionais e só trocam o valor localmente. Os testes Playwright usam a mesma credencial e rodam todos na esteira. A produção nunca usa essa senha. Decidido (confirmado pelo responsável em 02/12/2026) (revê a decisão anterior do mesmo dia, que exigia a variável). Alternativas descartadas: senha só em variável de ambiente, com cadastro de segredo no GitHub e na Vercel; manter a senha dentro do `Login.jsx`.
 - Q: Quem cadastra a credencial dos testes de tela da aplicação? → A: O responsável cadastra os segredos `E2E_ADMIN_USUARIO` e `E2E_ADMIN_SENHA` no GitHub, no repositório `bendito-delivary-app`, quando a implementação desta história começar; o passo de preparação do Playwright (T013) os usa. É um lembrete, não uma escolha.
 
+### Session 2026-12-04
+
+- Q: Pode haver mais de um administrador? → A: Sim. O responsável pediu em 04/12/2026 duas contas na homologação. Continua um único perfil, sem cadastro pela tela: a conta principal vem de `ADMIN_USUARIO` e `ADMIN_SENHA_HASH`, e as outras, até dez, de `ADMIN_CONTAS_EXTRAS` (secreta), no formato `usuario:resumo` separadas por `;`. Todas têm o mesmo acesso, o bloqueio de tentativas continua valendo para o sistema inteiro e a sessão guarda qual conta entrou. Decidido pelo responsável em 04/12/2026, com emenda 1.4.0 da constituição.
+
 ## Cenários de Uso e Testes (obrigatório)
 
 ### História 1: Entrar no caixa e sair (Prioridade: P1)
@@ -164,6 +168,8 @@ Como administrador, quero que o login seja bloqueado por 30 segundos depois de 5
 - **FR-025**: As respostas do servidor com dados do caixa MUST pedir ao navegador que não as guarde em cache.
 - **FR-026**: As sessões encerradas ou vencidas MUST ficar guardadas com o momento do encerramento, sem exclusão física.
 - **FR-027**: O servidor MUST registrar no log da aplicação cada tentativa recusada por credencial, cada início de bloqueio, cada entrada e cada saída, com data e hora, e MUST NOT registrar o usuário digitado, a senha nem o identificador da sessão.
+- **FR-029**: O sistema MUST aceitar, além da conta principal, até dez contas de administrador em `ADMIN_CONTAS_EXTRAS`, todas com o mesmo acesso. Conta fora da regra (sem usuário, usuário acima de 60 caracteres, resumo fora do formato BCrypt) ou usuário repetido entre as contas MUST impedir a subida da API, com mensagem que diz a variável e a posição da conta, sem o valor. A senha MUST continuar conferida uma única vez por tentativa, com o resumo da conta do usuário digitado ou com o da conta principal quando o usuário não existe.
+- **FR-030**: A sessão MUST guardar o usuário da conta que entrou, e a entrada e a confirmação MUST devolver esse usuário. Sessões abertas antes dessa regra são atribuídas à conta principal.
 - **FR-028**: Os valores de 8 horas, 5 tentativas e 30 segundos MUST vir da configuração do servidor, com esses valores como padrão, para a confirmação prevista pela HU na fase do back-end não exigir mudança de código.
 
 ### Entidades-Chave
