@@ -2,6 +2,16 @@
 
 <!--
 Relatório de impacto da sincronização
+Mudança de versão: 1.3.1 para 1.4.0 (MINOR)
+Emenda 1.4.0: o Artigo VI deixa de prever um único administrador e passa a aceitar mais de uma conta
+  de administrador, todas com o mesmo perfil e definidas por variável de ambiente, a pedido do
+  responsável em 04/12/2026 para a homologação. Continua sem cadastro de usuários e sem níveis de
+  permissão (Artigo VIII sem mudança). Artefatos dependentes conferidos: HU-013, spec 013 (spec, plan,
+  data-model, research, contrato e tarefas) e variáveis da infra, ajustados na mesma entrega. Planos
+  antigos das specs 001 a 006 citam o administrador único como contexto histórico e ficam como estão.
+  Modelos do SpecKit sem mudança necessária.
+
+Histórico da versão 1.3.1
 Mudança de versão: 1.3.0 para 1.3.1 (PATCH)
 Emenda 1.3.1: o Artigo VIII deixa de dizer que a sessão de oito horas e o bloqueio de 30 segundos após
   cinco tentativas "serão confirmados na fase do back-end", porque o Artigo VI já os confirmou na emenda
@@ -121,7 +131,7 @@ A aplicação final usa:
 
 A arquitetura do back-end segue a skill `java-arquitetura`, o padrão modular `core/` mais `business/`, descrito no Artigo XII. A autenticação foi decidida pelo responsável em 02/12/2026 e está detalhada na spec 013:
 
-* Um único administrador, com usuário e senha definidos por variável de ambiente em cada ambiente. A senha é guardada só como resumo BCrypt, nunca em texto aberto.
+* Um único perfil, o de administrador, com uma ou mais contas definidas por variável de ambiente em cada ambiente: a conta principal e, se houver, até dez contas adicionais, todas com o mesmo acesso. A senha de cada conta é guardada só como resumo BCrypt, nunca em texto aberto. Decisão do responsável em 04/12/2026.
 * Sessão guardada no servidor e identificada por um cookie `HttpOnly`, `Secure` e `SameSite=Strict`. O banco guarda só o resumo do código da sessão. A sessão vale oito horas a partir da entrada e não se renova com o uso.
 * Toda rota da API exige sessão, exceto as da própria sessão, e a falta de sessão é recusada antes de qualquer outra verificação.
 * Depois de cinco tentativas erradas seguidas, o login fica bloqueado por 30 segundos para o sistema todo.
@@ -258,4 +268,4 @@ O projeto é dividido em quatro repositórios, todos na conta `ramons02` do GitH
 * Todo pedido de merge confere a conformidade com os Artigos IV, X, XI, XII e XIII. Complexidade fora do padrão precisa de justificativa escrita no próprio pedido.
 * Orientação para o dia a dia: `docs/RASTREABILIDADE.md` liga cada história ao protótipo, e a skill `java-arquitetura` guia o back-end.
 
-**Versão**: 1.3.1 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-02
+**Versão**: 1.4.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-04

@@ -164,6 +164,16 @@ Sem tarefa própria: a Preparação já cobre o que bloqueia as histórias. As H
 
 ---
 
+## Fase 7: Vários administradores (pedido do responsável em 04/12/2026)
+
+- [X] T067 Aceitar contas adicionais em `ADMIN_CONTAS_EXTRAS` no `CredencialAdministrador` (formato, limite de dez, usuário repetido, mensagens sem o valor, `buscar` sem parar na primeira) e conferir a senha no `SessaoService` uma única vez com o resumo da conta digitada ou o da principal, em `bendito-delivary-api/src/main/java/br/com/beneditofogao/business/sessao/CredencialAdministrador.java` e `SessaoService.java` (FR-029) Entregue no pedido de merge 49 da api.
+- [X] T068 Guardar o usuário na sessão com a migration `V14__adiciona_usuario_em_sessao_admin.sql`, gravar na entrada e devolver na entrada e na confirmação, com a conta principal para as sessões antigas, em `SessaoModel`, `SessaoRepositoryImpl` e `SessaoService` (FR-030) Entregue no pedido de merge 49 da api.
+- [X] T069 [P] Testes: `CredencialAdministradorContasExtrasTest` (16 casos), três casos novos em `SessaoServiceTest` e `SessaoVariosAdministradoresIT` com PostgreSQL real (cada conta entra com a sua senha, a senha de uma não abre a outra, a confirmação devolve quem entrou) Suíte da api com 567 testes passando em 04/12/2026.
+- [X] T070 [P] Emenda 1.4.0 da constituição, HU-013, spec, plano, modelo de dados, pesquisa, contrato e `bendito-delivary-infra/variaveis.md` com `ADMIN_CONTAS_EXTRAS`
+- [ ] T071 Cadastrar `ADMIN_CONTAS_EXTRAS` com a segunda conta na homologação do Render e conferir a entrada das duas contas pelo endereço do Vercel, dependente de T067 a T070
+
+---
+
 ## Dependências e ordem
 
 - T001 antes de T004. T002 antes de T006, T007, T008 e T009. T005 antes de T009. T011 antes de T012.

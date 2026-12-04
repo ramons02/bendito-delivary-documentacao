@@ -11,6 +11,10 @@ Fase 1 do plano. Esta história cria a migration `V11__cria_sessao_e_controle_lo
 
 Sem um dos dois, ou com o resumo fora do formato, a API não inicia (FR-017). A senha nunca aparece em log, resposta ou repositório.
 
+Contas adicionais (FR-029, desde 04/12/2026): variável `ADMIN_CONTAS_EXTRAS` (secreta, opcional), até dez contas `usuario:resumo` separadas por `;`, com as mesmas regras de usuário e resumo da conta principal. Usuário repetido entre todas as contas impede a subida. `CredencialAdministrador.contas()` devolve a principal primeiro, e `buscar(usuario)` compara com todas sem parar na primeira.
+
+Sessão (FR-030): a migration `V14__adiciona_usuario_em_sessao_admin.sql` acrescenta `usuario VARCHAR(60)` a `sessao_admin`, gravado na entrada. Nulo nas sessões anteriores, que são da conta principal.
+
 ## Parâmetros (`SessaoPropriedades`)
 
 | Campo | Variável | Padrão | Regra |
