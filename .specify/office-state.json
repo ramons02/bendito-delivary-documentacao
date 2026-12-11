@@ -1,42 +1,42 @@
 {
   "project": "bendito-fogao",
   "active_agent": "implement",
-  "current_feature": "013-login-do-administrador",
-  "last_updated": "2026-12-04T18:13:09Z",
+  "current_feature": "025-publicar-a-producao",
+  "last_updated": "2026-12-11T16:00:09Z",
   "agents": {
     "constitution": {
       "name": "Agente Constituição",
       "status": "completed",
-      "task": "Constituição em .specify/memory/constitution.md"
+      "task": "emenda 1.7.0: cópia manual sob demanda, publicação pela promoção e tela em bendito-fogao.vercel.app"
     },
     "specify": {
       "name": "Agente Especificador",
       "status": "completed",
-      "task": "Specs 001-023 escritas (23 HUs)"
+      "task": "spec 025: Clarifications da publicação automática, FR-015 a FR-019 novos ou reescritos (37 FRs), SC-010 a SC-012"
     },
     "plan": {
       "name": "Agente Arquiteto",
       "status": "completed",
-      "task": "Planos 001-023 prontos"
+      "task": "025: plan, research (itens 5, 8, 9, 17, 21 a 24), contrato novo publicacao-automatica.md, contratos da VPS e da troca, guia rápido com cenários 14 e 15"
     },
     "tasks": {
       "name": "Agente Planejador",
       "status": "completed",
-      "task": "tasks.md 001-023 prontos"
+      "task": "025: 69 tarefas (48 agente, 21 responsável): fluxos de publicação no app e na API, chave SSH, environment e segredos do GitHub, cópia sob demanda"
     },
     "analyze": {
       "name": "Agente Auditor",
       "status": "completed",
-      "task": "Analyze zerado em 001-023"
+      "task": "revisão: rodada 2 de 2: 2 achados (cenário 9 sem tarefa, passado ao T062; premissa das ferramentas na máquina do responsável), corrigidos"
     },
     "implement": {
       "name": "Agente Executor",
       "status": "working",
-      "task": "Correção pedida: mensagem própria para corpo ilegível no login (api #47 no CI)"
+      "task": "025: produção no ar 11/12; faltam ensaio, volta provocada e a troca de 27/12"
     }
   },
   "metrics": {
-    "tasks_total": 895,
-    "tasks_completed": 894
+    "tasks_total": 1037,
+    "tasks_completed": 1028
   }
 }
