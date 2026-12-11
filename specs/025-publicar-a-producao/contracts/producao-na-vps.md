@@ -48,7 +48,7 @@ Os nomes são os de `variaveis.md`. Valores da produção:
 
 Códigos de saída comuns: `0` sucesso; `1` falha de execução; `2` argumento ou pré-condição inválida; `3` outro sistema fora do ar antes, nada feito; `4` uma conferência falhou (da API, na publicação, ou dos dados, na restauração), e cada roteiro abaixo diz o que desfaz ou em que estado deixa a produção; `5` outro sistema fora do ar depois e a mudança foi desfeita.
 
-A conferência do outro sistema chama cada endereço de `CONFERIR_OUTRO_SISTEMA` (lista separada por espaço, em `conferencias.env`) e exige resposta `2xx` ou `3xx` em até 10 segundos. A conferência da API chama `CONFERIR_API` (`https://bendito-api.optisw.com/api/v1/marca`) e exige `200`, tentando a cada 5 segundos por até 120 segundos.
+A conferência do outro sistema chama cada endereço de `CONFERIR_OUTRO_SISTEMA` (lista separada por espaço, em `conferencias.env`) e exige resposta `2xx` ou `3xx` em até 10 segundos. A conferência da API chama `CONFERIR_API` (`https://<IP>.sslip.io/api/v1/marca`) e exige `200`, tentando a cada 5 segundos por até 120 segundos.
 
 ### `instalar.sh`
 
