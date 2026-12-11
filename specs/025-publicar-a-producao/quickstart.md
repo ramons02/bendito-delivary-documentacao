@@ -88,37 +88,38 @@ Automatizado: `testar-copia-seguranca.sh` (quatro cópias locais viram três; fa
 
 ## Cenário 10: ensaio da troca (História 4)
 
-1. Rode `copiar-homologacao.sh <pasta do ensaio>` na sua máquina. Saem `homologacao.dump` e `homologacao-conferencia.txt`. Nada foi gravado na homologação: a sessão foi só de leitura.
-2. Leve os dois arquivos para a VPS e rode `restaurar-teste.sh --arquivo-local homologacao.dump homologacao-conferencia.txt`. Veja `Restauração conferida: igual.` e anote o tempo.
-3. Rode `restaurar-producao.sh --esvaziar` na produção ainda vazia, para treinar a volta: `Banco da produção esvaziado. API parada.`. Suba a API de novo repetindo o job `publicacao` da última execução do fluxo da API (mesma imagem): o `.env` ainda tem as contas iniciais, que são criadas de novo no banco vazio.
-4. Apague os arquivos do ensaio.
+Com a produção no ar e ainda sem uso do cliente:
 
-Automatizado: `testar-copiar-homologacao.sh`, `testar-restaurar-teste.sh`, `testar-restaurar-producao.sh`, `testar-conferencia.sh`.
+1. Na sua máquina, em `bendito-delivary-infra`, rode `producao/levar-cardapio.sh`. Informe, quando pedido, o usuário e a senha da homologação e os da produção (não aparecem).
+2. Veja `Cardápio conferido: N itens iguais.` e anote o tempo.
+3. Entre na produção e confira, na tela do cardápio, os mesmos itens, preços e situações da homologação.
+4. Rode o roteiro de novo: nenhum item é criado nem alterado, e a conferência continua igual (o roteiro é idempotente).
+
+O cardápio levado no ensaio fica na produção. Nada foi gravado na homologação além da sessão do seu login, encerrada no fim.
+
+Automatizado: `testar-levar-cardapio.sh`.
 
 ## Cenário 11: troca do domingo 27/12/2026 (História 4)
 
-Antes: o cliente baixou o CSV dos fechamentos (HU-011) como cópia própria (portão P8), e nenhuma promoção para a `main` acontece até o fim da janela (portão P1).
+Antes: o cliente fechou o caixa do dia na homologação e baixou o CSV dos fechamentos (HU-011) (portão P8); a lista de contas do cliente está combinada (portão P9); nenhuma promoção para a `main` acontece até o fim da janela (portão P1).
 
-Siga o [roteiro da troca](./contracts/roteiro-da-troca.md), passos 1 a 11. Ao fim:
+Siga o [roteiro da troca](./contracts/roteiro-da-troca.md), passos 1 a 8. Ao fim:
 
-1. `Produção restaurada e conferida.`: as contas, o cardápio, os pedidos, os lançamentos e os totais de cada dia são iguais aos da homologação.
-2. Cada conta ativa do cliente entra com o mesmo usuário e a mesma senha.
-3. O atalho do balcão abre `https://bendito-fogao.vercel.app` e a reimpressão de um pedido imprime o cupom como antes.
+1. `Cardápio conferido: N itens iguais.`: o cardápio da produção é igual ao da homologação.
+2. Cada pessoa do cliente entra com a conta criada para ela e troca a senha em Minha conta.
+3. O atalho do balcão abre `https://bendito-fogao.vercel.app`, e o primeiro pedido do dia imprime o cupom como antes.
 4. `Cópia baixada: ...` logo depois da troca, pelo `baixar-copia.sh`.
-5. A cópia, a restauração e a conferência duraram juntas no máximo o tempo do ensaio mais 30 minutos.
+5. O roteiro do cardápio durou no máximo o tempo do ensaio mais 10 minutos.
 
-Se algo falhar antes do passo 11, siga a volta do roteiro e confira que o cliente segue na homologação sem perda de dados; a reserva é o domingo 03/01/2027, antes do horário de expiração do banco da homologação no Render.
+Se algo falhar antes do passo 8, siga a volta do roteiro e confira que o cliente segue na homologação sem perda de dados; a reserva é o domingo 03/01/2027, antes do horário de expiração do banco da homologação no Render.
 
-Automatizado: `testar-copiar-homologacao.sh`, `testar-restaurar-producao.sh`, `testar-gravar-env.sh`, `testar-conferencia.sh`.
+Automatizado: `testar-levar-cardapio.sh`.
 
 ## Cenário 12: depois da troca (Depois da troca)
 
-1. Fim do primeiro dia: `copiar-homologacao.sh --so-conferencia <pasta nova>` e compare com `diff` a conferência nova com a `homologacao-conferencia.txt` de domingo: sem diferença, a homologação não mudou depois da cópia.
-2. Apague as cópias da homologação da VPS e da sua máquina.
-3. Até decidir o destino da homologação, nenhum teste grava nela.
-4. Daí em diante: cópia de segurança com `baixar-copia.sh` quando você ou o cliente pedir e antes de cada mudança de infraestrutura, seguida do cenário 8 depois da mudança; o cliente baixa o CSV do histórico todo mês.
-
-Automatizado: `testar-copiar-homologacao.sh`.
+1. Fim do primeiro dia: abra a homologação pela tela e confira que não há lançamento feito depois da troca.
+2. Até decidir o destino da homologação, nenhum teste grava nela.
+3. Daí em diante: cópia de segurança com `baixar-copia.sh` quando você ou o cliente pedir e antes de cada mudança de infraestrutura, seguida do cenário 8 depois da mudança; o cliente baixa o CSV do histórico todo mês.
 
 ## Cenário 13: segredos, separação e documentação (FR-004, FR-008, FR-009, FR-037)
 
