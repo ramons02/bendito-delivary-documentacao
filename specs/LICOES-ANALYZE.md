@@ -206,3 +206,16 @@ Lista dos tipos de achado que as rodadas do `analyze` já encontraram. A skill `
 - Recusa que precisa gravar algo (tentativa errada no bloqueio) não pode ser exceção dentro da transação, que desfaz a gravação: devolva um resultado e monte a resposta fora do serviço.
 - Rota protegida que recusa uma senha conferida: não responda `401`, que a tela trata como sessão perdida; use `400` no campo.
 - Constante ou variante de tipo citada no modelo de dados, no contrato e nas tarefas: confira o lugar e o intervalo ("de X a Y") contra a tabela de origem, contando as linhas.
+
+## Aprendido na HU-025
+
+- História de publicação e operação: separe em cada tarefa quem a faz (agente, que só escreve arquivos, ou responsável, que roda os roteiros e faz os passos de administrador) e diga, para cada roteiro, quem o roda e onde.
+- Roteiro chamado por chave SSH com `command=` fixo recebe o pedido em `SSH_ORIGINAL_COMMAND`, não em argumento: diga o formato aceito e a recusa do resto.
+- Teste de restauração comparado com o banco em uso falha quando o banco muda depois da cópia: guarde a conferência junto da cópia e compare com ela.
+- Conferir que um banco "não mudou" pelo último registro não pega estorno nem alteração: compare a conferência inteira.
+- Código de saída comum a vários roteiros: confira que todos os roteiros usam o código com o mesmo sentido.
+- Arquivo executável importado por um teste: diga que a execução só roda quando o arquivo é chamado direto.
+- Extensão de arquivo nova (`.mjs`): confira se o lint e o teste do repositório a alcançam pelos padrões de arquivo deles.
+- Composição Docker com segredos no `.env`: diga a forma única de chamar a composição e de onde vem cada variável interpolada.
+- Meta de tempo comparada com um ensaio: compare só as etapas que o ensaio mede.
+- Portão ou passo que pede uma conferência precisa de um roteiro que a produza, ou de outra prova escrita no lugar.
