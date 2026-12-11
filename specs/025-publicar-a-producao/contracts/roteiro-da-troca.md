@@ -14,7 +14,7 @@ Roda na máquina do responsável, com `bash`, `curl` e `python3`:
 producao/levar-cardapio.sh
 ```
 
-* Pede sem eco o usuário e a senha da homologação e os da produção. A senha nunca aparece na saída nem na linha de comando.
+* Pede o usuário e, sem eco, a senha da homologação e os da produção. A senha nunca aparece na saída nem na linha de comando.
 * Endereços padrão: `https://bendito-fogao-homolog.vercel.app` e `https://bendito-fogao.vercel.app`, sobrescrevíveis por `BENDITO_HOMOLOGACAO` e `BENDITO_PRODUCAO`.
 * Lê os itens dos dois (`GET /api/v1/itens-cardapio?inativos=true`), compara pelo nome sem diferenciar maiúsculas de minúsculas e, na produção, cria o que falta, ajusta o preço e acerta a situação (FR-030). Não apaga nem inativa item que exista só na produção.
 * Lê de novo os dois e confere (FR-031). Encerra as duas sessões e apaga a pasta temporária em qualquer saída.
