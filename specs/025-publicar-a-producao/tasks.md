@@ -164,9 +164,9 @@ Aberto antes da janela e mesclado pelo responsável no passo 8 da janela (cenár
 
 Decisão do responsável: a produção começa do zero e leva da homologação só o cardápio (FR-029 a FR-031).
 
-- [ ] T070 [Agente] Escrever `bendito-delivary-infra/producao/testes/testar-levar-cardapio.sh`, com `curl` falso: entrada recusada em cada ambiente (código 3, nada gravado, senha fora da saída e da linha de comando), criação do item que falta, ajuste de preço, inativação e reativação, comparação de nome sem diferenciar maiúsculas, item só na produção intocado e listado (código 4), segunda execução sem gravação, `Cardápio conferido: N itens iguais.`, sessões encerradas e pasta temporária apagada em qualquer saída; ligado ao `rodar-testes.sh`
-- [ ] T071 [Agente] Escrever `bendito-delivary-infra/producao/levar-cardapio.sh` (FR-029 a FR-031, contrato da troca), até o T070 passar, dependente de T070
-- [ ] T072 [Agente] Reescrever `bendito-delivary-infra/producao/roteiro-da-troca.md` pelo contrato revisto e marcar no `producao/README.md` e no `vps/estado.md` que a troca leva só o cardápio e que `copiar-homologacao.sh` e `restaurar-producao.sh` saíram dela (o `--esvaziar` segue útil), dependente de T071
+- [X] T070 [Agente] Escrever `bendito-delivary-infra/producao/testes/testar-levar-cardapio.sh`, com `curl` falso: entrada recusada em cada ambiente (código 3, nada gravado, senha fora da saída e da linha de comando), criação do item que falta, ajuste de preço, inativação e reativação, comparação de nome sem diferenciar maiúsculas, item só na produção intocado e listado (código 4), segunda execução sem gravação, `Cardápio conferido: N itens iguais.`, sessões encerradas e pasta temporária apagada em qualquer saída; ligado ao `rodar-testes.sh`
+- [X] T071 [Agente] Escrever `bendito-delivary-infra/producao/levar-cardapio.sh` (FR-029 a FR-031, contrato da troca), até o T070 passar, dependente de T070
+- [X] T072 [Agente] Reescrever `bendito-delivary-infra/producao/roteiro-da-troca.md` pelo contrato revisto e marcar no `producao/README.md` e no `vps/estado.md` que a troca leva só o cardápio e que `copiar-homologacao.sh` e `restaurar-producao.sh` saíram dela (o `--esvaziar` segue útil), dependente de T071
 
 ---
 
