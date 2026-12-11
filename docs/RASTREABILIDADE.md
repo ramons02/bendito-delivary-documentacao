@@ -156,6 +156,15 @@ HU-024 Configuração do sistema
 * Spec: `specs/024-configuracao-do-sistema/`
 * Validação: Em validação
 
+HU-025 Publicar a produção
+* Tela: nenhuma; nenhuma tela muda
+* Componentes: nenhum no protótipo
+* Back-end: fluxo `.github/workflows/publicar-producao.yml` em `bendito-delivary-api` (testes, imagem no `ghcr.io` e publicação na VPS), com o teste `.github/testes/testar-publicar-producao.sh`
+* Front-end: `vercel.producao.json`, `scripts/publicar-tela.js`, `scripts/endereco-conferencia.js` e o fluxo `.github/workflows/publicar-producao.yml` em `bendito-delivary-app`
+* Infra: `producao/` em `bendito-delivary-infra` (composição `bendito-prod`, `instalar.sh`, `gravar-env.sh`, `publicar.sh`, `copia-seguranca.sh`, `baixar-copia.sh`, `restaurar-teste.sh`, `copiar-homologacao.sh`, `restaurar-producao.sh`, `conferir-contagens.sql`, testes, guia e roteiro da troca) e os atalhos de `balcao/`
+* Spec: `specs/025-publicar-a-producao/`
+* Validação: Em validação
+
 ## Documentos de origem
 
 O arquivo `escopo do projeto` é o documento original do cliente. Onde ele diverge da `CONSTITUICAO.md`, vale a constituição.
