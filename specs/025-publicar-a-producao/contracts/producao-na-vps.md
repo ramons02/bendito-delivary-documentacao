@@ -1,6 +1,6 @@
 # Contrato: produção do Bendito Fogão na VPS
 
-Vale para os arquivos de `bendito-delivary-infra/producao/`. Os roteiros são escritos pelo agente e rodados pelo responsável. Nenhum roteiro mostra valor secreto. Os passos de administrador, as mudanças no proxy de entrada, no usuário de publicação, nas redes compartilhadas e no firewall seguem a esteira do `Infra_vps`.
+Vale para os arquivos de `bendito-delivary-infra/producao/`. Os roteiros são escritos pelo agente e rodados pelo responsável, menos o `publicar.sh`, chamado pelo fluxo de publicação da API a cada envio para a `main` ([contrato da publicação automática](./publicacao-automatica.md)). O `copia-seguranca.sh` é chamado pelo `baixar-copia.sh` do responsável e, no modo `--local`, pelo `publicar.sh`; não há agendamento nem armazenamento externo pago (emenda 1.7.0). Nenhum roteiro mostra valor secreto. Os passos de administrador, as mudanças no proxy de entrada, no usuário de publicação, nas redes compartilhadas e no firewall seguem a esteira do `Infra_vps`.
 
 ## Pastas na VPS
 
@@ -11,7 +11,9 @@ Vale para os arquivos de `bendito-delivary-infra/producao/`. Os roteiros são es
 | `/opt/bendito/prod/conferencias.env` | Endereços de conferência, sem segredo | `root`, `644` |
 | `/opt/bendito/prod/imagem.env` | `IMAGEM_ATUAL` e `IMAGEM_ANTERIOR`, por resumo | `deploy`, `644` |
 | `/opt/bendito/bin/` | Os roteiros abaixo | `root`, `755` |
-| `/opt/bendito/copia/` | `chave-publica.age.txt` e a configuração do `rclone` com a credencial do R2 | `root`, `600` na configuração |
+| `/opt/bendito/copia/chave-publica.age.txt` | Chave pública `age` da produção | `root`, `644` |
+| `/opt/bendito/copias-locais/` | As 3 cópias locais mais recentes de antes da publicação, sem cifra | `deploy`, `700` na pasta e `600` nos arquivos |
+| `/opt/bendito/prod/.trava` | Trava do `publicar.sh` (`flock`), para duas publicações não correrem juntas | `deploy`, `644` |
 
 ## Composição `bendito-prod`
 
@@ -37,7 +39,7 @@ Os nomes são os de `variaveis.md`. Valores da produção:
 | `DB_USER`, `POSTGRES_USER` | `bendito` | não |
 | `DB_PASSWORD`, `POSTGRES_PASSWORD` | o mesmo valor, gerado pelo responsável | sim |
 | `POSTGRES_DB` | `bendito_fogao` | não |
-| `CORS_ORIGENS` | `https://bendito-fogao-caixa.vercel.app` | não |
+| `CORS_ORIGENS` | `https://bendito-fogao.vercel.app` | não |
 | `TZ` | `America/Sao_Paulo` | não |
 | `SESSAO_COOKIE_SEGURO` | `true` | não |
 | `ADMIN_USUARIO`, `ADMIN_SENHA_HASH` | só antes da troca, para a produção vazia | o resumo, sim |
@@ -46,13 +48,13 @@ Os nomes são os de `variaveis.md`. Valores da produção:
 
 ## Roteiros
 
-Códigos de saída comuns: `0` sucesso; `1` falha de execução; `2` argumento ou pré-condição inválida; `3` outro sistema fora do ar antes, nada feito; `4` uma conferência falhou (da API, na publicação, ou dos dados, na restauração), e cada roteiro abaixo diz o que desfaz ou em que estado deixa a produção; `5` outro sistema fora do ar depois e a mudança foi desfeita.
+Códigos de saída comuns: `0` sucesso; `1` falha de execução; `2` argumento ou pré-condição inválida; `3` outro sistema fora do ar antes, nada feito; `4` uma conferência falhou (da API, na publicação, ou dos dados, na restauração), e cada roteiro abaixo diz o que desfaz ou em que estado deixa a produção; `5` outro sistema fora do ar depois e a mudança foi desfeita; `6` só no `publicar.sh`: a cópia de antes da publicação falhou e nada foi trocado.
 
 A conferência do outro sistema chama cada endereço de `CONFERIR_OUTRO_SISTEMA` (lista separada por espaço, em `conferencias.env`) e exige resposta `2xx` ou `3xx` em até 10 segundos. A conferência da API chama `CONFERIR_API` (`https://<IP>.sslip.io/api/v1/marca`) e exige `200`, tentando a cada 5 segundos por até 120 segundos.
 
 ### `instalar.sh`
 
-Rodado pelo responsável como administrador, da cópia da `main` do `bendito-delivary-infra`. Copia a composição, os roteiros, `conferencias.env.example` (como `conferencias.env`, só se ainda não existir), a chave pública e as unidades do agendamento para os caminhos acima, com os donos e permissões da tabela. Nunca sobrescreve `.env`, `conferencias.env`, `imagem.env` nem a configuração do `rclone`. Mostra `Instalado. Arquivos preservados: <lista>.`. Conferido por `testar-instalar.sh`.
+Rodado pelo responsável como administrador, da cópia da `main` do `bendito-delivary-infra`. Copia a composição, os roteiros, `conferencias.env.example` (como `conferencias.env`, só se ainda não existir) e a chave pública para os caminhos acima e cria `/opt/bendito/copias-locais/`, com os donos e permissões da tabela. Nunca sobrescreve `.env`, `conferencias.env` nem `imagem.env`, e nunca apaga as cópias locais. Mostra `Instalado. Arquivos preservados: <lista>.`. Conferido por `testar-instalar.sh`.
 
 ### `gravar-env.sh`
 
@@ -60,25 +62,35 @@ Uso: `gravar-env.sh` ou `gravar-env.sh --remover-contas-iniciais`. Pede sem eco 
 
 ### `publicar.sh`
 
-Uso: `publicar.sh ghcr.io/ramons02/bendito-delivary-api@sha256:<64 hex>`. Chamado pela chave exclusiva da conta `deploy`, cujo `command=` fixo aponta para ele, lê o pedido de `SSH_ORIGINAL_COMMAND`, que só pode ser `publicar <imagem>`; o responsável roda `ssh -i <chave do Bendito> deploy@<VPS> publicar <imagem>`. Qualquer outro texto em `SSH_ORIGINAL_COMMAND` é recusado como argumento inválido. Passos:
+Uso: `publicar.sh ghcr.io/ramons02/bendito-delivary-api@sha256:<64 hex>`. Chamado pelo job `publicacao` do fluxo da API, que entra pela chave exclusiva da conta `deploy`, cujo `command=` fixo com `restrict` aponta para ele; o pedido chega por `SSH_ORIGINAL_COMMAND`, que só pode ser `publicar <imagem>`. Qualquer outro texto em `SSH_ORIGINAL_COMMAND` é recusado como argumento inválido. O código de saída volta ao fluxo pelo `ssh`: diferente de `0`, o fluxo fica vermelho. Uma segunda chamada espera a primeira terminar (trava `flock`). Passos:
 
 1. Recusa outro formato com `Informe a imagem pelo resumo sha256.` (código 2).
 2. Confere o outro sistema; fora do ar, `O outro sistema não respondeu. Nada foi feito.` (código 3).
-3. Baixa a imagem e lê o commit do rótulo `org.opencontainers.image.revision`.
-4. Grava `IMAGEM_ANTERIOR` com a atual e `IMAGEM_ATUAL` com a nova; sobe a `bendito-api`.
-5. Confere a API; sem resposta, volta à anterior e mostra `A versão nova não respondeu. A anterior voltou.` (código 4).
-6. Confere o outro sistema; fora do ar, volta à anterior e mostra `O outro sistema parou de responder. A anterior voltou.` (código 5).
-7. Mostra `Publicado: <resumo> (commit <commit>).`.
+3. Baixa a imagem e lê o commit do rótulo `org.opencontainers.image.revision`; se a imagem não baixar, sai com código 1 sem cópia e sem troca.
+4. Faz a cópia local de antes da publicação com `copia-seguranca.sh --local`; se falhar, `A cópia antes da publicação falhou. Nada foi trocado.` (código 6).
+5. Grava `IMAGEM_ANTERIOR` com a atual e `IMAGEM_ATUAL` com a nova; sobe a `bendito-api`. Na subida, o Flyway da imagem nova aplica as migrations que ainda não estão no banco, sobre os dados existentes. O banco não é recriado nem esvaziado.
+6. Confere a API; sem resposta, volta à anterior e mostra `A versão nova não respondeu. A anterior voltou.` (código 4). A volta troca só a imagem: uma migration já aplicada continua aplicada, e desfazer dados só pela restauração da cópia local do passo 4, por decisão do responsável.
+7. Confere o outro sistema; fora do ar, volta à anterior e mostra `O outro sistema parou de responder. A anterior voltou.` (código 5).
+8. Mostra `Publicado: <resumo> (commit <commit>).`.
 
 Na primeira publicação, sem `IMAGEM_ANTERIOR`, a volta para a API e mostra a mesma mensagem. Conferido por `testar-publicar.sh`.
 
 ### `copia-seguranca.sh`
 
-Chamado por `bendito-copia-seguranca.service`, disparado por `bendito-copia-seguranca.timer` (`OnCalendar=*-*-* 03:00:00 America/Sao_Paulo`, `Persistent=true`), ou à mão pelo responsável. Passos: `pg_dump --format=custom` dentro de `bendito-banco`, cifrado com `age -R chave-publica.age.txt`, enviado com `rclone` para `r2:<local>/bendito/prod/bendito-prod-AAAAMMDD-HHMMSS.dump.age`; logo depois, roda `conferir-contagens.sql`, cifra a saída do mesmo modo e a envia como `bendito-prod-AAAAMMDD-HHMMSS.conferencia.age`; com os dois envios confirmados, apaga as cópias além das 7 mais recentes, com as conferências delas. Nenhum arquivo sem cifra fica em disco. Escreve no diário `Cópia enviada: <arquivo> (<bytes> bytes).` ou `Cópia falhou: <etapa>.`, com `<etapa>` igual a `pg_dump`, `conferencia`, `age`, `envio` ou `limpeza`. Falha em qualquer etapa antes da `limpeza` não apaga nada. Conferido por `testar-copia-seguranca.sh`.
+Roda na VPS, como `deploy`. Dois modos:
+
+- **Cópia de segurança** (sem argumento), chamada pelo `baixar-copia.sh` por SSH: numa pasta temporária em `/dev/shm`, roda `pg_dump --format=custom` dentro de `bendito-banco` direto para `age -R /opt/bendito/copia/chave-publica.age.txt`, gravando `bendito-prod-AAAAMMDD-HHMMSS.dump.age`; logo depois roda `conferir-contagens.sql` e cifra a saída do mesmo modo como `bendito-prod-AAAAMMDD-HHMMSS.conferencia.age`; escreve na saída padrão um `tar` com os dois arquivos cifrados e apaga a pasta temporária em qualquer saída. Nenhum arquivo sem cifra toca o disco e nada da cópia fica na VPS. Escreve no diário `Cópia feita: <nome> (<bytes> bytes).` ou `Cópia falhou: <etapa>.`, com `<etapa>` igual a `pg_dump`, `conferencia` ou `age`, e sai com código 1 na falha, sem escrever `tar` incompleto.
+- **Cópia local** (`--local`), chamada pelo `publicar.sh`: grava `pg_dump --format=custom` em `/opt/bendito/copias-locais/bendito-prod-AAAAMMDD-HHMMSS.dump` com `600`, por um arquivo temporário renomeado só no fim, e depois apaga as cópias locais além das 3 mais recentes. Falha: apaga o temporário, não apaga nenhuma cópia antiga e sai com código 1.
+
+Conferido por `testar-copia-seguranca.sh`.
+
+### `baixar-copia.sh`
+
+Roda na máquina do responsável. Uso: `baixar-copia.sh <pasta>`. Lê a conta de administrador e o endereço da VPS da variável `BENDITO_VPS_SSH` da máquina dele (nunca do repositório), chama `ssh "$BENDITO_VPS_SSH" sudo -u deploy /opt/bendito/bin/copia-seguranca.sh` e extrai o `tar` na pasta com `600`. Confere que vieram os dois arquivos (`.dump.age` e `.conferencia.age`), não vazios; senão apaga o que veio e mostra `A cópia não chegou inteira. Nada foi guardado.` (código 1). Recusa pasta que já tenha arquivos com o mesmo nome base com `A pasta já tem essa cópia. Use outra pasta.` (código 2). Com sucesso, mostra `Cópia baixada: <nome> (<bytes> bytes).`. Conferido por `testar-copia-seguranca.sh`.
 
 ### `restaurar-teste.sh`
 
-Uso: `restaurar-teste.sh [<arquivo no R2>]` ou `restaurar-teste.sh --arquivo-local <cópia.dump> <conferência esperada>`. Sem argumento, usa a cópia mais recente. Baixa a cópia e a conferência dela, pede a chave privada sem eco, guarda-a em `/dev/shm` e a apaga ao fim, decifra as duas, sobe `bendito-restauro-teste` (`postgres:17`) numa rede própria `internal`, restaura, roda `conferir-contagens.sql` e compara com a conferência guardada junto da cópia (ou, com `--arquivo-local`, com a conferência esperada, sem pedir chave). Não toca o `bendito-banco`. Mostra `Restauração conferida: igual.` (código 0) ou `Restauração diferente da origem.` com o `diff` (código 4), e o tempo total. Remove o contêiner e os arquivos em qualquer saída. Conferido por `testar-restaurar-teste.sh`.
+Uso: `restaurar-teste.sh <cópia.dump.age> <cópia.conferencia.age>`, na máquina do responsável, ou `restaurar-teste.sh --arquivo-local <cópia.dump> <conferência esperada>`, sem cifra, no ensaio na VPS. Com cópia cifrada, pede a chave privada sem eco, guarda-a numa pasta temporária em memória (`/dev/shm`) e a apaga ao fim, e decifra as duas; sobe `bendito-restauro-teste` (`postgres:17`) numa rede própria `internal`, restaura, roda `conferir-contagens.sql` e compara com a conferência que veio junto da cópia (ou, com `--arquivo-local`, com a conferência esperada, sem pedir chave). Não toca o `bendito-banco`. Mostra `Restauração conferida: igual.` (código 0) ou `Restauração diferente da origem.` com o `diff` (código 4), e o tempo total. Remove o contêiner e os arquivos decifrados em qualquer saída. Conferido por `testar-restaurar-teste.sh`.
 
 ### `conferir-contagens.sql`
 
