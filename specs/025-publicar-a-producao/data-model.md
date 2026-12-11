@@ -7,25 +7,29 @@ Esta funcionalidade não cria tabela nem migration. O banco da produção tem o 
 | Campo | Homologação | Produção |
 |---|---|---|
 | Ramo | `dev` | `main` |
-| Projeto do Vercel | `bendito-fogao-homolog` | `bendito-fogao-caixa` |
+| Projeto do Vercel | `bendito-fogao-homolog` | `bendito-fogao` |
 | Configuração de repasse | `vercel.json` | `vercel.producao.json` |
 | API | Render, `bendito-fogao-homolog-api` | VPS, composição `bendito-prod`, serviço `bendito-api` |
 | Banco | Render PostgreSQL 17 | VPS, serviço `bendito-banco`, PostgreSQL 17, volume `bendito_prod_banco` |
 | Segredos | Variáveis do serviço no Render | `/opt/bendito/prod/.env` e cofre do responsável |
-| Cópia de segurança | Nenhuma | Diária, 7 guardadas, no R2 |
+| Publicação | Como hoje: a API pelo Render, da `dev`; a tela pelo `publicar-tela.js homologacao` | Sozinha a cada envio para a `main`: a API pelo fluxo `publicar-producao.yml` da API, a tela pelo do app, com os segredos no environment `producao` |
+| Cópia de segurança | Nenhuma (o banco gratuito do Render não tem) | Manual, sob demanda, cifrada, na máquina do responsável; uma cópia local antes de cada publicação da API, 3 guardadas na VPS; CSV mensal do cliente |
 
 ## Versão publicada
 
-- **Tela**: commit mostrado pelo `publicar-tela.js` no fim da publicação.
-- **API na VPS**: `IMAGEM_ATUAL` e `IMAGEM_ANTERIOR` em `/opt/bendito/prod/imagem.env`, cada uma `ghcr.io/ramons02/bendito-delivary-api@sha256:<64 hex>`. O commit vem do rótulo `org.opencontainers.image.revision` da imagem.
+- **Tela**: commit escrito no resumo da execução do fluxo de publicação do app (ou mostrado pelo `publicar-tela.js`, na publicação de reserva).
+- **API na VPS**: `IMAGEM_ATUAL` e `IMAGEM_ANTERIOR` em `/opt/bendito/prod/imagem.env`, cada uma `ghcr.io/ramons02/bendito-delivary-api@sha256:<64 hex>`. O commit vem do rótulo `org.opencontainers.image.revision` da imagem e aparece na linha `Publicado:` do registro do fluxo da API. O esquema do banco acompanha a imagem: as migrations dela são aplicadas na subida, e a volta à imagem anterior não as desfaz.
 
 ## Cópia de segurança
 
+- **Como**: manual, por `baixar-copia.sh` na máquina do responsável, que chama o `copia-seguranca.sh` na VPS, quando o responsável ou o cliente pedir; sem agendamento e sem serviço pago (emenda 1.7.0).
 - **Nome**: `bendito-prod-AAAAMMDD-HHMMSS.dump.age`, com data e hora de Brasília do início da cópia.
-- **Local**: `bendito/prod/` no armazenamento R2 do responsável, com credencial só para esse local.
+- **Local**: a pasta escolhida pelo responsável na máquina dele, e onde mais ele decidir, sempre fora da VPS. Nada da cópia fica na VPS.
 - **Conteúdo**: saída de `pg_dump --format=custom` do banco inteiro, cifrada com a chave pública `age` da produção do Bendito Fogão.
-- **Conferência da cópia**: `bendito-prod-AAAAMMDD-HHMMSS.conferencia.age`, a saída da conferência tirada logo depois do `pg_dump`, cifrada com a mesma chave e enviada junto, com o mesmo nome base.
-- **Guarda**: as 7 cópias mais recentes, cada uma com a sua conferência (A confirmar).
+- **Conferência da cópia**: `bendito-prod-AAAAMMDD-HHMMSS.conferencia.age`, a saída da conferência tirada logo depois do `pg_dump`, cifrada com a mesma chave e baixada junto, com o mesmo nome base.
+- **Guarda**: quantas cópias guardar é decisão do responsável. No mínimo uma no ensaio, uma logo depois da troca e uma antes de cada mudança de infraestrutura.
+- **Cópia local de antes da publicação**: `/opt/bendito/copias-locais/bendito-prod-AAAAMMDD-HHMMSS.dump`, sem cifra, `600`, dono `deploy`, feita pelo `publicar.sh` antes de trocar a imagem; ficam as 3 mais recentes (A confirmar). É o ponto de volta da publicação, não cópia de segurança.
+- **Cópia do cliente**: o CSV do histórico (HU-011), baixado pelo cliente todo mês e antes da troca, guardado por ele.
 
 ## Saída da conferência (`conferir-contagens.sql`)
 
@@ -49,4 +53,4 @@ A comparação entre dois bancos é feita pelo `diff` das duas saídas: igual qu
 
 ## Janela da troca
 
-Registrada no fim do `roteiro-da-troca.md` da infra pelo agente, com os dados entregues pelo responsável (T057), sem dados do cliente: data, hora do congelamento, hora da cópia, tempo total, resultado (`aceita` ou `desfeita`) e, se desfeita, o motivo e a data de reserva.
+Registrada no fim do `roteiro-da-troca.md` da infra pelo agente, com os dados entregues pelo responsável (T069), sem dados do cliente: data, hora do congelamento, hora da cópia, tempo total, resultado (`aceita` ou `desfeita`) e, se desfeita, o motivo e a data de reserva.

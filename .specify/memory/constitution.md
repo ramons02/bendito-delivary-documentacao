@@ -2,6 +2,23 @@
 
 <!--
 Relatório de impacto da sincronização
+Mudança de versão: 1.6.0 para 1.7.0 (MINOR)
+Emenda 1.7.0: decisões do responsável de 11/12/2026, depois da emenda 1.6.0. A cópia de segurança
+  da produção deixa de ser automática e diária fora da VPS, porque o responsável não quer serviço
+  pago de armazenamento: passa a ser manual, por roteiro, sempre que o responsável ou o cliente
+  pedir, cifrada e guardada fora da VPS, com a restauração testada antes de a produção receber dados
+  reais e depois de cada mudança de infraestrutura. O cliente guarda a exportação CSV do histórico
+  como cópia própria. E a publicação na produção passa a ser automática a cada promoção para a main:
+  a promoção, feita só pelo responsável (Artigo X), é o ato de publicar. A tela da produção passa
+  ao projeto bendito-fogao do Vercel (https://bendito-fogao.vercel.app); o bendito-fogao-caixa sai
+  do plano. Classificação MINOR, e não
+  MAJOR, porque nenhum artigo é retirado nem redefinido por inteiro: dois itens da hospedagem do
+  Artigo VI mudam de forma material, e o restante do artigo segue igual. Artigos alterados: VI
+  (cópia de segurança, publicação na produção e projeto da tela). Artefatos dependentes: HU-025 (seção Cópia de
+  segurança e o critério de aceite da cópia diária), spec 025 (cópia sob demanda, publicação
+  automática), ambos atualizados na mesma entrega. Modelos do SpecKit sem mudança necessária.
+
+Histórico da versão 1.6.0
 Mudança de versão: 1.5.0 para 1.6.0 (MINOR)
 Emenda 1.6.0: a hospedagem foi decidida pelo responsável em 11/12/2026. A homologação continua no
   Vercel e no Render, publicada da dev. A produção, publicada da main, fica com a tela no Vercel, no
@@ -170,12 +187,12 @@ A arquitetura do back-end segue a skill `java-arquitetura`, o padrão modular `c
 A hospedagem foi decidida pelo responsável em 11/12/2026:
 
 * Homologação, publicada da `dev`: a tela no Vercel e a API e o banco no Render.
-* Produção, publicada da `main`: a tela no Vercel, no projeto `bendito-fogao-caixa` (`https://bendito-fogao-caixa.vercel.app`), e a API e o banco PostgreSQL na VPS Contabo mantida pelo responsável. Na VPS, a produção do Bendito Fogão fica isolada do outro sistema que roda nela: sem acesso ao banco, à rede nem aos arquivos dele, e com limite próprio de memória e processador.
+* Produção, publicada da `main`: a tela no Vercel, no projeto `bendito-fogao` (`https://bendito-fogao.vercel.app`), e a API e o banco PostgreSQL na VPS Contabo mantida pelo responsável. Na VPS, a produção do Bendito Fogão fica isolada do outro sistema que roda nela: sem acesso ao banco, à rede nem aos arquivos dele, e com limite próprio de memória e processador.
 * A tela de cada ambiente repassa as chamadas `/api` para a API do mesmo ambiente, e o navegador fala só com o endereço da tela, o que mantém a condição de mesmo domínio acima. O salto da tela até a API da VPS também usa HTTPS. Promover a `dev` para a `main` não muda a API para a qual cada ambiente aponta.
 * O banco da produção não fica exposto na internet: só a API da produção o alcança.
-* O banco da produção tem cópia de segurança automática ao menos uma vez por dia, cifrada e guardada fora da VPS, com um número definido de cópias mantidas. A restauração é testada num banco à parte antes de a produção receber dados reais e repetida periodicamente.
+* O banco da produção tem cópia de segurança manual, feita por roteiro sempre que o responsável ou o cliente pedir, cifrada e guardada fora da VPS, sem serviço pago de armazenamento. A restauração de uma cópia feita por esse roteiro é testada num banco à parte antes de a produção receber dados reais e depois de cada mudança de infraestrutura. O cliente guarda a exportação CSV do histórico como cópia própria.
 * Senhas e chaves da produção são diferentes das da homologação e ficam só no servidor e com o responsável, nunca em repositório (Artigo XIII).
-* Os passos que exigem administrador da VPS, as contas dos provedores (Vercel, DNS, cofre de senhas e armazenamento das cópias) e cada publicação na produção são feitos pelo responsável.
+* Os passos que exigem administrador da VPS, as contas dos provedores (Vercel, cofre de senhas e segredos do GitHub) e as cópias de segurança são feitos pelo responsável. A publicação na produção é automática a cada promoção para a `main`: a promoção, que só o responsável faz (Artigo X), é o ato de publicar, e a esteira só executa, com volta automática à versão anterior se a nova não responder.
 
 Acessibilidade e desempenho seguem as regras de tela dos Artigos III e VII. Monitoramento com alertas, domínio próprio e plano pago de hospedagem ficam fora desta versão, até nova decisão do responsável. As histórias de usuário descrevem comportamento e não dependem dessas escolhas.
 
@@ -309,4 +326,4 @@ O projeto é dividido em quatro repositórios, todos na conta `ramons02` do GitH
 * Todo pedido de merge confere a conformidade com os Artigos IV, X, XI, XII e XIII. Complexidade fora do padrão precisa de justificativa escrita no próprio pedido.
 * Orientação para o dia a dia: `docs/RASTREABILIDADE.md` liga cada história ao protótipo, e a skill `java-arquitetura` guia o back-end.
 
-**Versão**: 1.6.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-11
+**Versão**: 1.7.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-11
