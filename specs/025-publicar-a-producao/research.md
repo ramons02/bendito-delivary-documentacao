@@ -68,37 +68,38 @@ Fase 0 do plano. Cada item traz a decisão, o motivo e as alternativas descartad
 - **Motivo**: FR-031 e Artigo VIII (despesas e sangrias). Os nomes de coluna vêm das migrations V1 a V16 da API na `dev`.
 - **Alternativas descartadas**: comparar só a quantidade de linhas (não pega valor trocado); comparar o arquivo da cópia byte a byte (muda a cada execução).
 
-## 11. Cópia só de leitura da homologação
+## 11. Cardápio levado pela API (revisão de 11/12/2026)
 
-- **Decisão**: `copiar-homologacao.sh <pasta de saída>`, rodado na máquina do responsável com `pg_dump` 17: pede o endereço externo do banco do Render sem eco, exporta `PGOPTIONS='-c default_transaction_read_only=on'`, roda `pg_dump --format=custom --no-owner --no-acl` e a conferência com a mesma opção, e grava `homologacao.dump` e `homologacao-conferencia.txt`. A transação só de leitura faz o banco recusar qualquer escrita por engano.
-- **Motivo**: FR-029 e a regra de não gravar na homologação, que tem dados reais do cliente.
-- **Alternativas descartadas**: cópia pelo painel do Render (o plano gratuito não oferece cópia baixável garantida); conexão pela rede interna do Render (exige um serviço lá dentro).
+- **Decisão**: a produção começa do zero e leva da homologação só o cardápio, pelo roteiro `levar-cardapio.sh`, rodado pelo responsável na máquina dele, com `bash`, `curl` e `python3`. O roteiro pede, sem eco, o usuário e a senha de cada ambiente; abre a sessão com `POST /api/v1/sessao` (corpo `{usuario, senha}` gravado num arquivo temporário em `/dev/shm`, com `600`, passado ao `curl` por `--data @arquivo`, nunca na linha de comando); guarda o cookie `bf_sessao` num arquivo na mesma pasta; lê `GET /api/v1/itens-cardapio?inativos=true` nos dois ambientes (a resposta é a lista de itens com `id`, `nome`, `preco` em texto com duas casas e `ativo`); compara pelo nome em minúsculas, como o índice único `lower(nome)`; na produção, cria com `POST /api/v1/itens-cardapio` (`{nome, preco}`), ajusta o preço com `PUT /api/v1/itens-cardapio/{id}` e acerta a situação com `PATCH .../{id}/inativar` ou `.../{id}/reativar`; lê de novo os dois e confere; encerra as duas sessões com `DELETE /api/v1/sessao`; apaga a pasta temporária em qualquer saída. Os endereços padrão são as telas, que repassam `/api` para cada API: `https://bendito-fogao-homolog.vercel.app` e `https://bendito-fogao.vercel.app`, sobrescrevíveis por `BENDITO_HOMOLOGACAO` e `BENDITO_PRODUCAO`.
+- **Motivo**: FR-029 a FR-031 e a decisão do responsável de 11/12/2026: o banco da homologação no Render não aceita conexão de fora, e ele pediu para não mudar nada lá. Pela API, as regras do cardápio (nome único, preço positivo e com teto) valem também para o que é levado, e nada além da sessão do login é gravado na homologação.
+- **Idempotência**: rodado de novo, só grava as diferenças. Item que existe só na produção não é tocado e aparece como diferença na conferência.
+- **Saídas**: `Cardápio conferido: N itens iguais.` (código 0); `A entrada na homologação foi recusada.` ou `A entrada na produção foi recusada.` (código 3, nada gravado, inclusive com o login bloqueado); `Uso: levar-cardapio.sh` com argumento a mais (código 2); `O cardápio ficou diferente:` seguido das linhas que diferem (código 4); erro de rede ou resposta inesperada (código 1).
+- **Alternativas descartadas**: cópia completa do banco da homologação por `copiar-homologacao.sh` e restauração na produção (era a decisão anterior; exigiria abrir o acesso externo do banco no Render, o que o responsável recusou, e levaria contas e histórico que ele decidiu não levar); cadastro manual pela tela (trabalho repetido para o cliente e sujeito a erro de digitação); copiar a tabela `item_cardapio` por SQL (mesmo bloqueio de acesso ao banco).
 
-## 12. Restauração na produção
+## 12. Fora da troca: cópia completa e restauração na produção
 
-- **Decisão**: `restaurar-producao.sh <arquivo.dump>`, rodado pelo responsável na VPS: confere o FisioClinic, para a API, recria o banco vazio (`DROP DATABASE` e `CREATE DATABASE` com o dono `DB_USER`), restaura com `pg_restore --no-owner --no-acl --role=<DB_USER>`, roda a conferência, sobe a API, espera a leitura da marca e confere o FisioClinic de novo. A tabela de histórico do Flyway vai na cópia, e a API, da mesma versão, só confere as migrations.
-- **Motivo**: FR-028, FR-030 e FR-031. Recriar o banco tira a conta inicial de teste e qualquer dado anterior.
-- **Alternativas descartadas**: restaurar com a API no ar (a API gravaria sessões no meio); restaurar por cima sem recriar (sobram linhas de teste).
+- **Decisão**: `copiar-homologacao.sh` e `restaurar-producao.sh` ficam no repositório, com os testes, mas saem da troca. O `restaurar-producao.sh --esvaziar` continua sendo a forma de esvaziar a produção por decisão do responsável.
+- **Motivo**: a revisão de 11/12/2026 tirou da troca as contas e o histórico.
 
 ## 13. Ensaio
 
-- **Decisão**: antes da janela, o responsável roda `copiar-homologacao.sh` e restaura o arquivo num banco descartável na VPS com `restaurar-teste.sh --arquivo-local <arquivo.dump>`, que aceita a cópia não cifrada da homologação, compara com `homologacao-conferencia.txt` e mede o tempo total. O contêiner e os arquivos saem ao fim.
+- **Decisão**: antes da janela, o responsável roda o `levar-cardapio.sh` com a produção ainda sem uso do cliente, vê `Cardápio conferido` e anota o tempo. O cardápio levado fica na produção; no domingo, o roteiro roda de novo e leva só o que mudou.
 - **Motivo**: FR-027 e SC-006.
 
 ## 14. Atalhos do balcão
 
-- **Decisão**: os dois `.bat` de `balcao/` trocam `ENDERECO` para `https://bendito-fogao.vercel.app` num pedido de merge da infra aberto antes da janela e mesclado pelo responsável na janela. Os atalhos usam o perfil próprio do Chrome (`BenditoFogaoCaixa`), que guarda a impressora padrão e a impressão direta; como o endereço muda, a primeira abertura usa `configurar-impressao.bat` para confirmar a impressora. A conferência é a reimpressão de um pedido existente (spec 016), que não grava nada.
+- **Decisão**: os dois `.bat` de `balcao/` trocam `ENDERECO` para `https://bendito-fogao.vercel.app` num pedido de merge da infra aberto antes da janela e mesclado pelo responsável na janela. Os atalhos usam o perfil próprio do Chrome (`BenditoFogaoCaixa`), que guarda a impressora padrão e a impressão direta; como o endereço muda, a primeira abertura usa `configurar-impressao.bat` para confirmar a impressora. A conferência é a impressão do primeiro pedido real do dia, porque a produção começa sem pedidos.
 - **Motivo**: FR-033.
 
 ## 15. Plano de volta
 
-- **Decisão**: até o primeiro lançamento real na produção, voltar é: atalhos de volta ao endereço da homologação (a versão anterior dos `.bat`), homologação descongelada (nada foi gravado nela), banco da produção esvaziado com `restaurar-producao.sh --esvaziar` e nova data. Depois do primeiro lançamento, as correções seguem na produção, porque voltar perderia as vendas novas.
+- **Decisão**: até o primeiro lançamento real na produção, voltar é: atalhos de volta ao endereço da homologação (a versão anterior dos `.bat`), homologação descongelada (nada foi gravado nela além da sessão do responsável), roteiro corrigido e rodado de novo, ou nova data. O cardápio já levado pode ficar na produção. Depois do primeiro lançamento, as correções seguem na produção, porque voltar perderia as vendas novas.
 - **Motivo**: FR-034.
 
 ## 16. Homologação depois da troca
 
 - **Decisão**: congelada por 7 dias de produção estável; depois, o responsável apaga os dados reais e ela volta a ser ambiente de teste. **A confirmar.**
-- **Motivo**: FR-036. Dados reais sem cópia de segurança num ambiente de teste são risco; o banco do Render expira em 03/01/2027.
+- **Motivo**: FR-036. A conferência do primeiro dia é feita pela tela da homologação. Dados reais sem cópia de segurança num ambiente de teste são risco; o banco do Render expira em 03/01/2027.
 - **Alternativas descartadas**: manter congelada até a expiração.
 
 ## 17. Constituição do Infra_vps

@@ -96,11 +96,13 @@ Uso: `restaurar-teste.sh <cópia.dump.age> <cópia.conferencia.age>`, na máquin
 
 Só leitura. Saída descrita no [modelo de dados](../data-model.md). Conferido por `testar-conferencia.sh`, com PostgreSQL 17 real.
 
-### `copiar-homologacao.sh`
+### `copiar-homologacao.sh` (fora da troca desde 11/12/2026)
+
+Guardado no repositório, com os testes; a troca leva só o cardápio, pelo `levar-cardapio.sh` (contrato da troca).
 
 Rodado na máquina do responsável, com `pg_dump` 17. Uso: `copiar-homologacao.sh <pasta de saída>` ou `copiar-homologacao.sh --so-conferencia <pasta de saída>`, que grava só a conferência, sem a cópia. Pede sem eco o endereço externo do banco da homologação, exporta `PGOPTIONS='-c default_transaction_read_only=on'`, roda `pg_dump --format=custom --no-owner --no-acl` e a conferência com a mesma opção, e grava `homologacao.dump` e `homologacao-conferencia.txt` com `600`. Não mostra o endereço. Recusa pasta que já tenha esses arquivos com `A pasta já tem uma cópia. Use outra pasta.` (código 2). Conferido por `testar-copiar-homologacao.sh`.
 
-### `restaurar-producao.sh`
+### `restaurar-producao.sh` (só o `--esvaziar` segue em uso)
 
 Uso: `restaurar-producao.sh <homologacao.dump> <homologacao-conferencia.txt>` ou `restaurar-producao.sh --esvaziar`. Passos:
 

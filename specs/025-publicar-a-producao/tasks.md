@@ -2,7 +2,7 @@
 
 **Entrada**: Documentos de desenho em `/specs/025-publicar-a-producao/`
 **Pré-requisitos**: [plan.md](./plan.md), [spec.md](./spec.md), [research.md](./research.md), [data-model.md](./data-model.md), [contracts/](./contracts/), [quickstart.md](./quickstart.md)
-**Dependência de história**: as HU-001 a HU-024 implementadas e publicadas na homologação, e a emenda 1.6.0 da constituição mesclada. A HU-024 entrega as contas no banco, as contas iniciais por variável e a leitura aberta da marca (`GET /api/v1/marca`), usada como conferência; a HU-016, a reimpressão do pedido usada na janela.
+**Dependência de história**: as HU-001 a HU-024 implementadas e publicadas na homologação, e a emenda 1.6.0 da constituição mesclada. A HU-024 entrega as contas no banco, as contas iniciais por variável e a leitura aberta da marca (`GET /api/v1/marca`), usada como conferência; a tela Contas, usada na janela para criar as contas do cliente; e as rotas do cardápio, usadas pelo `levar-cardapio.sh`.
 
 **Testes**: Obrigatórios pelo Artigo XI da constituição, no mesmo pedido de merge do que cobrem. Nenhuma tela muda, então não há teste Playwright novo.
 
@@ -144,10 +144,10 @@ Aberto antes da janela e mesclado pelo responsável no passo 8 da janela (cenár
 - [X] T060 [Responsável] Executar os cenários 2, 3, 4 e 6 do guia rápido, dependente de T059
 - [X] T061 [Responsável] Fazer uma cópia de segurança com `baixar-copia.sh` e testar a restauração dela na sua máquina, cenários 7 e 8 (o teste de antes da troca), dependente de T057
 - [X] T062 [Responsável] Executar o cenário 15 (volta automática provocada, ainda com a produção vazia) e, com as publicações dele, o cenário 9 (só as 3 cópias locais mais recentes e o CSV do cliente), dependente de T060
-- [ ] T063 [Responsável] Executar o ensaio da troca, cenário 10, e anotar o tempo, dependente de T060 e T061
-- [ ] T064 [Responsável] Confirmar com o cliente a troca no domingo 27/12/2026, fora do horário de vendas, e a reserva no domingo 03/01/2027, antes do horário de expiração do banco da homologação mostrado no painel do Render; pedir ao cliente que baixe o CSV dos fechamentos (HU-011) como cópia própria; conferir os portões P1 a P8 do roteiro, dependente de T047, T062 e T063
-- [ ] T065 [Responsável] Fazer a janela de 27/12/2026, cenário 11, pelos passos 1 a 11 do roteiro (com a mescla do pedido 4 no passo 8), ou a volta e a reserva de 03/01/2027, dependente de T064
-- [ ] T066 [Responsável] Depois da janela, cenário 12: conferência da homologação no fim do primeiro dia, apagar as cópias da homologação, cópia de segurança logo depois da troca já feita no passo 10, cópias sob demanda e antes de cada mudança de infraestrutura com o cenário 8 depois dela, CSV do histórico baixado pelo cliente todo mês e, depois de 7 dias estáveis, decidir o destino da homologação, dependente de T065
+- [ ] T063 [Responsável] Executar o ensaio da troca, cenário 10: rodar `producao/levar-cardapio.sh` com a produção ainda sem uso do cliente, ver `Cardápio conferido`, rodar de novo para ver a idempotência e anotar o tempo; o cardápio levado fica na produção, dependente de T060, T061 e T071
+- [ ] T064 [Responsável] Confirmar com o cliente a troca no domingo 27/12/2026, fora do horário de vendas, e a reserva no domingo 03/01/2027, antes do horário de expiração do banco da homologação mostrado no painel do Render; pedir ao cliente que feche o caixa do dia na homologação e baixe o CSV dos fechamentos (HU-011); combinar a lista de contas do cliente; conferir os portões P1 a P9 do roteiro, dependente de T047, T062 e T063
+- [ ] T065 [Responsável] Fazer a janela de 27/12/2026, cenário 11, pelos passos 1 a 8 do roteiro (cardápio pelo `levar-cardapio.sh`, contas do cliente pela tela Contas, `.bat` do pedido 4 copiados para o balcão), ou a volta e a reserva de 03/01/2027, dependente de T064 e T072
+- [ ] T066 [Responsável] Depois da janela, cenário 12: conferir pela tela da homologação, no fim do primeiro dia, que não há lançamento depois da troca; cópia de segurança logo depois da troca já feita no passo 7; cópias sob demanda e antes de cada mudança de infraestrutura com o cenário 8 depois dela; CSV do histórico baixado pelo cliente todo mês; depois de 7 dias estáveis, decidir o destino da homologação
 - [ ] T067 [Responsável] Executar o cenário 13 (busca de segredos nos quatro repositórios e no registro dos fluxos, e documentação da infra), dependente de T065
 
 ---
@@ -157,6 +157,16 @@ Aberto antes da janela e mesclado pelo responsável no passo 8 da janela (cenár
 ## Fase 10: Alinhamento (Artigos V e IX)
 
 - [X] T068 [P] [Agente] Acrescentar a entrada da HU-025 (sem tela; arquivos de publicação no app, na API e na infra; spec `specs/025-publicar-a-producao/`; validação `Em validação`), em `bendito-delivary-documentacao/docs/RASTREABILIDADE.md`
+
+---
+
+# Pedido de merge 7: cardápio levado pela API (`bendito-delivary-infra`), revisão de 11/12/2026
+
+Decisão do responsável: a produção começa do zero e leva da homologação só o cardápio (FR-029 a FR-031).
+
+- [ ] T070 [Agente] Escrever `bendito-delivary-infra/producao/testes/testar-levar-cardapio.sh`, com `curl` falso: entrada recusada em cada ambiente (código 3, nada gravado, senha fora da saída e da linha de comando), criação do item que falta, ajuste de preço, inativação e reativação, comparação de nome sem diferenciar maiúsculas, item só na produção intocado e listado (código 4), segunda execução sem gravação, `Cardápio conferido: N itens iguais.`, sessões encerradas e pasta temporária apagada em qualquer saída; ligado ao `rodar-testes.sh`
+- [ ] T071 [Agente] Escrever `bendito-delivary-infra/producao/levar-cardapio.sh` (FR-029 a FR-031, contrato da troca), até o T070 passar, dependente de T070
+- [ ] T072 [Agente] Reescrever `bendito-delivary-infra/producao/roteiro-da-troca.md` pelo contrato revisto e marcar no `producao/README.md` e no `vps/estado.md` que a troca leva só o cardápio e que `copiar-homologacao.sh` e `restaurar-producao.sh` saíram dela (o `--esvaziar` segue útil), dependente de T071
 
 ---
 
@@ -173,8 +183,8 @@ Aberto antes da janela e mesclado pelo responsável no passo 8 da janela (cenár
 - Pedido 4 pode ser aberto a qualquer momento, mas só é mesclado na janela (T065).
 - Montagem: T048, T050, T051 e T053 em paralelo; T049 depois de T048; T052 depois de T051; T054 depois de T048, T049 e T053; T055 depois de T050 e T053.
 - Publicação: T056 (infra na `main`), T057 (VPS pronta), T058 (API na `main`, publica sozinha) e T059 (app na `main`, publica sozinho), nessa ordem: a API sempre antes do app.
-- Conferências: T060 depois de T059; T061 depois de T057; T062 depois de T060; T063 depois de T060 e T061; T064, T065, T066 e T067 em ordem.
-- Pedido 5 pode entrar a qualquer momento. Pedido 6 depois da janela.
+- Conferências: T060 depois de T059; T061 depois de T057; T062 depois de T060; T063 depois de T060, T061 e T071; T064, T065, T066 e T067 em ordem; T065 depois de T072.
+- Pedido 5 pode entrar a qualquer momento. Pedido 7 antes do ensaio (T063). Pedido 6 depois da janela.
 
 ## Exemplos de paralelismo
 
@@ -185,6 +195,6 @@ Aberto antes da janela e mesclado pelo responsável no passo 8 da janela (cenár
 ## Estratégia de implementação
 
 - Mínimo entregável: pedidos 1 a 3 mesclados, VPS montada, API e tela promovidas e publicadas sozinhas, produção vazia no ar e conferida, com a volta automática provada (cenários 1 a 9 e 15). Até aqui nenhum dado real mudou de lugar.
-- Em seguida o ensaio e a janela de 27/12/2026 (cenários 10 e 11), com a volta pronta e a reserva de 03/01/2027.
+- Em seguida o pedido 7, o ensaio (que já leva o cardápio) e a janela de 27/12/2026 (cenários 10 e 11), com a volta pronta e a reserva de 03/01/2027.
 - Daí em diante, cada promoção para a `main` publica a produção sozinha, na ordem API e depois app (cenário 14).
-- Total: 69 tarefas, 48 do agente (11 no pedido 1, 5 no pedido 2, 29 no pedido 3 contando o T052, 1 no pedido 4, 1 no pedido 5 e 1 no pedido 6) e 21 do responsável.
+- Total: 72 tarefas, 51 do agente (11 no pedido 1, 5 no pedido 2, 29 no pedido 3 contando o T052, 1 no pedido 4, 1 no pedido 5, 1 no pedido 6 e 3 no pedido 7) e 21 do responsável.

@@ -15,7 +15,7 @@ A produção sai da `main` com a tela no Vercel (`bendito-fogao`) e a API e o ba
 - **Testes**: Vitest no app (`vercelAmbientes.test.js`, `publicarTela.test.js` e `publicarProducao.test.js`); teste em Bash da forma do fluxo de publicação na API (`testar-publicar-producao.sh`); testes em Bash dos roteiros da infra, com comandos falsos, e um com PostgreSQL 17 real em contêiner, numa esteira nova do GitHub Actions; a suíte existente da API roda antes de cada imagem publicada.
 - **Plataforma alvo**: Vercel (tela), VPS Contabo com Ubuntu 24.04 (API e banco), Render (homologação, sem mudança).
 - **Tipo de projeto**: operação e configuração, com mudança no `bendito-delivary-app`, no `bendito-delivary-api`, no `bendito-delivary-infra` e no `bendito-delivary-documentacao` (rastreabilidade).
-- **Metas de desempenho**: publicação da API conferida em até 120 segundos; API e tela no ar em até 20 minutos depois do envio para a `main` de cada repositório (SC-010); janela de domingo com duração de no máximo o ensaio mais 30 minutos (SC-006).
+- **Metas de desempenho**: publicação da API conferida em até 120 segundos; API e tela no ar em até 20 minutos depois do envio para a `main` de cada repositório (SC-010); roteiro do cardápio na janela de domingo com duração de no máximo o ensaio mais 10 minutos (SC-006).
 - **Restrições**: nenhum segredo em repositório, em saída de roteiro nem no registro dos fluxos (Artigo XIII); segredos do GitHub só pelo responsável; nada gravado na homologação; nenhum acesso do agente à VPS, ao Render, ao Vercel ou aos bancos; o que é comum na VPS muda pela esteira do `Infra_vps` (Artigo XIII, emenda 1.6.0).
 - **Escala e âmbito**: um restaurante, um banco pequeno (cópia de poucos megabytes), dois ambientes.
 
@@ -109,8 +109,9 @@ bendito-delivary-infra/
 │   ├── copia-seguranca.sh
 │   ├── baixar-copia.sh                  # roda na máquina do responsável
 │   ├── restaurar-teste.sh
-│   ├── copiar-homologacao.sh
-│   ├── restaurar-producao.sh
+│   ├── levar-cardapio.sh                # roda na máquina do responsável; único passo de dados da troca (revisão de 11/12/2026)
+│   ├── copiar-homologacao.sh            # fora da troca desde 11/12/2026, guardado
+│   ├── restaurar-producao.sh            # fora da troca; só o --esvaziar segue útil
 │   ├── chave-publica.age.txt            # só a pública, entregue pelo responsável
 │   ├── README.md
 │   ├── roteiro-da-troca.md
@@ -124,6 +125,7 @@ bendito-delivary-infra/
 │       ├── testar-conferencia.sh
 │       ├── testar-copia-seguranca.sh
 │       ├── testar-restaurar-teste.sh
+│       ├── testar-levar-cardapio.sh
 │       ├── testar-copiar-homologacao.sh
 │       └── testar-restaurar-producao.sh
 ├── env/producao.env.example             # valores da produção sem segredo (pedido 3)
@@ -147,6 +149,7 @@ Pedidos de merge do agente, todos para a `dev` do repositório, mesclados pelo r
 | 2 | `bendito-delivary-api` | T014 a T018 | 5, 14 e 15 (forma do fluxo); publicação real na promoção |
 | 3 | `bendito-delivary-infra` | T019 a T046 e T052 | 3, 5 a 13 e 15 (testes dos roteiros) |
 | 4 | `bendito-delivary-infra` | T047 | 11 (mesclado na janela) |
+| 7 | `bendito-delivary-infra` | T070 a T072 | 10 e 11 (`levar-cardapio.sh` e os testes dele; roteiro da troca revisto) |
 | 5 | `bendito-delivary-documentacao` | T068 | nenhum (rastreabilidade) |
 | 6 | `bendito-delivary-infra` | T069 | nenhum (registro da janela) |
 
@@ -161,9 +164,11 @@ Passos do responsável, na ordem (Fases 1 e 9 do `tasks.md`): decisões (T001 e 
 | Mudança no Caddy derruba o FisioClinic por segundos | Feita pela esteira do `Infra_vps`, em janela combinada, com o FisioClinic conferido antes e depois (FR-012) |
 | Memória da VPS | Limites por serviço; medição na montagem contra a folga medida pelo `Infra_vps` (cenário 6) |
 | Publicação da tela da produção com a configuração da homologação | `publicar-tela.js` escolhe o arquivo pelo ambiente e confere o ramo (FR-007) |
-| Venda feita na homologação depois da troca | Atalhos e favoritos trocados na janela; conferência no fim do primeiro dia (FR-036) |
+| Venda feita na homologação depois da troca | Atalhos e favoritos trocados na janela; conferência pela tela da homologação no fim do primeiro dia (FR-036) |
+| Cardápio diferente nos dois ambientes depois do roteiro | Conferência ao fim do roteiro, com as diferenças listadas; o roteiro é idempotente e pode ser rodado de novo (FR-030 e FR-031) |
+| Senha do responsável exposta pelo roteiro | Pedida sem eco, passada ao `curl` por arquivo temporário em `/dev/shm`, nunca na linha de comando nem na saída; pasta apagada em qualquer saída (FR-029) |
 | Termos do plano Hobby do Vercel | Risco aceito pelo responsável (Clarifications) |
-| Expiração do banco do Render em 03/01/2027 | Troca em 27/12/2026; a reserva de 03/01/2027 é o próprio dia da expiração e começa antes do horário mostrado no painel do Render. Depois de expirado, o banco fica inacessível e é apagado 14 dias depois: a recuperação depende do responsável no Render, e o CSV dos fechamentos baixado pelo cliente é o último recurso (FR-026) |
+| Expiração do banco do Render em 03/01/2027 | Troca em 27/12/2026; a reserva de 03/01/2027 é o próprio dia da expiração e começa antes do horário mostrado no painel do Render. Depois de expirado, o banco fica inacessível e é apagado 14 dias depois: o cardápio levado no ensaio fica na produção, e o histórico antigo fica só no CSV dos fechamentos baixado pelo cliente (FR-026) |
 | Chave da publicação guardada no GitHub | Chave exclusiva do Bendito Fogão, com `command=` fixo e `restrict`: só pede publicação por resumo; environment só para a `main`; troca pelo responsável se vazar (FR-019) |
 | Versão nova que aplica migration e não responde | Volta automática da imagem; cópia local feita antes da publicação como ponto de restauração; restauração por decisão do responsável (FR-016 e FR-017) |
 | App promovido antes da API | Ordem obrigatória API e depois app; o fluxo do app não publica sem a API respondendo (FR-018) |
@@ -174,7 +179,8 @@ Passos do responsável, na ordem (Fases 1 e 9 do `tasks.md`): decisões (T001 e 
 ## Fronteiras com outras histórias
 
 - **Spec 013 e spec 024**: a sessão, o cookie, as contas iniciais e a leitura aberta da marca são usados como estão. As variáveis `ADMIN_*` só servem à produção vazia e saem na janela (spec 024: com contas no banco, são ignoradas).
-- **Spec 016**: a reimpressão de um pedido existente confere a impressão sem gravar.
+- **Spec 016**: a impressão do cupom é conferida no primeiro pedido real do dia, porque a produção começa sem pedidos (revisão de 11/12/2026).
+- **Spec 014 e spec 013**: as rotas do cardápio (`contracts/api-cardapio.md` da 014) e da sessão (`contracts/api-sessao.md` da 013) são usadas como estão pelo `levar-cardapio.sh`; as contas do cliente são criadas pela tela Contas da spec 024.
 - **Impressão pelo celular, monitoramento com alertas, domínio próprio, plano pago e a homologação fora do Render**: fora do escopo (HU-025).
 
 ## Rastreamento de Complexidade
