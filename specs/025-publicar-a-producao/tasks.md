@@ -143,7 +143,7 @@ Aberto antes da janela e mesclado pelo responsável no passo 8 da janela (cenár
 - [X] T059 [Responsável] Com o fluxo da API verde, promover a `dev` para a `main` no app: o fluxo publica a tela sozinho (cenário 1), dependente de T055 e T058
 - [X] T060 [Responsável] Executar os cenários 2, 3, 4 e 6 do guia rápido, dependente de T059
 - [X] T061 [Responsável] Fazer uma cópia de segurança com `baixar-copia.sh` e testar a restauração dela na sua máquina, cenários 7 e 8 (o teste de antes da troca), dependente de T057
-- [ ] T062 [Responsável] Executar o cenário 15 (volta automática provocada, ainda com a produção vazia) e, com as publicações dele, o cenário 9 (só as 3 cópias locais mais recentes e o CSV do cliente), dependente de T060
+- [X] T062 [Responsável] Executar o cenário 15 (volta automática provocada, ainda com a produção vazia) e, com as publicações dele, o cenário 9 (só as 3 cópias locais mais recentes e o CSV do cliente), dependente de T060
 - [ ] T063 [Responsável] Executar o ensaio da troca, cenário 10, e anotar o tempo, dependente de T060 e T061
 - [ ] T064 [Responsável] Confirmar com o cliente a troca no domingo 27/12/2026, fora do horário de vendas, e a reserva no domingo 03/01/2027, antes do horário de expiração do banco da homologação mostrado no painel do Render; pedir ao cliente que baixe o CSV dos fechamentos (HU-011) como cópia própria; conferir os portões P1 a P8 do roteiro, dependente de T047, T062 e T063
 - [ ] T065 [Responsável] Fazer a janela de 27/12/2026, cenário 11, pelos passos 1 a 11 do roteiro (com a mescla do pedido 4 no passo 8), ou a volta e a reserva de 03/01/2027, dependente de T064
