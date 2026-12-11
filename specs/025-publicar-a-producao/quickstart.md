@@ -28,8 +28,8 @@ Automatizado: `vercelAmbientes.test.js` (destino da produção na VPS).
 
 1. Da máquina de fora, tente a porta 5432 da VPS: recusada ou sem resposta.
 2. Confira a composição: nenhum `ports:`; o banco só na rede `bendito_interna`.
-3. Abra `http://bendito-api.optisw.com/api/v1/marca`: redirecionamento para `https`, sem a identidade no corpo.
-4. Abra `https://bendito-api.optisw.com/api/v1/marca`: `200` com a identidade.
+3. Abra `http://<IP>.sslip.io/api/v1/marca`: redirecionamento para `https`, sem a identidade no corpo.
+4. Abra `https://<IP>.sslip.io/api/v1/marca`: `200` com a identidade.
 
 Automatizado: `testar-compose.sh`.
 

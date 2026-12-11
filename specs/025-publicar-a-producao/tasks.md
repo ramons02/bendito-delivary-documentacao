@@ -24,7 +24,7 @@
 
 ## Fase 1: Decisões (Responsável)
 
-- [ ] T001 [Responsável] Confirmar ou trocar os itens A confirmar que mudam arquivos: o endereço interno da API (`bendito-api.optisw.com` ou `<IP>.sslip.io`), o registro público da imagem e o acesso direto à API (spec, Clarifications), e informar ao agente o endereço escolhido antes dos pedidos 1 e 3
+- [ ] T001 [Responsável] Confirmar ou trocar os itens A confirmar que mudam arquivos: informar o IP público da VPS para o endereço interno da API (`<IP>.sslip.io`, já decidido), o registro público da imagem e o acesso direto à API (spec, Clarifications), e informar ao agente o endereço escolhido antes dos pedidos 1 e 3
 - [ ] T002 [Responsável] Decidir se a produção do Bendito Fogão entra pela emenda da constituição do `Infra_vps` e abrir lá, pela esteira dele, a emenda e a spec da hospedagem, com os pontos de conflito do item 17 da [pesquisa](./research.md); nada é editado no `Infra_vps` por esta spec
 
 **Checkpoint**: endereço definido; esteira do `Infra_vps` aberta.
@@ -123,7 +123,7 @@ Aberto antes da janela e mesclado pelo responsável no passo 8 da janela (cenár
 ## Fase 9: Montagem, conferências e janela (Responsável, com a tarefa T045 do agente)
 
 - [ ] T041 [Responsável] Criar na Hostinger o registro A do endereço do T001 apontando para a VPS, dependente de T001
-- [ ] T042 [Responsável] Pela esteira do `Infra_vps`: bloco do endereço do T001 no `Caddyfile` antes do curinga, com o redirecionamento de `http` para `https` e o repasse para `bendito-api:8080`; rede `bendito_borda` ligada ao Caddy; chave SSH exclusiva do Bendito Fogão no `authorized_keys` do `deploy`, com `command=` fixo e `restrict`; nome `bendito-api` na lista de nomes que o FisioClinic recusa como clínica; FisioClinic conferido antes e depois, dependente de T002 e T041
+- [ ] T042 [Responsável] Pela esteira do `Infra_vps`: bloco do endereço do T001 no `Caddyfile` antes do curinga, com o redirecionamento de `http` para `https` e o repasse para `bendito-api:8080`; rede `bendito_borda` ligada ao Caddy; chave SSH exclusiva do Bendito Fogão no `authorized_keys` do `deploy`, com `command=` fixo e `restrict`; FisioClinic conferido antes e depois, dependente de T002 e T041
 - [ ] T043 [P] [Responsável] Criar o projeto `bendito-fogao-caixa` no Vercel, na mesma conta do `bendito-fogao-homolog`, sem ligação ao GitHub, dependente de T001
 - [ ] T044 [P] [Responsável] No cofre, numa pasta do Bendito Fogão: senha do banco da produção, senha da conta inicial e o resumo dela, o par de chaves `age` da produção (entregar ao agente só a pública) e a credencial do R2 limitada a `bendito/prod/`, todos diferentes dos da homologação
 - [ ] T045 [Agente] Acrescentar a chave pública `age` entregue no T044 (nunca a privada), no pedido 3 ou num pedido próprio, em `bendito-delivary-infra/producao/chave-publica.age.txt`, dependente de T044

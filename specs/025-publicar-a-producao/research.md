@@ -4,14 +4,14 @@ Fase 0 do plano. Cada item traz a decisão, o motivo e as alternativas descartad
 
 ## 1. Endereço interno da API na VPS
 
-- **Decisão**: `bendito-api.optisw.com`, com registro A próprio na Hostinger apontando para a VPS e um bloco próprio no `Caddyfile` do `Infra_vps`, posto antes do curinga `*.optisw.com` das clínicas, como os nomes reservados `app`, `www`, `homol` e `grafana`. O bloco repassa tudo para `bendito-api:8080` pela rede `bendito_borda` e usa o certificado curinga que o Caddy já tem. **A confirmar.**
-- **Motivo**: FR-003. Nome estável, sem serviço de terceiros e sem certificado novo. O curinga hoje atende as clínicas do FisioClinic; sem o bloco antes dele, o nome cairia no roteamento de clínica.
-- **Alternativas descartadas**: `<IP>.sslip.io` (não toca o domínio do FisioClinic, mas depende de um serviço de nomes gratuito de terceiros, exige certificado próprio pelo desafio HTTP, mostra o IP e muda se o IP mudar). Nas duas, o `Caddyfile` muda, pela esteira do `Infra_vps`.
-- **Cuidado para o `Infra_vps`**: o nome `bendito-api` precisa entrar também na lista de nomes que o FisioClinic recusa como endereço de clínica, para nenhuma clínica o pedir. Fica registrado no item 17.
+- **Decisão**: `<IP>.sslip.io`, montado com o IP público da VPS escrito com hífens (por exemplo, `203-0-113-10.sslip.io`), com um bloco próprio no `Caddyfile` do `Infra_vps`. O bloco repassa tudo para `bendito-api:8080` pela rede `bendito_borda`, e o Caddy emite para esse nome um certificado próprio pelo desafio HTTP, já que a porta 80 chega a ele. Decidido pelo responsável em 11/12/2026, que não quer o Bendito Fogão em nenhum nome do domínio do FisioClinic.
+- **Motivo**: FR-003. Nenhum registro DNS nem conta nova: o serviço sslip.io responde o próprio IP contido no nome. O nome fica fora do curinga `*.optisw.com` das clínicas, então não disputa espaço com elas nem entra na lista de nomes que o FisioClinic recusa.
+- **Cuidados**: o endereço mostra o IP da VPS e muda se o IP mudar; nesse caso trocam o `vercel.producao.json`, o bloco do Caddy e `CORS_ORIGENS` não muda (a origem é a da tela). O endereço depende do serviço gratuito sslip.io; se ele falhar, a troca é para um nome no DuckDNS, também fora do domínio do FisioClinic, com os mesmos arquivos.
+- **Alternativas descartadas**: `bendito-api.optisw.com` (recusado pelo responsável: não quer o Bendito Fogão no domínio do FisioClinic) e um nome no DuckDNS (exige conta e atualização do registro; fica como reserva).
 
 ## 2. Repasse por ambiente no Vercel
 
-- **Decisão**: dois arquivos no `bendito-delivary-app`, os dois na `dev` e na `main`: `vercel.json` (homologação, destino `https://bendito-fogao-homolog-api.onrender.com/api/:path*`, como hoje) e `vercel.producao.json` (produção, destino `https://bendito-api.optisw.com/api/:path*`). A publicação usa `vercel deploy --prod --local-config <arquivo>` no projeto do ambiente. Um teste Vitest (`vercelAmbientes.test.js`) confere que os dois são iguais em tudo menos no destino, que o da homologação aponta para o Render e o da produção para a VPS, os dois por `https`.
+- **Decisão**: dois arquivos no `bendito-delivary-app`, os dois na `dev` e na `main`: `vercel.json` (homologação, destino `https://bendito-fogao-homolog-api.onrender.com/api/:path*`, como hoje) e `vercel.producao.json` (produção, destino `https://<IP>.sslip.io/api/:path*`). A publicação usa `vercel deploy --prod --local-config <arquivo>` no projeto do ambiente. Um teste Vitest (`vercelAmbientes.test.js`) confere que os dois são iguais em tudo menos no destino, que o da homologação aponta para o Render e o da produção para a VPS, os dois por `https`.
 - **Motivo**: FR-006 e FR-008. A promoção da `dev` para a `main` leva os dois arquivos iguais, sem conflito, e nenhum ambiente troca de destino. O repasse do `vercel.json` não aceita variável de ambiente no destino.
 - **Alternativas descartadas**: um `vercel.json` diferente em cada ramo (conflita a cada promoção e a `main` receberia o destino da `dev`); variável de ambiente no destino (o Vercel não substitui variáveis no `vercel.json`); função intermediária no Vercel que lê o destino de uma variável (código novo que roda no Vercel e muda o caminho de toda chamada); `VITE_API_URL` com a tela chamando a API direto (quebra o mesmo domínio e o cookie `SameSite=Strict`, Artigo VI).
 
@@ -107,7 +107,7 @@ Fase 0 do plano. Cada item traz a decisão, o motivo e as alternativas descartad
 | §2 | Plataforma única, CI do GitLab.com, só software gratuito | Código e imagem vêm do GitHub; tela no Vercel |
 | §3 | Quatro repositórios no GitLab.com; o `infra` guarda toda a configuração dos ambientes | A configuração do Bendito fica no `bendito-delivary-infra`, no GitHub |
 | §4.1 | Dois ambientes, homologação e produção | Um terceiro ambiente na máquina |
-| §4.2 | Nomes reservados `app`, `www`, `homol`, `grafana`; API sem subdomínio próprio | Nome novo reservado (`bendito-api`) com API em subdomínio próprio |
+| §4.2 | Nomes reservados `app`, `www`, `homol`, `grafana`; API sem subdomínio próprio | API do Bendito em endereço próprio fora do `optisw.com` (`<IP>.sslip.io`), com bloco novo no Caddy |
 | §5 | Todo dado de negócio com `tenant_id` | O Bendito Fogão não é multi-inquilino |
 | §6.1 | Uma chave de publicação por ambiente, só do pipeline do GitLab.com | Chave nova, usada pelo responsável |
 | §6.2 | Pastas do cofre Contas, VPS, Homologação e Produção | Pasta nova do Bendito Fogão |

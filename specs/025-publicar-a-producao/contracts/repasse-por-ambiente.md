@@ -7,7 +7,7 @@ Vale para o `bendito-delivary-app`. Nenhuma tela muda; muda só como cada ambien
 | Ambiente | Ramo | Projeto do Vercel | Endereço da tela | Configuração | Destino do repasse |
 |---|---|---|---|---|---|
 | `homologacao` | `dev` | `bendito-fogao-homolog` | `https://bendito-fogao-homolog.vercel.app` | `vercel.json` | `https://bendito-fogao-homolog-api.onrender.com/api/:path*` |
-| `producao` | `main` | `bendito-fogao-caixa` | `https://bendito-fogao-caixa.vercel.app` | `vercel.producao.json` | `https://bendito-api.optisw.com/api/:path*` (endereço A confirmar) |
+| `producao` | `main` | `bendito-fogao-caixa` | `https://bendito-fogao-caixa.vercel.app` | `vercel.producao.json` | `https://<IP>.sslip.io/api/:path*` (IP da VPS com hífens) |
 
 ## Arquivos de configuração
 
