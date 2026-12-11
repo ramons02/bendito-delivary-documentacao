@@ -24,8 +24,8 @@
 
 ## Fase 1: Decisões (Responsável)
 
-- [ ] T001 [Responsável] Confirmar ou trocar os itens A confirmar que mudam arquivos: informar o IP público da VPS para o endereço interno da API (`<IP>.sslip.io`, já decidido) e confirmar o acesso direto à API (spec, Clarifications), e informar ao agente o endereço escolhido antes dos pedidos 1 e 3
-- [ ] T002 [Responsável] Fazer, pela esteira do `Infra_vps`, a emenda única da constituição de lá já decidida em 11/12/2026 (VPS com vários sistemas isolados, cada um com projeto Docker, rede, banco e chave de publicação próprios; o `Infra_vps` cuida só do comum: Caddy, firewall, usuário `deploy` e a máquina; as regras do Bendito Fogão ficam no `bendito-delivary-infra`) e a spec da hospedagem, com os pontos do item 17 da [pesquisa](./research.md); nada é editado no `Infra_vps` por esta spec
+- [X] T001 [Responsável] Confirmar ou trocar os itens A confirmar que mudam arquivos: informar o IP público da VPS para o endereço interno da API (`<IP>.sslip.io`, já decidido) e confirmar o acesso direto à API (spec, Clarifications), e informar ao agente o endereço escolhido antes dos pedidos 1 e 3
+- [X] T002 [Responsável] Fazer, pela esteira do `Infra_vps`, a emenda única da constituição de lá já decidida em 11/12/2026 (VPS com vários sistemas isolados, cada um com projeto Docker, rede, banco e chave de publicação próprios; o `Infra_vps` cuida só do comum: Caddy, firewall, usuário `deploy` e a máquina; as regras do Bendito Fogão ficam no `bendito-delivary-infra`) e a spec da hospedagem, com os pontos do item 17 da [pesquisa](./research.md); nada é editado no `Infra_vps` por esta spec
 
 **Checkpoint**: endereço definido; emenda do `Infra_vps` em andamento na esteira de lá.
 
@@ -123,26 +123,26 @@ Aberto antes da janela e mesclado pelo responsável no passo 8 da janela (cenár
 
 ## Fase 8: História 4 no balcão (Prioridade: P1)
 
-- [ ] T047 [US4] [Agente] Trocar `ENDERECO` para `https://bendito-fogao.vercel.app` nos dois atalhos e citar a troca no guia da impressora, abrindo o pedido com o aviso de mesclar só na janela, em `bendito-delivary-infra/balcao/caixa-bendito-fogao.bat`, `bendito-delivary-infra/balcao/configurar-impressao.bat` e `bendito-delivary-infra/balcao/impressora-balcao.md`
+- [X] T047 [US4] [Agente] Trocar `ENDERECO` para `https://bendito-fogao.vercel.app` nos dois atalhos e citar a troca no guia da impressora, abrindo o pedido com o aviso de mesclar só na janela, em `bendito-delivary-infra/balcao/caixa-bendito-fogao.bat`, `bendito-delivary-infra/balcao/configurar-impressao.bat` e `bendito-delivary-infra/balcao/impressora-balcao.md`
 
 ---
 
 ## Fase 9: Montagem, publicação, conferências e janela (Responsável, com a tarefa T052 do agente)
 
-- [ ] T048 [P] [Responsável] Gerar o par de chaves SSH da publicação, exclusivo do Bendito Fogão (ed25519, sem senha), guardar a privada no cofre, na pasta do Bendito Fogão, e nunca entregá-la ao agente
-- [ ] T049 [Responsável] Pela esteira do `Infra_vps`: bloco do endereço do T001 no `Caddyfile` antes do curinga, com o redirecionamento de `http` para `https` e o repasse para `bendito-api:8080`; rede `bendito_borda` ligada ao Caddy; a chave pública do T048 no `authorized_keys` do `deploy`, com `command=` fixo no `publicar.sh` e `restrict`; SSH da VPS alcançável pelos executores do GitHub Actions; FisioClinic conferido antes e depois, dependente de T002 e T048
-- [ ] T050 [P] [Responsável] Conferir o projeto `bendito-fogao` do Vercel, já criado na conta do responsável, sem ligação ao GitHub, e anotar o identificador dele para o T055; na primeira publicação (T059), conferir que o endereço é `https://bendito-fogao.vercel.app` e, se o Vercel der outro nome, avisar o agente para trocar `CORS_ORIGENS`, os atalhos do balcão e a documentação, dependente de T001
+- [X] T048 [P] [Responsável] Gerar o par de chaves SSH da publicação, exclusivo do Bendito Fogão (ed25519, sem senha), guardar a privada no cofre, na pasta do Bendito Fogão, e nunca entregá-la ao agente
+- [X] T049 [Responsável] Pela esteira do `Infra_vps`: bloco do endereço do T001 no `Caddyfile` antes do curinga, com o redirecionamento de `http` para `https` e o repasse para `bendito-api:8080`; rede `bendito_borda` ligada ao Caddy; a chave pública do T048 no `authorized_keys` do `deploy`, com `command=` fixo no `publicar.sh` e `restrict`; SSH da VPS alcançável pelos executores do GitHub Actions; FisioClinic conferido antes e depois, dependente de T002 e T048
+- [X] T050 [P] [Responsável] Conferir o projeto `bendito-fogao` do Vercel, já criado na conta do responsável, sem ligação ao GitHub, e anotar o identificador dele para o T055; na primeira publicação (T059), conferir que o endereço é `https://bendito-fogao.vercel.app` e, se o Vercel der outro nome, avisar o agente para trocar `CORS_ORIGENS`, os atalhos do balcão e a documentação, dependente de T001
 - [ ] T051 [P] [Responsável] No cofre, numa pasta do Bendito Fogão: senha do banco da produção, senha da conta inicial e o resumo dela, o par de chaves `age` da produção (entregar ao agente só a pública), e o token do Vercel para a publicação, todos diferentes dos da homologação
 - [X] T052 [Agente] Acrescentar a chave pública `age` entregue no T051 (nunca a privada), no pedido 3 ou num pedido próprio, em `bendito-delivary-infra/producao/chave-publica.age.txt`, dependente de T051
-- [ ] T053 [P] [Responsável] Criar o environment `producao` no `bendito-delivary-api` e no `bendito-delivary-app`, com só o ramo `main` permitido, sem revisores obrigatórios e sem tempo de espera
-- [ ] T054 [Responsável] Cadastrar no environment `producao` do `bendito-delivary-api` os segredos `VPS_CHAVE_PUBLICACAO` (a privada do T048), `VPS_HOST` e `VPS_KNOWN_HOSTS` (a linha da chave do servidor, conferida pela impressão digital da VPS), dependente de T048, T049 e T053
-- [ ] T055 [Responsável] Cadastrar no environment `producao` do `bendito-delivary-app` os segredos `VERCEL_TOKEN`, `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID` (do projeto `bendito-fogao`), dependente de T050 e T053
-- [ ] T056 [Responsável] Mesclar os pedidos 1 a 3 na `dev` e promover a `dev` para a `main` só na infra (a infra não publica nada sozinha), dependente de T013, T018, T046 e T052
-- [ ] T057 [Responsável] Na VPS: `instalar.sh` da `main` da infra, conferir `conferencias.env`, `gravar-env.sh` e subir só o `bendito-banco`, deixando a VPS pronta para a primeira publicação, dependente de T049 e T056
-- [ ] T058 [Responsável] Promover a `dev` para a `main` na API: o fluxo publica sozinho (cenário 5). Se a primeira execução ficar vermelha porque o pacote nasceu privado e a VPS não baixou a imagem, deixar `ghcr.io/ramons02/bendito-delivary-api` público e repetir o job `publicacao`. Conferir `Publicado: <resumo> (commit <commit>).` no registro, dependente de T054 e T057
-- [ ] T059 [Responsável] Com o fluxo da API verde, promover a `dev` para a `main` no app: o fluxo publica a tela sozinho (cenário 1), dependente de T055 e T058
+- [X] T053 [P] [Responsável] Criar o environment `producao` no `bendito-delivary-api` e no `bendito-delivary-app`, com só o ramo `main` permitido, sem revisores obrigatórios e sem tempo de espera
+- [X] T054 [Responsável] Cadastrar no environment `producao` do `bendito-delivary-api` os segredos `VPS_CHAVE_PUBLICACAO` (a privada do T048), `VPS_HOST` e `VPS_KNOWN_HOSTS` (a linha da chave do servidor, conferida pela impressão digital da VPS), dependente de T048, T049 e T053
+- [X] T055 [Responsável] Cadastrar no environment `producao` do `bendito-delivary-app` os segredos `VERCEL_TOKEN`, `VERCEL_ORG_ID` e `VERCEL_PROJECT_ID` (do projeto `bendito-fogao`), dependente de T050 e T053
+- [X] T056 [Responsável] Mesclar os pedidos 1 a 3 na `dev` e promover a `dev` para a `main` só na infra (a infra não publica nada sozinha), dependente de T013, T018, T046 e T052
+- [X] T057 [Responsável] Na VPS: `instalar.sh` da `main` da infra, conferir `conferencias.env`, `gravar-env.sh` e subir só o `bendito-banco`, deixando a VPS pronta para a primeira publicação, dependente de T049 e T056
+- [X] T058 [Responsável] Promover a `dev` para a `main` na API: o fluxo publica sozinho (cenário 5). Se a primeira execução ficar vermelha porque o pacote nasceu privado e a VPS não baixou a imagem, deixar `ghcr.io/ramons02/bendito-delivary-api` público e repetir o job `publicacao`. Conferir `Publicado: <resumo> (commit <commit>).` no registro, dependente de T054 e T057
+- [X] T059 [Responsável] Com o fluxo da API verde, promover a `dev` para a `main` no app: o fluxo publica a tela sozinho (cenário 1), dependente de T055 e T058
 - [ ] T060 [Responsável] Executar os cenários 2, 3, 4 e 6 do guia rápido, dependente de T059
-- [ ] T061 [Responsável] Fazer uma cópia de segurança com `baixar-copia.sh` e testar a restauração dela na sua máquina, cenários 7 e 8 (o teste de antes da troca), dependente de T057
+- [X] T061 [Responsável] Fazer uma cópia de segurança com `baixar-copia.sh` e testar a restauração dela na sua máquina, cenários 7 e 8 (o teste de antes da troca), dependente de T057
 - [ ] T062 [Responsável] Executar o cenário 15 (volta automática provocada, ainda com a produção vazia) e, com as publicações dele, o cenário 9 (só as 3 cópias locais mais recentes e o CSV do cliente), dependente de T060
 - [ ] T063 [Responsável] Executar o ensaio da troca, cenário 10, e anotar o tempo, dependente de T060 e T061
 - [ ] T064 [Responsável] Confirmar com o cliente a troca no domingo 27/12/2026, fora do horário de vendas, e a reserva no domingo 03/01/2027, antes do horário de expiração do banco da homologação mostrado no painel do Render; pedir ao cliente que baixe o CSV dos fechamentos (HU-011) como cópia própria; conferir os portões P1 a P8 do roteiro, dependente de T047, T062 e T063
