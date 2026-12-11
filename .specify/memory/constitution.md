@@ -2,6 +2,20 @@
 
 <!--
 Relatório de impacto da sincronização
+Mudança de versão: 1.5.0 para 1.6.0 (MINOR)
+Emenda 1.6.0: a hospedagem foi decidida pelo responsável em 11/12/2026. A homologação continua no
+  Vercel e no Render, publicada da dev. A produção, publicada da main, fica com a tela no Vercel, no
+  projeto bendito-fogao-caixa, e com a API e o banco na VPS Contabo do responsável, isolados do outro
+  sistema que roda nela. A tela repassa /api para a API do seu ambiente, mantendo o mesmo domínio, e o
+  salto até a VPS também usa HTTPS. O banco não fica exposto na internet, tem cópia de segurança diária
+  cifrada fora da VPS com restauração testada, e os segredos da produção são diferentes dos da
+  homologação. Monitoramento com alertas e domínio próprio ficam fora desta versão. Artigos alterados:
+  VI (hospedagem e requisitos não funcionais de produção) e XIII (papel do repositório de infra e a
+  VPS administrada por outro repositório). Artefatos dependentes: HU-025, já na dev, sem mudança
+  necessária; spec 025, na entrega seguinte; README e variáveis do bendito-delivary-infra, atualizados
+  pela implementação da spec 025. Modelos do SpecKit sem mudança necessária.
+
+Histórico da versão 1.5.0
 Mudança de versão: 1.4.0 para 1.5.0 (MINOR)
 Emenda 1.5.0: entra no escopo a configuração do sistema, pedida pelo responsável em 04/12/2026. As
   contas do administrador passam a ficar no banco: as variáveis de ambiente só criam as contas iniciais
@@ -153,7 +167,17 @@ A arquitetura do back-end segue a skill `java-arquitetura`, o padrão modular `c
 * Depois de cinco tentativas erradas seguidas, o login fica bloqueado por 30 segundos para o sistema todo.
 * A tela e a API ficam no mesmo domínio.
 
-A hospedagem ainda não foi decidida e entra como decisão do responsável do projeto antes da publicação em produção, respeitando a condição de mesmo domínio acima. Requisitos não funcionais de produção, como acessibilidade, desempenho, retenção e cópia de segurança dos dados, serão definidos junto com a escolha da hospedagem. As histórias de usuário descrevem comportamento e não dependem dessas escolhas.
+A hospedagem foi decidida pelo responsável em 11/12/2026:
+
+* Homologação, publicada da `dev`: a tela no Vercel e a API e o banco no Render.
+* Produção, publicada da `main`: a tela no Vercel, no projeto `bendito-fogao-caixa` (`https://bendito-fogao-caixa.vercel.app`), e a API e o banco PostgreSQL na VPS Contabo mantida pelo responsável. Na VPS, a produção do Bendito Fogão fica isolada do outro sistema que roda nela: sem acesso ao banco, à rede nem aos arquivos dele, e com limite próprio de memória e processador.
+* A tela de cada ambiente repassa as chamadas `/api` para a API do mesmo ambiente, e o navegador fala só com o endereço da tela, o que mantém a condição de mesmo domínio acima. O salto da tela até a API da VPS também usa HTTPS. Promover a `dev` para a `main` não muda a API para a qual cada ambiente aponta.
+* O banco da produção não fica exposto na internet: só a API da produção o alcança.
+* O banco da produção tem cópia de segurança automática ao menos uma vez por dia, cifrada e guardada fora da VPS, com um número definido de cópias mantidas. A restauração é testada num banco à parte antes de a produção receber dados reais e repetida periodicamente.
+* Senhas e chaves da produção são diferentes das da homologação e ficam só no servidor e com o responsável, nunca em repositório (Artigo XIII).
+* Os passos que exigem administrador da VPS, as contas dos provedores (Vercel, DNS, cofre de senhas e armazenamento das cópias) e cada publicação na produção são feitos pelo responsável.
+
+Acessibilidade e desempenho seguem as regras de tela dos Artigos III e VII. Monitoramento com alertas, domínio próprio e plano pago de hospedagem ficam fora desta versão, até nova decisão do responsável. As histórias de usuário descrevem comportamento e não dependem dessas escolhas.
 
 ### Artigo VII. Protótipo
 
@@ -268,13 +292,14 @@ O projeto é dividido em quatro repositórios, todos na conta `ramons02` do GitH
 | `bendito-delivary-documentacao` | Documentação: constituição, histórias de usuário, rastreabilidade, escopo e, por enquanto, o protótipo navegável. |
 | `bendito-delivary-api` | Back-end em Java 25 com Spring Boot 4.1, na arquitetura do Artigo XII. |
 | `bendito-delivary-app` | Front-end em React. |
-| `bendito-delivary-infra` | Variáveis de ambiente e configuração de cada ambiente. |
+| `bendito-delivary-infra` | Variáveis de ambiente e configuração de cada ambiente, inclusive os arquivos de implantação da produção na VPS (composição dos serviços, cópia de segurança e roteiros). |
 
 * A constituição vive só no repositório de documentação. Os outros três a citam e não mantêm cópia, para não existirem duas versões da mesma regra.
 * Todos os repositórios seguem o Artigo X: ramos `main` e `dev`, trabalho em ramo próprio e pull request mesclado só pelo responsável. Um repositório recém-criado e vazio recebe seu primeiro envio direto na `main`, apenas para existir um ramo base, e a partir daí tudo segue por pull request.
 * O protótipo permanece no repositório de documentação até o front-end de produção existir no repositório do app.
 * O repositório de infra guarda os nomes das variáveis de ambiente e um modelo de cada ambiente, `dev` para a homologação e `main` para a produção. Valores secretos, como senhas e chaves, não são gravados em texto aberto em nenhum repositório.
 * As histórias de usuário e a rastreabilidade ficam no repositório de documentação e valem para os demais.
+* A VPS da produção é compartilhada com outro sistema e administrada pelo repositório de infraestrutura dele, `Infra_vps`, fora desta conta e com constituição própria. O que é só do Bendito Fogão na VPS nasce do `bendito-delivary-infra`. O que é comum à máquina (proxy de entrada, usuário de publicação, rede e firewall) muda só pelo fluxo daquele repositório e pelas mãos do responsável.
 
 ## Governança
 
@@ -284,4 +309,4 @@ O projeto é dividido em quatro repositórios, todos na conta `ramons02` do GitH
 * Todo pedido de merge confere a conformidade com os Artigos IV, X, XI, XII e XIII. Complexidade fora do padrão precisa de justificativa escrita no próprio pedido.
 * Orientação para o dia a dia: `docs/RASTREABILIDADE.md` liga cada história ao protótipo, e a skill `java-arquitetura` guia o back-end.
 
-**Versão**: 1.5.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-04
+**Versão**: 1.6.0 | **Ratificada**: 2026-11-30 | **Última emenda**: 2026-12-11
